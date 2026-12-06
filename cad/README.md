@@ -1,3 +1,3 @@
 # CAD
 
-Fusion 360 archives (.f3d) for the pod, wing and tail. Key parameter in the pod: `NoseExtension` (default 80 mm) stretches the nose to move the electronics forward for balance.
+`WhaleShark_assembly.f3d` is a Fusion 360 archive of the full assembly (pod, wings, aileron, booms, tail). Open it in Fusion with File > Open > Open from my computer. In the pod, the `NoseExtension` parameter (default 80 mm) stretches the nose to move electronics forward for balance.

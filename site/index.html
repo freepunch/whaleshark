@@ -161,7 +161,29 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 .nav a:hover,.nav a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav" aria-label="Sections"><div class="in"><a href="#aero">Design</a><a href="#structure">Structure</a><a href="#parts">Parts</a><a href="#print">Print</a><a href="#assemble">Assemble</a><a href="#avionics">Electronics</a><a href="#inav">INAV</a><a href="#balance">Balance</a><a href="#preflight">Preflight</a><a href="#files">Files</a></div></nav>
+<nav class="nav" aria-label="Sections"><div class="in"><a href="#ga">Aircraft</a><a href="#aero">Design</a><a href="#structure">Structure</a><a href="#parts">Parts</a><a href="#print">Print</a><a href="#assemble">Assemble</a><a href="#avionics">Electronics</a><a href="#inav">INAV</a><a href="#balance">Balance</a><a href="#preflight">Preflight</a><a href="#files">Files</a></div></nav>
+
+<style>
+.ga .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
+.shot{margin:0;background:#e9e6df;color:#121412;display:grid;align-content:space-between;gap:8px;padding:clamp(12px,2vw,24px)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{font-size:13px;color:#585b54}
+.ga .side{display:grid;gap:14px;align-content:start}
+@media(max-width:760px){.ga .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ga" id="ga">
+ <div class="wrap">
+  <h2>One printed pod, a sectioned wing on a carbon spar, and twin booms carrying the tail</h2>
+  <div class="grid">
+   <figure class="shot"><img src="img/ga_iso.png" alt="WhaleShark CAD assembly seen from the front left: pod, straight wing with ailerons, two carbon booms and the inverted V-tail" width="894" height="624"><figcaption>Full assembly in Fusion 360, front three-quarter view.</figcaption></figure>
+   <div class="side">
+    <figure class="shot"><img src="img/ga_rear.png" alt="View from behind: the V-tail panels rise from the boom ends to an apex above the pod" width="1378" height="260" loading="lazy"><figcaption>From behind: the tail rises from the booms, clear of the ground.</figcaption></figure>
+    <figure class="shot"><img src="img/ga_side.png" alt="Side view of the pod, boom and tail" width="1400" height="290" loading="lazy"><figcaption>Side view.</figcaption></figure>
+    <figure class="shot"><img src="img/ga_iso_right.png" alt="Rear three-quarter view showing the pusher motor mount and tail" width="985" height="549" loading="lazy"><figcaption>Rear three-quarter view.</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</section>
 
 <style>
 .phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px}
@@ -304,7 +326,7 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
    <div class="part"><h3>Tail</h3><p>The booms are two 500 mm carbon tubes, 300 mm apart. The inverted V panels are 187 × 120 mm flat and rise 36.5° from the booms to meet 111 mm above them, so the tail stays clear of the ground on landing.</p></div>
   </div>
   <div class="two">
-   <div class="photo"><div><b>Photo: pod2 in Fusion</b>Iso render with both hatches open</div></div>
+   <figure class="shot"><img src="img/pod_iso.png" alt="The printed pod: nose with camera opening and cooling slots, wing saddle, and motor mount at the rear" width="1078" height="713" loading="lazy"><figcaption>The pod, printed in seven parts: nose, middle and rear shells, two bays, battery tray and VTX plate.</figcaption></figure>
    <div class="photo"><div><b>Photo: printed wing sections on the spar</b>Base through Tip, before covering</div></div>
   </div>
  </div>
