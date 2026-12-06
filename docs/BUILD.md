@@ -1,0 +1,122 @@
+# WhaleShark build guide
+
+This is the full build, from printing to first flight. Every length is in millimetres. Positions are measured from the **wing leading edge (LE)**, not the nose, because the nose length is a parameter in the CAD and may differ between versions.
+
+> **Status:** WhaleShark has not flown yet. The design passed XFLR5 stability analysis, but the first airframe balanced tail-heavy in plain PLA. Read [Balance](#6-balance) before you print.
+
+## 0. What you need
+
+- Parts: [`bom/BOM.csv`](../bom/BOM.csv). Roughly $315 for the airframe and electronics, plus video and a radio if you don't own them.
+- Printer: any bed of at least 220 x 220 mm that can print LW-PLA and PETG.
+- Tools: soldering iron (temperature controlled, 350 to 400 C), hex drivers, hobby knife, 220 and 400 grit sandpaper, a hacksaw or rotary tool with a cut-off wheel for carbon, a dust mask for cutting carbon.
+- Software: INAV Configurator 9.1.x, ExpressLRS Configurator, DJI Assistant or the goggles for O4 setup.
+
+## 1. Print the parts
+
+| Part | Material | Walls | Infill | Orientation |
+|---|---|---|---|---|
+| Wing sections (8, four per side) | LW-PLA | 2 perimeters | 0 to 5% gyroid | Standing on the root face |
+| Ailerons (2) | LW-PLA | 2 | 0 to 5% | Standing on the root end |
+| V-tail panels and ruddervators | LW-PLA | 2 | 0 to 5% | Standing on the root end |
+| Pod and hatches | PETG | 3 | 8 to 12% gyroid | Upright |
+| Motor mount | PETG | 4 | 25% or more | Flat |
+| Boom and tail fittings | PETG | 4 | 40% | Flat, as modelled |
+
+- Calibrate LW-PLA flow on a test cube first. It foams to about half density; print slowly (25 to 40 mm/s) at the temperature its maker gives.
+- The wire channels inside the wings have peaked roofs so they print without support. Do not add supports inside them.
+- Print one hinge test piece before the full wing set and adjust the clearance to your printer.
+- Weigh every part as it comes off the printer and log it. The tail parts matter most: each gram at the tail needs about 2.5 grams of extra nose weight to balance.
+
+## 2. Wing
+
+1. Cut one carbon tube to the full wing span (1050 mm). Scuff the ends and the middle 300 mm with 220 grit.
+2. Slide the right-wing sections onto the spar in order: Base, Middle 1, Middle 2, Tip. Repeat for the left.
+3. Dry-fit everything before any glue. Check the sections sit flush with no twist; sight down the trailing edge.
+4. Epoxy only at the root and tip sections. The middle sections may float on the spar so a damaged section can be replaced.
+5. Install the aileron servos in their pockets in Middle 2 with the output arm aft. Run each lead through the wing channel to the root.
+6. Fit the ailerons and check they move freely through full travel without binding.
+
+## 3. Booms and tail
+
+1. Cut the second carbon tube into two 500 mm booms.
+2. Fix the booms to the wing spar at 150 mm either side of centre (300 mm apart). Epoxy after checking both are parallel and level, viewed from the front and from above.
+3. Fit the tail fittings to the boom ends. The V-tail panels sit inverted, 36.5 degrees below horizontal, meeting at an apex 111 mm below the booms.
+4. Install a servo in each tail panel root, fit the ruddervators (40 mm chord, hinge 80 mm back from the panel LE) and connect the pushrods.
+5. Run the ruddervator leads (with 500 mm extensions) forward along the booms and into the wing through the tail-lead channel branch.
+
+Check: the tail leading edge should be 407.5 mm behind the wing leading edge, which gives the 400 mm tail arm from quarter chord to quarter chord.
+
+## 4. Pod and electronics
+
+The wiring diagram and soldering guide are linked from the project site. The summary:
+
+| Device | Connects to | Power |
+|---|---|---|
+| Battery (XT60) | FC battery pads | 4S, 14.8 V nominal |
+| ESC signal | S1 | Red wire removed |
+| Aileron servos | S3, S4 | Vx rail (5 V) |
+| Ruddervator servos | S5, S6 | Vx rail (5 V) |
+| ELRS-R24-D | UART2 (CRSF) | 5 V |
+| M10Q-5883 GPS | UART3, compass on I2C | 5 V |
+| DJI O4 | UART1 (MSP DisplayPort) | 9 V pad (jumper set to 9 V) |
+
+1. Solder the FC in this order: ESC pads, battery pads, receiver, GPS, O4. Clean flux and inspect each joint before the next.
+2. Smoke-stop the first power-up: use a smoke stopper or a fused lead, no props, nothing else plugged in.
+3. Mount the FC on soft standoffs as far forward as the pod allows.
+4. Mount the GPS on top of the pod, arrow forward, at least 10 cm from the ESC and battery leads.
+5. Mount the motor on the PETG motor mount with M3 screws. Check the screws do not touch the windings.
+6. The servos run on the Vx regulator, which needs battery power. They will not move on USB alone.
+
+## 5. INAV setup
+
+Flash INAV 9.1.x, target **MATEKF405SE**, with full chip erase. Then:
+
+1. **Ports:** UART1 MSP DisplayPort, UART2 Serial RX, UART3 GPS.
+2. **Configuration:** receiver type Serial, protocol CRSF. GPS on, protocol UBLOX, Galileo on. Magnetometer on (QMC5883 on the M10Q-5883). Battery current scale 150.
+3. **Mixer:** choose the airplane V-tail preset, then match outputs to the table in section 4.
+4. **Calibrate** the accelerometer on a level surface, then the compass outdoors away from metal.
+5. **Bind** the receiver: same binding phrase in the radio and the receiver via ExpressLRS Configurator.
+6. **Surface directions.** Check each one three times. Reversed controls cause more first-flight crashes than any design error.
+   - Right roll stick: right aileron up, left aileron down.
+   - Pull back on pitch: both ruddervators trailing edges up.
+   - Right yaw: viewed from behind, both ruddervator trailing edges move to the right. On an inverted V this means the right panel goes down and the left goes up; confirm by looking, not by reasoning.
+   - In Angle mode, roll the airplane right by hand: the right aileron should go down to correct it.
+7. **Failsafe:** set RTH, check it by switching the radio off with props removed.
+8. **Modes:** Angle for the first flights, plus Manual and RTH on switches. Arm on a switch.
+
+Save a `diff all` from the CLI into `inav/` when your setup is working.
+
+## 6. Balance
+
+- **Target CG: 37.5 mm behind the wing LE** (25% of the 150 mm chord).
+- **First flights: 30 to 35 mm behind the LE.** Never aft of 37.5 mm until the airplane has flown.
+- Balance with everything installed, battery included, props on. Support it with fingertips under the wing at the mark; it should sit level or slightly nose-down.
+
+If it is tail-heavy, fix it in this order:
+
+1. Print the tail and outer wing sections in LW-PLA, not plain PLA.
+2. Move electronics forward: FC, receiver and O4 into the nose.
+3. Slide the battery as far forward as the bay allows. A heavier pack moved forward also helps.
+4. Add ballast in the nose only for the last few millimetres.
+
+The first prototype measured near 75% of chord in plain PLA, so this is not optional.
+
+## 7. Before the first flight
+
+- [ ] CG between 30 and 35 mm behind the LE
+- [ ] All surfaces move the right way in Manual and in Angle mode
+- [ ] Throws: roughly 10 mm up and down on ailerons and ruddervators, measured at the trailing edge, to start
+- [ ] Prop is the EP pusher, spins the right way, nut tight
+- [ ] Failsafe tested with props off
+- [ ] GPS has a fix and home is set before arming
+- [ ] Range check passed
+- [ ] Battery fully charged, 16.8 V
+- [ ] Wing and booms do not flex or twist when you twist the airplane gently by the tail
+
+Launch: hand launch, wings level, about 60 to 70% throttle, nose a few degrees up. Climb straight ahead, trim, then turn. Land motor-off to protect the prop.
+
+## Open items
+
+- Neutral point rerun on the final tail geometry (the tail grew from the analysed 29 degrees to 36.5 degrees).
+- Flight-tested throws, rates and PIDs.
+- Measured flight time and all-up weight.

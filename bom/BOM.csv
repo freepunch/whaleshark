@@ -1,0 +1,20 @@
+Category,Part,Specific part used,Qty,Approx unit price USD,Approx unit weight g,Notes
+Power,Motor,2814 1400KV outrunner,1,18,115,Brisk setup. 1000KV variant from the same listing fits the same mount for longer flights
+Power,ESC,Hobbywing Skywalker 50A V2,1,30,38,Pull the red wire from the signal plug before connecting to the FC
+Power,Propeller,APC 9x6EP pusher (LP09060EP),3,4,18,Must be the EP pusher version. Buy spares; belly landings break props
+Power,Battery,Zeee 4S 2200 mAh 50C XT60,1,25,250,Shorty packs fit the bay best
+Power,Battery lead,XT60 female pigtail 14 AWG,1,5,8,Soldered to the FC battery pads. Battery side is male
+Flight control,Flight controller,Matek F405-WING-V2,1,42,25,INAV target MATEKF405SE
+Flight control,Receiver,Matek ELRS-R24-D,1,20,2,CRSF on UART2
+Flight control,GPS + compass,Matek M10Q-5883,1,25,12,UART3 plus I2C. Mount at least 10 cm from ESC and power leads
+Flight control,Servos,MG90S metal gear 9 g,4,4,13.6,Two ailerons and two ruddervators. 300 mm leads help
+Video,Air unit,DJI O4 (Flywoo O4 Wide set),1,0,0,Price and weight vary by kit. Powered from the FC 9 V pad
+Radio,Transmitter,RadioMaster Boxer ELRS 2.4 GHz,1,140,0,Any ELRS radio works
+Structure,Carbon tube,10 mm OD x 8 mm ID x 1000 mm,2,10,60,One tube is the wing spar. The other is cut into two 500 mm booms
+Structure,Filament,LW-PLA 1 kg,1,35,0,Wing and tail sections. Plain PLA works but makes the airplane tail-heavy
+Structure,Filament,PETG 1 kg,1,22,0,Pod and motor mount
+Hardware,Control horns and pushrods,Horn + clevis kit with 1.2 mm Z-rods,1,10,10,Four surfaces plus spares
+Hardware,Servo extensions,500 mm JR/Futaba,4,1.5,6,Ruddervator leads run from the tail through the wing channels
+Hardware,Screws,M2 and M3 assortment,1,8,10,M3 for motor mount; M2 self-tappers for servos
+Consumables,Epoxy,5-minute and 30-minute,1,10,15,Spar and boom joints. Scuff the carbon first
+Consumables,Wiring,Heat shrink and silicone wire 22-26 AWG,1,10,10,

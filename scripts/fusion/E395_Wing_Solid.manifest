@@ -1,0 +1,10 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "script",
+    "author": "Noah Campbell",
+    "description": {
+        "": "Builds the E395 solid low-infill right semi-span wing: airfoil, spar channel, servo pocket, arm slot, section cuts, alignment pins."
+    },
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}

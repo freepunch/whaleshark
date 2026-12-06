@@ -1,0 +1,10 @@
+{
+    "autodeskProduct": "Fusion360",
+    "type": "script",
+    "author": "Noah Campbell",
+    "description": {
+        "": "Generates a closed NACA 0012 tail profile sketch at 120mm chord on the XZ plane."
+    },
+    "supportedOS": "windows|mac",
+    "editEnabled": true
+}
