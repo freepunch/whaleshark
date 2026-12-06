@@ -30,6 +30,7 @@ An open-source, 3D-printed twin-boom pusher FPV airplane. 1050 mm span, E395 win
 | `airfoils/` | E395 and NACA 0012 coordinates, Selig format, for XFLR5 or CAD |
 | `scripts/fusion/` | Fusion 360 scripts that generate the wing and tail sections |
 | `inav/` | INAV configuration |
+| `site/` | The project website, one self-contained HTML page |
 
 ## License
 
@@ -38,3 +39,7 @@ An open-source, 3D-printed twin-boom pusher FPV airplane. 1050 mm span, E395 win
 ## Safety
 
 Fly under the rules where you live. In the US that means FAA Part 107 or the recreational exception, with TRUST certificate and Remote ID where required. Always bench-test with the prop removed.
+
+## Project site
+
+The documentation site is one self-contained page, `site/index.html`. Open it in any browser; it needs no build step.
