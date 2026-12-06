@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhaleShark Wiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one schematic sheet up top, then the connection table, routing notes and a bench checklist. */
+:root{
+  --bg:#f1efea; --panel:#faf9f6; --fg:#121412; --muted:#585b54; --rule:#cdc9be; --box:#e7e4dc; --boxline:#8b877c; --warn-bg:#ece3d0; --warn-fg:#4d3b1a; --accent:#7d6a47;
+  
+  --w-bat:#c8322b; --w-5v:#d9822b; --w-9v:#7b4fc4; --w-vx:#2f8f4e; --w-sig:#2266c4; --w-mot:#8a6d1e;
+  
+  --font-body:Archivo,"Helvetica Neue",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0d0c; --panel:#141614; --fg:#ece9e1; --muted:#9a9c94; --rule:#2a2d29; --box:#1b1d1b; --boxline:#5b5d57; --warn-bg:#262117; --warn-fg:#e2cc9f; --accent:#b39d74;
+  
+  --w-bat:#ef6a5f; --w-5v:#f0a356; --w-9v:#a989ec; --w-vx:#5cc27c; --w-sig:#5d9bf0; --w-mot:#cfae5a;
+   color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d0c; --panel:#141614; --fg:#ece9e1; --muted:#9a9c94; --rule:#2a2d29; --box:#1b1d1b; --boxline:#5b5d57; --warn-bg:#262117; --warn-fg:#e2cc9f; --accent:#b39d74;
+  
+  --w-bat:#ef6a5f; --w-5v:#f0a356; --w-9v:#a989ec; --w-vx:#5cc27c; --w-sig:#5d9bf0; --w-mot:#cfae5a;
+   color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+header{display:grid;gap:6px}
+h1{font-size:1.75rem;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:70ch}
+.mono{font-family:var(--font-mono);font-size:.9em}
+.sheet{background:var(--panel);border:1px solid var(--rule);border-radius:0;overflow-x:auto}
+.sheet svg{display:block;min-width:880px;width:100%;height:auto}
+svg text{fill:var(--fg);font-family:var(--font-body)}
+svg .t-mono{font-family:var(--font-mono)}
+svg .t-muted{fill:var(--muted)}
+svg .box{fill:var(--box);stroke:var(--boxline);stroke-width:1.2}
+svg .fc{fill:var(--panel);stroke:var(--fg);stroke-width:1.6}
+svg .w{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-radius:0;padding:12px 14px;display:grid;gap:6px}
+.warn p{margin:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.cols > section{min-width:0}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:4px;width:16px;height:16px;accent-color:var(--w-sig)}
+.check input:focus-visible{outline:2px solid var(--w-sig);outline-offset:2px}
+.foot{color:var(--muted);font-size:.85rem}
+.foot a{color:var(--w-sig)}
+</style>
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.wrap>*{min-width:0}
+.brand{display:block!important;background:#0b0c0b;color:#ece9e1;background-image:linear-gradient(rgba(236,233,225,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(236,233,225,.045) 1px,transparent 1px);background-size:48px 48px}
+.brand .in{max-width:1100px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.brand a{color:#ece9e1;text-decoration:none}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:125%;letter-spacing:.04em;font-size:14px}
+.mark svg{width:28px;height:28px}
+.links{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.links a{color:#c9c5ba;padding:6px 0}
+.links a[aria-current]{color:#b39d74}
+.links a:hover,.links a:focus-visible{color:#ece9e1;text-decoration:underline;text-underline-offset:4px}
+h1{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:800!important;font-size:clamp(30px,4.4vw,46px)!important;letter-spacing:-.02em;line-height:1.05}
+h2,h3{font-stretch:108%;font-weight:700!important}
+th{text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="brand"><div class="in"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z" fill="none" stroke="#ece9e1" stroke-width="1.6"/><path d="M9 22 Q16 15 24 17 L31 13 L29 19 Q32 21 33 23 Q26 26 20 25 Q14 27 9 22 Z" fill="#b39d74"/></svg>WHALESHARK</a><nav class="links" aria-label="Pages"><a href="index.html">Build guide</a><a href="wiring.html" aria-current="page">Wiring</a><a href="soldering.html">Soldering</a></nav></div></header>
+<div class="wrap">
+<header>
+  <h1>WhaleShark Wiring</h1>
+  <p class="sub">Part of the <a href="index.html">WhaleShark build guide</a>. Matek F405-WING-V2 on INAV, 4S LiPo, Skywalker 50A ESC, 2814 pusher motor, ELRS receiver, M10Q GPS, DJI O4 air unit, four MG90S servos (two ailerons, two inverted-V ruddervators). Every connection also carries a ground wire, which the drawing leaves out.</p>
+</header>
+
+<div class="sheet" role="img" aria-label="Wiring schematic: battery feeds the flight controller, which powers and connects the ESC, receiver, GPS, video unit and four servos.">
+<svg viewBox="0 0 1040 690" xmlns="http://www.w3.org/2000/svg">
+  <!-- wires first so boxes sit on top -->
+  <!-- battery to FC -->
+  <path class="w" style="stroke:var(--w-bat)" d="M190 330 H380"/>
+  <text x="285" y="318" text-anchor="middle" font-size="12" class="t-mono">XT60 → BAT pads</text>
+  <text x="285" y="350" text-anchor="middle" font-size="11" class="t-muted">14.8 V nominal, 16.8 V full</text>
+  <!-- FC ESC pads to ESC -->
+  <path class="w" style="stroke:var(--w-bat)" d="M430 480 V530 H210"/>
+  <text x="320" y="523" text-anchor="middle" font-size="11" class="t-mono">ESC pads (battery)</text>
+  <!-- S1 signal to ESC -->
+  <path class="w" style="stroke:var(--w-sig)" d="M500 480 V565 H210"/>
+  <text x="330" y="558" text-anchor="middle" font-size="11" class="t-mono">S1 signal (red wire pulled)</text>
+  <!-- ESC to motor -->
+  <path class="w" style="stroke:var(--w-mot)" d="M95 590 V620"/>
+  <path class="w" style="stroke:var(--w-mot)" d="M115 590 V620"/>
+  <path class="w" style="stroke:var(--w-mot)" d="M135 590 V620"/>
+  <!-- O4 -->
+  <path class="w" style="stroke:var(--w-9v)" d="M300 125 V165 H410 V200"/>
+  <path class="w" style="stroke:var(--w-sig)" d="M330 125 V150 H440 V200"/>
+  <text x="250" y="160" text-anchor="end" font-size="11" class="t-mono">9 V BEC</text>
+  <text x="250" y="146" text-anchor="end" font-size="11" class="t-mono">UART1</text>
+  <!-- RX -->
+  <path class="w" style="stroke:var(--w-5v)" d="M515 125 V200"/>
+  <path class="w" style="stroke:var(--w-sig)" d="M545 125 V200"/>
+  <text x="510" y="165" text-anchor="end" font-size="11" class="t-mono">5 V</text>
+  <text x="550" y="165" font-size="11" class="t-mono">UART2</text>
+  <!-- GPS -->
+  <path class="w" style="stroke:var(--w-5v)" d="M735 125 V170 H615 V200"/>
+  <path class="w" style="stroke:var(--w-sig)" d="M765 125 V185 H645 V200"/>
+  <text x="790" y="166" font-size="11" class="t-mono">5 V, UART3</text>
+  <text x="790" y="181" font-size="11" class="t-mono">+ I2C (compass)</text>
+  <!-- servos -->
+  <path class="w" style="stroke:var(--w-vx)" d="M680 240 H820"/>
+  <path class="w" style="stroke:var(--w-vx)" d="M680 305 H820"/>
+  <path class="w" style="stroke:var(--w-vx)" d="M680 370 H820"/>
+  <path class="w" style="stroke:var(--w-vx)" d="M680 435 H820"/>
+
+  <!-- boxes -->
+  <rect class="box" x="30" y="285" width="160" height="95" rx="5"/>
+  <text x="44" y="310" font-size="14" font-weight="600">Battery</text>
+  <text x="44" y="330" font-size="12">Zeee 4S 2200 mAh 50C</text>
+  <text x="44" y="348" font-size="12" class="t-mono">XT60</text>
+  <text x="44" y="366" font-size="11" class="t-muted">sits in the nose bay</text>
+
+  <rect class="fc" x="380" y="200" width="300" height="280" rx="6"/>
+  <text x="530" y="232" text-anchor="middle" font-size="16" font-weight="600">Matek F405-WING-V2</text>
+  <text x="530" y="252" text-anchor="middle" font-size="12" class="t-muted">INAV target MATEKF405SE</text>
+  <text x="398" y="330" font-size="11" class="t-mono">BAT +/−</text>
+  <text x="398" y="345" font-size="10" class="t-muted">9–30 V in</text>
+  <text x="663" y="244" text-anchor="end" font-size="11" class="t-mono">S3</text>
+  <text x="663" y="309" text-anchor="end" font-size="11" class="t-mono">S4</text>
+  <text x="663" y="374" text-anchor="end" font-size="11" class="t-mono">S5</text>
+  <text x="663" y="439" text-anchor="end" font-size="11" class="t-mono">S6</text>
+  <text x="430" y="470" text-anchor="middle" font-size="11" class="t-mono">ESC</text>
+  <text x="500" y="470" text-anchor="middle" font-size="11" class="t-mono">S1</text>
+  <text x="530" y="300" text-anchor="middle" font-size="11" class="t-muted">Onboard regulators</text>
+  <text x="530" y="318" text-anchor="middle" font-size="11" class="t-mono">5 V · 2 A  → RX, GPS</text>
+  <text x="530" y="336" text-anchor="middle" font-size="11" class="t-mono">9 V · 2 A  → O4</text>
+  <text x="530" y="354" text-anchor="middle" font-size="11" class="t-mono">Vx 5 V · 5 A → S3–S9</text>
+  <text x="530" y="390" text-anchor="middle" font-size="11" class="t-muted">Current sensor on board,</text>
+  <text x="530" y="405" text-anchor="middle" font-size="11" class="t-muted">INAV scale 150</text>
+
+  <rect class="box" x="30" y="495" width="180" height="95" rx="5"/>
+  <text x="44" y="520" font-size="14" font-weight="600">ESC</text>
+  <text x="44" y="540" font-size="12">Hobbywing Skywalker 50A</text>
+  <text x="44" y="558" font-size="11" class="t-muted">mount forward, near battery</text>
+  <text x="44" y="574" font-size="11" class="t-muted">its 5 V BEC is not used</text>
+
+  <rect class="box" x="30" y="620" width="180" height="55" rx="5"/>
+  <text x="44" y="643" font-size="14" font-weight="600">Motor</text>
+  <text x="44" y="663" font-size="12">2814 pusher, 3 wires extended aft</text>
+
+  <rect class="box" x="210" y="30" width="180" height="95" rx="5"/>
+  <text x="224" y="55" font-size="14" font-weight="600">DJI O4 air unit</text>
+  <text x="224" y="75" font-size="12">Flywoo O4 Wide set</text>
+  <text x="224" y="93" font-size="11" class="t-muted">input 3.7–13.2 V</text>
+  <text x="224" y="110" font-size="11" class="t-muted">never on raw 4S</text>
+
+  <rect class="box" x="440" y="30" width="180" height="95" rx="5"/>
+  <text x="454" y="55" font-size="14" font-weight="600">ELRS receiver</text>
+  <text x="454" y="75" font-size="12">Matek ELRS-R24-D</text>
+  <text x="454" y="93" font-size="11" class="t-muted">CRSF, crossed TX↔RX</text>
+  <text x="454" y="110" font-size="11" class="t-muted">antennas out of the pod</text>
+
+  <rect class="box" x="660" y="30" width="180" height="95" rx="5"/>
+  <text x="674" y="55" font-size="14" font-weight="600">GPS + compass</text>
+  <text x="674" y="75" font-size="12">Matek M10Q-5883</text>
+  <text x="674" y="93" font-size="11" class="t-muted">top of pod, sky view</text>
+  <text x="674" y="110" font-size="11" class="t-muted">10 cm+ from ESC/power</text>
+
+  <rect class="box" x="820" y="215" width="190" height="50" rx="5"/>
+  <text x="834" y="237" font-size="13" font-weight="600">Left aileron</text>
+  <text x="834" y="254" font-size="11" class="t-muted">MG90S, wing channel</text>
+  <rect class="box" x="820" y="280" width="190" height="50" rx="5"/>
+  <text x="834" y="302" font-size="13" font-weight="600">Right aileron</text>
+  <text x="834" y="319" font-size="11" class="t-muted">MG90S, wing channel</text>
+  <rect class="box" x="820" y="345" width="190" height="50" rx="5"/>
+  <text x="834" y="367" font-size="13" font-weight="600">Left ruddervator</text>
+  <text x="834" y="384" font-size="11" class="t-muted">MG90S, along left boom</text>
+  <rect class="box" x="820" y="410" width="190" height="50" rx="5"/>
+  <text x="834" y="432" font-size="13" font-weight="600">Right ruddervator</text>
+  <text x="834" y="449" font-size="11" class="t-muted">MG90S, along right boom</text>
+  <text x="915" y="485" text-anchor="middle" font-size="11" class="t-muted">3-pin plugs: signal + Vx + ground</text>
+</svg>
+</div>
+
+<div class="legend" aria-label="Wire colors">
+  <span><i style="background:var(--w-bat)"></i>Battery voltage</span>
+  <span><i style="background:var(--w-5v)"></i>5 V regulator</span>
+  <span><i style="background:var(--w-9v)"></i>9 V regulator</span>
+  <span><i style="background:var(--w-vx)"></i>Servo plug (Vx power + signal)</span>
+  <span><i style="background:var(--w-sig)"></i>Signal / data</span>
+  <span><i style="background:var(--w-mot)"></i>Motor phases</span>
+</div>
+
+<div class="warn">
+  <p><strong>Two things that can damage parts</strong></p>
+  <p>The O4 accepts 3.7 to 13.2 V. A full 4S pack is 16.8 V, so power it only from the 9 V pad, never from the battery pads.</p>
+  <p>Pull the red center wire out of the ESC's signal plug and tape it back. The servo rail is already powered by the board's Vx regulator, and two regulators on one rail fight each other.</p>
+</div>
+
+<section>
+  <h2>Connection list</h2>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Device</th><th>Flight controller pads</th><th>Power</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Battery</td><td class="mono">BAT+ / BAT−</td><td><span class="chip" style="background:var(--w-bat)"></span>14.8 V</td><td>Solder the XT60 pigtail to the board's main pads.</td></tr>
+      <tr><td>ESC power</td><td class="mono">ESC+ / ESC−</td><td><span class="chip" style="background:var(--w-bat)"></span>14.8 V</td><td>The board's current sensor sits between these and the battery pads.</td></tr>
+      <tr><td>ESC signal</td><td class="mono">S1</td><td>none</td><td>Signal and ground only. INAV's plane layout puts the motor on S1.</td></tr>
+      <tr><td>Motor</td><td>to ESC</td><td><span class="chip" style="background:var(--w-mot)"></span>3 phases</td><td>Any order. Swap two wires if it spins the wrong way.</td></tr>
+      <tr><td>ELRS receiver</td><td class="mono">RX2, TX2, 5V, G</td><td><span class="chip" style="background:var(--w-5v)"></span>5 V</td><td>Receiver TX to RX2, receiver RX to TX2. Ports tab: Serial RX on UART2, receiver type CRSF.</td></tr>
+      <tr><td>GPS</td><td class="mono">RX3, TX3, 5V, G</td><td><span class="chip" style="background:var(--w-5v)"></span>5 V</td><td>GPS TX to RX3, GPS RX to TX3. Ports tab: GPS on UART3.</td></tr>
+      <tr><td>Compass</td><td class="mono">I2C (SDA, SCL)</td><td>from GPS lead</td><td>Use the JST-GH I2C cable that comes with the board.</td></tr>
+      <tr><td>DJI O4</td><td class="mono">9V, G, TX1, RX1</td><td><span class="chip" style="background:var(--w-9v)"></span>9 V</td><td>O4 RX to TX1, O4 TX to RX1. Ports tab: MSP DisplayPort on UART1 for the goggles OSD. Leave the 12 V jumper open.</td></tr>
+      <tr><td>Left aileron</td><td class="mono">S3</td><td><span class="chip" style="background:var(--w-vx)"></span>Vx 5 V</td><td>300 mm lead plus a 500 mm extension.</td></tr>
+      <tr><td>Right aileron</td><td class="mono">S4</td><td><span class="chip" style="background:var(--w-vx)"></span>Vx 5 V</td><td>300 mm lead plus a 500 mm extension.</td></tr>
+      <tr><td>Left ruddervator</td><td class="mono">S5</td><td><span class="chip" style="background:var(--w-vx)"></span>Vx 5 V</td><td>300 mm lead plus a 500 mm extension.</td></tr>
+      <tr><td>Right ruddervator</td><td class="mono">S6</td><td><span class="chip" style="background:var(--w-vx)"></span>Vx 5 V</td><td>300 mm lead plus a 500 mm extension.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<div class="cols">
+<section>
+  <h2>Routing in the airframe</h2>
+  <ul class="plain">
+    <li>Battery, ESC, flight controller and receiver go forward in the pod. The tail sits 578 mm behind the CG, so every gram up front helps the balance.</li>
+    <li>Extend the three motor wires back to the motor. Keep the battery-to-ESC leads short.</li>
+    <li>GPS on top of the pod, at least 10 cm from the ESC and battery leads.</li>
+    <li>Aileron leads run in each wing's spanwise channel to the root, then into the pod.</li>
+    <li>Ruddervator leads run along the underside of each boom (tape every 50 mm), into the wing's tail-lead channel, then along the spanwise channel to the root.</li>
+    <li>Label each servo plug with its pad (S3 to S6) before closing the pod.</li>
+  </ul>
+</section>
+<section>
+  <h2>Before the first power-up</h2>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox" id="c1"><span>Props off.</span></label></li>
+    <li><label><input type="checkbox" id="c2"><span>Red wire pulled from the ESC signal plug.</span></label></li>
+    <li><label><input type="checkbox" id="c3"><span>O4 on the 9 V pad, 12 V jumper open. Measured 9 V with a meter first.</span></label></li>
+    <li><label><input type="checkbox" id="c4"><span>No short between BAT+ and BAT− (meter, continuity mode).</span></label></li>
+    <li><label><input type="checkbox" id="c5"><span>INAV Ports tab: UART1 MSP DisplayPort, UART2 Serial RX, UART3 GPS.</span></label></li>
+    <li><label><input type="checkbox" id="c6"><span>Mixer tab: V-tail airplane preset. Check which output it gives each surface and move plugs to match.</span></label></li>
+    <li><label><input type="checkbox" id="c7"><span>Pull back: both ruddervator trailing edges go up. Right yaw: right ruddervator up, left down (the reverse of a normal V-tail, because the tail apex points up). Right roll: right aileron up.</span></label></li>
+    <li><label><input type="checkbox" id="c8"><span>Motor spins the pusher prop so it blows air backward.</span></label></li>
+    <li><label><input type="checkbox" id="c9"><span>Failsafe set to RTH and tested with the radio off.</span></label></li>
+  </ul>
+</section>
+</div>
+
+<p class="foot">Pad assignments follow INAV's plane layout for this board (S1 motor, S3 to S8 servos); UART numbers are a suggested allocation you set in the Ports tab, so any free UART works if you wire it differently. Specs from <a href="https://www.mateksys.com/?p=10954" target="_blank" rel="noopener">Matek F405-WING-V2</a> and <a href="https://www.dji.com/support/product/o4-air-unit" target="_blank" rel="noopener">DJI O4 Air Unit</a>.</p>
+</div>
+
+<script>
+(function(){
+  var KEY='whaleshark-wiring-checks';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  var boxes=document.querySelectorAll('#checklist input[type=checkbox]');
+  boxes.forEach(function(b){
+    if(saved[b.id]) b.checked=true;
+    b.addEventListener('change',function(){
+      saved[b.id]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>

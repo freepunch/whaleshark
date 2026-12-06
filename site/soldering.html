@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhaleShark FC Soldering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: kit and settings up top, then the build in order (each step a card with its own checks), joint diagrams, then power-up test. */
+:root{
+  --bg:#f1efea; --panel:#faf9f6; --fg:#121412; --muted:#585b54; --rule:#cdc9be; --box:#e7e4dc; --boxline:#8b877c; --warn-bg:#ece3d0; --warn-fg:#4d3b1a; --accent:#7d6a47;
+  --board:#2f6b4a; --pad:#c9a24a; --solder:#a8b0ba; --wire:#c8322b; --wire2:#2266c4;
+  --good:#2f8f4e; --bad:#c8322b; 
+  
+  --font-body:Archivo,"Helvetica Neue",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0d0c; --panel:#141614; --fg:#ece9e1; --muted:#9a9c94; --rule:#2a2d29; --box:#1b1d1b; --boxline:#5b5d57; --warn-bg:#262117; --warn-fg:#e2cc9f; --accent:#b39d74;
+  --board:#3f8a60; --pad:#d9b55e; --solder:#c3cad3; --wire:#ef6a5f; --wire2:#5d9bf0;
+  --good:#5cc27c; --bad:#ef6a5f; 
+   color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d0c; --panel:#141614; --fg:#ece9e1; --muted:#9a9c94; --rule:#2a2d29; --box:#1b1d1b; --boxline:#5b5d57; --warn-bg:#262117; --warn-fg:#e2cc9f; --accent:#b39d74;
+  --board:#3f8a60; --pad:#d9b55e; --solder:#c3cad3; --wire:#ef6a5f; --wire2:#5d9bf0;
+  --good:#5cc27c; --bad:#ef6a5f; 
+   color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+header{display:grid;gap:6px}
+h1{font-size:1.75rem;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:1.2rem;font-weight:600;margin:0 0 10px;text-wrap:balance}
+h3{font-size:1rem;font-weight:600;margin:0;text-wrap:balance}
+p{margin:0}
+.sub{color:var(--muted);max-width:70ch}
+.mono{font-family:var(--font-mono);font-size:.9em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.cols > *{min-width:0}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:0;padding:16px;display:grid;gap:10px;align-content:start}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td{font-variant-numeric:tabular-nums}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-radius:0;padding:12px 14px;display:grid;gap:6px}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{background:var(--panel);border:1px solid var(--rule);border-radius:0;padding:16px;display:grid;grid-template-columns:44px 1fr;gap:4px 14px}
+.step > .n{grid-row:span 3;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:600;font-family:var(--font-mono)}
+.step > div{min-width:0;display:grid;gap:8px}
+.why{color:var(--muted);font-size:.9rem}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:4px;width:16px;height:16px;flex:none;accent-color:var(--accent)}
+.check input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.joints{background:var(--panel);border:1px solid var(--rule);border-radius:0;overflow-x:auto}
+.joints svg{display:block;min-width:720px;width:100%;height:auto}
+svg text{fill:var(--fg);font-family:var(--font-body)}
+svg .muted{fill:var(--muted)}
+.progress{font-family:var(--font-mono);font-size:.85rem;color:var(--muted)}
+.foot{color:var(--muted);font-size:.85rem}
+.foot a{color:var(--accent)}
+@media (max-width:480px){.step{grid-template-columns:1fr}.step > .n{grid-row:auto}}
+</style>
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.wrap>*{min-width:0}
+.brand{display:block!important;background:#0b0c0b;color:#ece9e1;background-image:linear-gradient(rgba(236,233,225,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(236,233,225,.045) 1px,transparent 1px);background-size:48px 48px}
+.brand .in{max-width:1100px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.brand a{color:#ece9e1;text-decoration:none}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:125%;letter-spacing:.04em;font-size:14px}
+.mark svg{width:28px;height:28px}
+.links{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.links a{color:#c9c5ba;padding:6px 0}
+.links a[aria-current]{color:#b39d74}
+.links a:hover,.links a:focus-visible{color:#ece9e1;text-decoration:underline;text-underline-offset:4px}
+h1{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:800!important;font-size:clamp(30px,4.4vw,46px)!important;letter-spacing:-.02em;line-height:1.05}
+h2,h3{font-stretch:108%;font-weight:700!important}
+th{text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="brand"><div class="in"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z" fill="none" stroke="#ece9e1" stroke-width="1.6"/><path d="M9 22 Q16 15 24 17 L31 13 L29 19 Q32 21 33 23 Q26 26 20 25 Q14 27 9 22 Z" fill="#b39d74"/></svg>WHALESHARK</a><nav class="links" aria-label="Pages"><a href="index.html">Build guide</a><a href="wiring.html">Wiring</a><a href="soldering.html" aria-current="page">Soldering</a></nav></div></header>
+<div class="wrap">
+<header>
+  <h1>WhaleShark FC Soldering</h1>
+  <p class="sub">Soldering the Matek F405-WING-V2 for WhaleShark, in build order. Pad names match the <a href="wiring.html">wiring page</a>. The board ships with its pin headers loose, so every connection here is a solder joint you make.</p>
+  <p class="progress" id="progress">0 of 0 checks done</p>
+</header>
+
+<div class="warn">
+  <p><strong>Before you heat anything:</strong> plug the bare board into USB, open INAV Configurator, flash the MATEKF405SE target (INAV 9.1.x) and tilt it to watch the 3D model move. A dead board is easy to return before it has solder on it, and close to impossible after.</p>
+</div>
+
+<div class="cols">
+  <section class="panel">
+    <h2>Tools and supplies</h2>
+    <ul class="plain">
+      <li>Iron with temperature control and two tips: a fine conical or 1.6 mm chisel, and a 3 mm or larger chisel</li>
+      <li>63/37 leaded rosin-core solder, 0.6 to 0.8 mm</li>
+      <li>Flux pen or paste (no-clean)</li>
+      <li>Wire: 14 AWG silicone for power, 26 to 28 AWG silicone for signals</li>
+      <li>XT60 pigtail, female (your battery's plug is male), 14 AWG leads</li>
+      <li>Heat-shrink in 3 mm and 6 mm, plus a heat gun or lighter</li>
+      <li>Multimeter with continuity beep</li>
+      <li>Isopropyl alcohol and an old toothbrush</li>
+      <li>Helping hands or a vise, and tape to hold the board</li>
+      <li>Smoke stopper or a fuse for the first power-up (recommended)</li>
+    </ul>
+  </section>
+  <section class="panel">
+    <h2>Iron settings</h2>
+    <div class="tablewrap" style="border:0">
+    <table style="min-width:0">
+      <thead><tr><th>Joint</th><th>Tip</th><th>Temp</th><th>Contact time</th></tr></thead>
+      <tbody>
+        <tr><td>Header pins, signal pads</td><td>Fine</td><td class="mono">330–350 °C</td><td>2–3 s</td></tr>
+        <tr><td>5 V, 9 V, ground pads</td><td>Fine</td><td class="mono">350 °C</td><td>2–3 s</td></tr>
+        <tr><td>Battery and ESC pads</td><td>Large chisel</td><td class="mono">400–430 °C</td><td>Until solder flows, under 8 s</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="why">The big pads connect to wide copper planes that soak up heat. A larger tip at higher temperature heats them quickly, which is gentler on the board than holding a small tip there for a long time.</p>
+  </section>
+</div>
+
+<section>
+  <h2>What a good joint looks like</h2>
+  <div class="joints" role="img" aria-label="Side views of four solder joints: a good joint with a smooth concave fillet, a cold joint that is lumpy and dull, a joint with too much solder balled up, and a bridge connecting two pads.">
+  <svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg">
+    <!-- Good -->
+    <g transform="translate(20 0)">
+      <rect x="0" y="150" width="190" height="16" fill="var(--board)"/>
+      <rect x="40" y="144" width="110" height="7" fill="var(--pad)"/>
+      <rect x="55" y="128" width="130" height="10" rx="5" fill="var(--wire)"/>
+      <path d="M40 144 Q60 140 70 130 L140 130 Q145 140 150 144 Z" fill="var(--solder)"/>
+      <circle cx="18" cy="35" r="11" fill="none" stroke="var(--good)" stroke-width="2.5"/>
+      <path d="M12 35 l5 5 l8 -10" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="38" y="40" font-size="15" font-weight="600">Good</text>
+      <text x="0" y="66" font-size="12" class="muted">Smooth, shiny, concave.</text>
+      <text x="0" y="82" font-size="12" class="muted">Wire strands visible.</text>
+      <text x="0" y="98" font-size="12" class="muted">Covers the whole pad.</text>
+    </g>
+    <!-- Cold -->
+    <g transform="translate(240 0)">
+      <rect x="0" y="150" width="190" height="16" fill="var(--board)"/>
+      <rect x="40" y="144" width="110" height="7" fill="var(--pad)"/>
+      <rect x="55" y="122" width="130" height="10" rx="5" fill="var(--wire)"/>
+      <path d="M70 132 q8 -10 18 -2 q10 -9 18 0 q9 -8 16 2 L122 136 L70 136 Z" fill="var(--solder)"/>
+      <circle cx="18" cy="35" r="11" fill="none" stroke="var(--bad)" stroke-width="2.5"/>
+      <path d="M13 30 l10 10 M23 30 l-10 10" stroke="var(--bad)" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="38" y="40" font-size="15" font-weight="600">Cold</text>
+      <text x="0" y="66" font-size="12" class="muted">Dull and lumpy, sits on top.</text>
+      <text x="0" y="82" font-size="12" class="muted">Pad not wetted underneath.</text>
+      <text x="0" y="98" font-size="12" class="muted">Fix: flux, reheat until it flows.</text>
+    </g>
+    <!-- Blob -->
+    <g transform="translate(460 0)">
+      <rect x="0" y="150" width="190" height="16" fill="var(--board)"/>
+      <rect x="40" y="144" width="110" height="7" fill="var(--pad)"/>
+      <rect x="55" y="128" width="130" height="10" rx="5" fill="var(--wire)"/>
+      <ellipse cx="95" cy="126" rx="50" ry="22" fill="var(--solder)"/>
+      <circle cx="18" cy="35" r="11" fill="none" stroke="var(--bad)" stroke-width="2.5"/>
+      <path d="M13 30 l10 10 M23 30 l-10 10" stroke="var(--bad)" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="38" y="40" font-size="15" font-weight="600">Too much</text>
+      <text x="0" y="66" font-size="12" class="muted">Ball shape hides the joint.</text>
+      <text x="0" y="82" font-size="12" class="muted">Can reach the next pad.</text>
+      <text x="0" y="98" font-size="12" class="muted">Fix: flux, wick off the extra.</text>
+    </g>
+    <!-- Bridge -->
+    <g transform="translate(680 0)">
+      <rect x="0" y="150" width="200" height="16" fill="var(--board)"/>
+      <rect x="20" y="144" width="60" height="7" fill="var(--pad)"/>
+      <rect x="120" y="144" width="60" height="7" fill="var(--pad)"/>
+      <path d="M22 144 Q50 128 80 136 L120 136 Q150 128 178 144 Z" fill="var(--solder)"/>
+      <circle cx="18" cy="35" r="11" fill="none" stroke="var(--bad)" stroke-width="2.5"/>
+      <path d="M13 30 l10 10 M23 30 l-10 10" stroke="var(--bad)" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="38" y="40" font-size="15" font-weight="600">Bridge</text>
+      <text x="0" y="66" font-size="12" class="muted">Solder joins two pads.</text>
+      <text x="0" y="82" font-size="12" class="muted">A short circuit.</text>
+      <text x="0" y="98" font-size="12" class="muted">Fix: flux, drag the tip between.</text>
+    </g>
+    <text x="450" y="210" text-anchor="middle" font-size="12" class="muted">Side view: board (green), copper pad (gold), wire (red), solder (grey)</text>
+  </svg>
+  </div>
+</section>
+
+<section>
+  <h2>The basic move, for every wire</h2>
+  <div class="cols">
+    <div class="panel">
+      <ul class="plain">
+        <li><strong>Tin the pad.</strong> Flux, touch the iron to the pad, feed a little solder until the pad has a thin, shiny dome.</li>
+        <li><strong>Tin the wire.</strong> Strip 2 to 3 mm (5 to 6 mm on 14 AWG), twist the strands, flux, and flow solder in until they're coated but still flexible past the end.</li>
+        <li><strong>Join.</strong> Lay the wire on the pad, touch the iron on top. Both domes melt together. Hold the wire still until the joint goes from shiny-wet to solid, about 2 seconds.</li>
+        <li><strong>Check.</strong> Tug gently. It should look like the "Good" drawing.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <ul class="plain">
+        <li>Feed solder to the joint, not to the iron tip. Solder on the tip only carries flux to the wrong place.</li>
+        <li>If solder won't flow, add flux before adding heat.</li>
+        <li>Wipe the tip on brass wool before every joint, and leave a little solder on it when you set it down.</li>
+        <li>Slide heat-shrink onto the wire before you join it, when the far end is also connected.</li>
+        <li>Work with the board taped flat to the bench so it can't move while a joint cools.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Build order</h2>
+  <p class="sub" style="margin-bottom:14px">Small parts first, big power pads next, then the signal wires. The power pads take the most heat, so they go on before thin wires sit next to them and before the headers make the board awkward to hold flat.</p>
+  <div class="steps">
+
+    <article class="step">
+      <div class="n">1</div>
+      <div>
+        <h3>Servo header pins (S1 to S6)</h3>
+        <p>Break off a 3-row strip of the supplied pins for S1 to S6 (add S7 to S9 if you want spares). Push them into the holes from the top, flip the board onto the pins so it rests flat, and solder from the bottom. Do one pin at each end first, check the strip is straight and square, then do the rest.</p>
+        <p class="why">The pins carry the servos and the ESC signal. Each column is signal, Vx power and ground, matching a standard servo plug; the board's silkscreen marks which row is which.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" id="s1a"><span>Pins straight and fully seated, board flat on the bench</span></label></li>
+          <li><label><input type="checkbox" id="s1b"><span>Every pin has a small cone of solder on the bottom, no bridges between neighbours</span></label></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="n">2</div>
+      <div>
+        <h3>Battery pads (BAT+ and BAT−)</h3>
+        <p>Switch to the large chisel tip at 400 to 430 °C. Tin both pads generously. Cut the XT60 pigtail leads to reach from the board to where the battery plugs in, leaving a little slack. Tin the leads, then join: red to BAT+, black to BAT−. Hold each wire still while it cools.</p>
+        <p class="why">Get this polarity wrong and the board is destroyed the moment you plug in. Check the + and − marks on the board twice before the iron touches it.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" id="s2a"><span>Red to BAT+, black to BAT−, checked against the silkscreen</span></label></li>
+          <li><label><input type="checkbox" id="s2b"><span>Joints are shiny and wet the full pad, no stray strands</span></label></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="n">3</div>
+      <div>
+        <h3>ESC power pads</h3>
+        <p>Same tip and temperature. Solder the ESC's red and black battery leads to the board's ESC+ and ESC− pads. Keep these leads short, because the ESC sits forward next to the battery.</p>
+        <p class="why">The board's current sensor sits between the battery pads and the ESC pads, which is how INAV knows how much current you're drawing. That only works if the ESC takes power here and not straight from the battery.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" id="s3a"><span>ESC red to ESC+, black to ESC−</span></label></li>
+          <li><label><input type="checkbox" id="s3b"><span>Continuity beep from BAT− to ESC− (they're connected), and no beep from BAT+ to BAT−</span></label></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="n">4</div>
+      <div>
+        <h3>ELRS receiver (UART2 and 5 V)</h3>
+        <p>Back to the fine tip at 330 to 350 °C. Four wires from the receiver: 5 V, ground, and its two data lines. They cross: receiver TX goes to the board's RX2, receiver RX goes to TX2. Cut them to length so the receiver sits where its antennas can run out of the pod.</p>
+        <p class="why">Crossed data lines are the most common reason a receiver binds but the flight controller sees nothing. If that happens, swap the two data wires.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" id="s4a"><span>Receiver TX → RX2, receiver RX → TX2</span></label></li>
+          <li><label><input type="checkbox" id="s4b"><span>Receiver power on a 5 V pad, not 9 V or Vx</span></label></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="n">5</div>
+      <div>
+        <h3>GPS (UART3, 5 V and I2C)</h3>
+        <p>The M10Q-5883 has its data lines to solder plus a compass on I2C. Solder GPS TX to RX3, GPS RX to TX3, and its 5 V and ground to a 5 V pair. The compass connects through the JST-GH I2C cable that comes with the board, so that part plugs in with no solder.</p>
+        <p class="why">Make these wires long enough to put the GPS on top of the pod, at least 10 cm from the ESC and battery leads. Magnetic noise from high-current wires throws the compass off.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" id="s5a"><span>GPS TX → RX3, GPS RX → TX3, power on 5 V</span></label></li>
+          <li><label><input type="checkbox" id="s5b"><span>I2C cable plugged in, wires long enough to reach the top of the pod</span></label></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="n">6</div>
+      <div>
+        <h3>DJI O4 (UART1 and 9 V)</h3>
+        <p>The O4's cable has power, ground and two data wires (its remaining wires are for DJI's own controller, which you're not using). Power goes to the 9 V pad and ground. Data crosses: O4 RX to TX1, O4 TX to RX1. Leave the 12 V jumper pad unbridged so that pad stays at 9 V.</p>
+        <p class="why">This is the joint that can kill the most expensive part on the plane. The O4 is rated 3.7 to 13.2 V, and the battery pads carry up to 16.8 V. Do not plug the O4 in until step 8 has confirmed 9 V on that pad.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" id="s6a"><span>O4 power wire on the 9 V pad, 12 V jumper open</span></label></li>
+          <li><label><input type="checkbox" id="s6b"><span>O4 RX → TX1, O4 TX → RX1</span></label></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="n">7</div>
+      <div>
+        <h3>Clean and inspect</h3>
+        <p>Scrub every joint with isopropyl alcohol and the toothbrush to remove flux, then let it dry fully. Look at each joint under good light, ideally with a magnifier or your phone camera zoomed in. Compare against the four drawings above.</p>
+        <p class="why">Flux residue can hide bridges and, over time, collect moisture. Cleaning first makes problems visible.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" id="s7a"><span>Board clean and dry</span></label></li>
+          <li><label><input type="checkbox" id="s7b"><span>No bridges, no cold joints, no loose strands touching neighbouring pads</span></label></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="n">8</div>
+      <div>
+        <h3>Meter checks, then first power</h3>
+        <p>With nothing plugged in, use continuity mode to check for shorts, then power the board through a smoke stopper (or a fused lead) and measure the regulators with the meter in DC volts.</p>
+        <div class="tablewrap">
+          <table style="min-width:420px">
+            <thead><tr><th>Check</th><th>Meter</th><th>Expect</th></tr></thead>
+            <tbody>
+              <tr><td>BAT+ to BAT−</td><td>Continuity</td><td>No beep (a brief beep that stops is the capacitors charging)</td></tr>
+              <tr><td>5 V pad to ground</td><td>Continuity</td><td>No steady beep</td></tr>
+              <tr><td>9 V pad to ground</td><td>Continuity</td><td>No steady beep</td></tr>
+              <tr><td>5 V pad, powered</td><td>DC volts</td><td class="mono">≈ 5.0 V</td></tr>
+              <tr><td>9 V pad, powered</td><td>DC volts</td><td class="mono">≈ 9.0 V</td></tr>
+              <tr><td>Servo rail (middle pins), powered</td><td>DC volts</td><td class="mono">≈ 5.0 V</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="why">If the smoke stopper's bulb stays bright or anything gets warm, unplug immediately and look for a bridge. Only after 9 V reads correctly does the O4 get plugged in.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" id="s8a"><span>No shorts on the meter</span></label></li>
+          <li><label><input type="checkbox" id="s8b"><span>5 V, 9 V and servo rail read correctly under power</span></label></li>
+          <li><label><input type="checkbox" id="s8c"><span>Receiver and GPS show up in INAV (receiver bars move, GPS shows satellites outdoors)</span></label></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="n">9</div>
+      <div>
+        <h3>Finish the ESC signal plug</h3>
+        <p>No soldering here. Lift the plastic tab on the ESC's 3-pin signal plug, slide out the red center wire, fold it back and tape it. Then plug the ESC into S1 with the signal wire on the signal row.</p>
+        <p class="why">The servo rail already gets 5 V from the board. The ESC's own 5 V output on that same rail would fight the board's regulator.</p>
+        <ul class="check">
+          <li><label><input type="checkbox" id="s9a"><span>Red wire removed from the ESC plug and taped</span></label></li>
+          <li><label><input type="checkbox" id="s9b"><span>ESC plugged into S1, oriented with signal on the signal row</span></label></li>
+        </ul>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Fixing mistakes</h2>
+  <ul class="plain">
+    <li><strong>Bridge between pads:</strong> add flux, then drag a clean tip through the gap. The solder pulls back onto each pad.</li>
+    <li><strong>Too much solder:</strong> lay desoldering wick on the joint, press the iron on top, and lift both together once the wick turns silver.</li>
+    <li><strong>Wire came off a big pad:</strong> clean the pad with wick, re-tin both, and try again with more heat (bigger tip), not more time.</li>
+    <li><strong>Lifted pad (copper peeled off):</strong> stop. That pad is usually not repairable with hobby tools; ask before continuing.</li>
+  </ul>
+</section>
+
+<p class="foot">Board details (unsoldered pin headers, 9 V/12 V jumper pad, Vx servo regulator, 9 to 30 V input) from <a href="https://www.mateksys.com/?p=10954" target="_blank" rel="noopener">Matek's F405-WING-V2 page</a>, which also has the photo of where each pad sits on the board. O4 voltage range from <a href="https://www.dji.com/bg/o4-air-unit/specs" target="_blank" rel="noopener">DJI's O4 specs</a>.</p>
+</div>
+
+<script>
+(function(){
+  var KEY='whaleshark-fc-solder-checks';
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){saved={};}
+  var boxes=document.querySelectorAll('.check input[type=checkbox]');
+  var out=document.getElementById('progress');
+  function update(){
+    var done=0; boxes.forEach(function(b){if(b.checked)done++;});
+    out.textContent=done+' of '+boxes.length+' checks done';
+  }
+  boxes.forEach(function(b){
+    if(saved[b.id]) b.checked=true;
+    b.addEventListener('change',function(){
+      saved[b.id]=b.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+      update();
+    });
+  });
+  update();
+})();
+</script>
+</body>
+</html>
