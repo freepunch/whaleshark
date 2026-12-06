@@ -235,6 +235,28 @@ a{color:var(--accent)}
   </div>
 </section>
 
+<style>
+.sw{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:1px solid var(--boxline)}
+.rule{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:12px 0 0}
+</style>
+<section>
+  <h2>Wire colours on this build</h2>
+  <p class="sub" style="margin-bottom:12px">The receiver, GPS and O4 each use the same four colours of 22 AWG silicone wire. Colours are named from the device's side: yellow is the wire the device talks on, white is the wire it listens on.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Wire</th><th>Job</th><th>ELRS receiver</th><th>GPS</th><th>DJI O4</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:#d23a2c"></span>Red</td><td>Power</td><td class="mono">5V</td><td class="mono">5V</td><td class="mono">9V</td></tr>
+      <tr><td><span class="sw" style="background:#111"></span>Black</td><td>Ground</td><td class="mono">G</td><td class="mono">G</td><td class="mono">G</td></tr>
+      <tr><td><span class="sw" style="background:#e8c21a"></span>Yellow</td><td>Device TX, data out</td><td class="mono">RX2</td><td class="mono">RX3</td><td class="mono">RX1</td></tr>
+      <tr><td><span class="sw" style="background:#f4f4f0"></span>White</td><td>Device RX, data in</td><td class="mono">TX2</td><td class="mono">TX3</td><td class="mono">TX1</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="rule"><strong>Quick check:</strong> every yellow wire lands on an RX pad and every white wire lands on a TX pad. The only red wire on a 9 V pad is the O4's; the other two reds go to 5 V.</p>
+  <p class="sub" style="margin-top:8px">If you use the O4's own DJI cable instead of your wire, its colours follow DJI's pinout, not this table. Match by pin function, not colour.</p>
+</section>
+
 <div class="cols">
 <section>
   <h2>Routing in the airframe</h2>

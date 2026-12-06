@@ -261,10 +261,10 @@ a{color:var(--accent)}
       <div class="n">4</div>
       <div>
         <h3>ELRS receiver (UART2 and 5 V)</h3>
-        <p>Back to the fine tip at 330 to 350 °C. Four wires from the receiver: 5 V, ground, and its two data lines. They cross: receiver TX goes to the board's RX2, receiver RX goes to TX2. Cut them to length so the receiver sits where its antennas can run out of the pod.</p>
+        <p>Back to the fine tip at 330 to 350 °C. Four wires from the receiver: 5 V, ground, and its two data lines. They cross: receiver TX (yellow) goes to the board's RX2, receiver RX (white) goes to TX2. Red is 5 V, black is ground. Cut them to length so the receiver sits where its antennas can run out of the pod.</p>
         <p class="why">Crossed data lines are the most common reason a receiver binds but the flight controller sees nothing. If that happens, swap the two data wires.</p>
         <ul class="check">
-          <li><label><input type="checkbox" id="s4a"><span>Receiver TX → RX2, receiver RX → TX2</span></label></li>
+          <li><label><input type="checkbox" id="s4a"><span>Yellow (receiver TX) → RX2, white (receiver RX) → TX2</span></label></li>
           <li><label><input type="checkbox" id="s4b"><span>Receiver power on a 5 V pad, not 9 V or Vx</span></label></li>
         </ul>
       </div>
@@ -274,10 +274,10 @@ a{color:var(--accent)}
       <div class="n">5</div>
       <div>
         <h3>GPS (UART3, 5 V and I2C)</h3>
-        <p>The M10Q-5883 has its data lines to solder plus a compass on I2C. Solder GPS TX to RX3, GPS RX to TX3, and its 5 V and ground to a 5 V pair. The compass connects through the JST-GH I2C cable that comes with the board, so that part plugs in with no solder.</p>
+        <p>The M10Q-5883 has its data lines to solder plus a compass on I2C. Solder GPS TX (yellow) to RX3, GPS RX (white) to TX3, and red and black to a 5 V and ground pair. The compass connects through the JST-GH I2C cable that comes with the board, so that part plugs in with no solder.</p>
         <p class="why">Make these wires long enough to put the GPS on top of the pod, at least 10 cm from the ESC and battery leads. Magnetic noise from high-current wires throws the compass off.</p>
         <ul class="check">
-          <li><label><input type="checkbox" id="s5a"><span>GPS TX → RX3, GPS RX → TX3, power on 5 V</span></label></li>
+          <li><label><input type="checkbox" id="s5a"><span>Yellow (GPS TX) → RX3, white (GPS RX) → TX3, red on 5 V</span></label></li>
           <li><label><input type="checkbox" id="s5b"><span>I2C cable plugged in, wires long enough to reach the top of the pod</span></label></li>
         </ul>
       </div>
@@ -287,11 +287,11 @@ a{color:var(--accent)}
       <div class="n">6</div>
       <div>
         <h3>DJI O4 (UART1 and 9 V)</h3>
-        <p>The O4's cable has power, ground and two data wires (its remaining wires are for DJI's own controller, which you're not using). Power goes to the 9 V pad and ground. Data crosses: O4 RX to TX1, O4 TX to RX1. Leave the 12 V jumper pad unbridged so that pad stays at 9 V.</p>
+        <p>The O4's cable has power, ground and two data wires (its remaining wires are for DJI's own controller, which you're not using). Red goes to the 9 V pad and black to ground. Data crosses: yellow (O4 TX) to RX1, white (O4 RX) to TX1. If you use the O4's own cable instead of your wire, match by pin function, since DJI's colours differ. Leave the 12 V jumper pad unbridged so that pad stays at 9 V.</p>
         <p class="why">This is the joint that can kill the most expensive part on the plane. The O4 is rated 3.7 to 13.2 V, and the battery pads carry up to 16.8 V. Do not plug the O4 in until step 8 has confirmed 9 V on that pad.</p>
         <ul class="check">
           <li><label><input type="checkbox" id="s6a"><span>O4 power wire on the 9 V pad, 12 V jumper open</span></label></li>
-          <li><label><input type="checkbox" id="s6b"><span>O4 RX → TX1, O4 TX → RX1</span></label></li>
+          <li><label><input type="checkbox" id="s6b"><span>Yellow (O4 TX) → RX1, white (O4 RX) → TX1</span></label></li>
         </ul>
       </div>
     </article>
