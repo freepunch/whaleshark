@@ -40,7 +40,7 @@ This is the full build, from printing to first flight. Every length is in millim
 
 1. Cut the second carbon tube into two 500 mm booms.
 2. Fix the booms to the wing spar at 150 mm either side of centre (300 mm apart). Epoxy after checking both are parallel and level, viewed from the front and from above.
-3. Fit the tail fittings to the boom ends. The V-tail panels sit inverted, 36.5 degrees below horizontal, meeting at an apex 111 mm below the booms.
+3. Fit the tail fittings to the boom ends. The V-tail is inverted: the panels rise 36.5 degrees above horizontal from the boom ends and meet at an apex 111 mm above the booms. Pointing the tail up keeps it out of the ground on landing.
 4. Install a servo in each tail panel root, fit the ruddervators (40 mm chord, hinge 80 mm back from the panel LE) and connect the pushrods.
 5. Run the ruddervator leads (with 500 mm extensions) forward along the booms and into the wing through the tail-lead channel branch.
 
@@ -79,7 +79,7 @@ Flash INAV 9.1.x, target **MATEKF405SE**, with full chip erase. Then:
 6. **Surface directions.** Check each one three times. Reversed controls cause more first-flight crashes than any design error.
    - Right roll stick: right aileron up, left aileron down.
    - Pull back on pitch: both ruddervators trailing edges up.
-   - Right yaw: viewed from behind, both ruddervator trailing edges move to the right. On an inverted V this means the right panel goes down and the left goes up; confirm by looking, not by reasoning.
+   - Right yaw: viewed from behind, both ruddervator trailing edges move to the right. On this inverted V (apex up) the right panel goes up and the left goes down, the opposite of a normal V-tail. Confirm by looking, not by reasoning.
    - In Angle mode, roll the airplane right by hand: the right aileron should go down to correct it.
 7. **Failsafe:** set RTH, check it by switching the radio off with props removed.
 8. **Modes:** Angle for the first flights, plus Manual and RTH on switches. Arm on a switch.

@@ -15,7 +15,7 @@ Carry a DJI O4 FPV system and GPS for about 10 minutes on a 4S 2200 pack, cruise
 - The tail was changed after the analysis (29 to 36.5 degrees). A rerun on the final geometry is an open item.
 
 ## Tail
-- Inverted V, NACA 0012, 120 mm chord, flat panel length 187 mm, 36.5 degrees below horizontal, apex 111 mm below the booms.
+- Inverted V, NACA 0012, 120 mm chord, flat panel length 187 mm. Panels rise 36.5 degrees from the boom ends to an apex 111 mm above the booms, pointing up so the tail clears the ground on belly landings.
 - Ruddervators 167 x 40 mm, hinge 80 mm behind the panel LE.
 - Booms are 10 mm carbon, 500 mm, mounted on the spar 150 mm either side of centre. A 9-inch prop clears them; a 10-inch prop clears by about 23 mm.
 
