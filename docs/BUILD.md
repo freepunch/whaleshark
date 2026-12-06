@@ -29,22 +29,22 @@ This is the full build, from printing to first flight. Every length is in millim
 
 ## 2. Wing
 
-1. Cut one carbon tube to the full wing span (1050 mm). Scuff the ends and the middle 300 mm with 220 grit.
+1. Use one 1000 mm carbon tube as the spar. Check its length against your printed sections before cutting, then scuff the ends and the middle 300 mm with 220 grit.
 2. Slide the right-wing sections onto the spar in order: Base, Middle 1, Middle 2, Tip. Repeat for the left.
 3. Dry-fit everything before any glue. Check the sections sit flush with no twist; sight down the trailing edge.
 4. Epoxy only at the root and tip sections. The middle sections may float on the spar so a damaged section can be replaced.
-5. Install the aileron servos in their pockets in Middle 2 with the output arm aft. Run each lead through the wing channel to the root.
-6. Fit the ailerons and check they move freely through full travel without binding.
+5. Install the aileron servos in their pockets with the output arm aft. Run each lead through the wing channel to the root.
+6. Fit the ailerons (two printed pieces each, spanning Middle 1 and Middle 2, 237 to 544 mm from the centreline) and check they move freely through full travel without binding.
 
 ## 3. Booms and tail
 
 1. Cut the second carbon tube into two 500 mm booms.
-2. Fix the booms to the wing spar at 150 mm either side of centre (300 mm apart). Epoxy after checking both are parallel and level, viewed from the front and from above.
+2. Fix the booms at 150 mm either side of centre (300 mm apart), starting 112.5 mm behind the wing leading edge. Epoxy after checking both are parallel and level, viewed from the front and from above.
 3. Fit the tail fittings to the boom ends. The V-tail is inverted: the panels rise 36.5 degrees above horizontal from the boom ends and meet at an apex 111 mm above the booms. Pointing the tail up keeps it out of the ground on landing.
 4. Install a servo in each tail panel root, fit the ruddervators (40 mm chord, hinge 80 mm back from the panel LE) and connect the pushrods.
 5. Run the ruddervator leads (with 500 mm extensions) forward along the booms and into the wing through the tail-lead channel branch.
 
-Check: the tail leading edge should be 407.5 mm behind the wing leading edge, which gives the 400 mm tail arm from quarter chord to quarter chord.
+Check: the tail leading edge should be 584.5 mm behind the wing leading edge, which gives a 578 mm tail arm from quarter chord to quarter chord.
 
 ## 4. Pod and electronics
 
@@ -117,6 +117,6 @@ Launch: hand launch, wings level, about 60 to 70% throttle, nose a few degrees u
 
 ## Open items
 
-- Neutral point rerun on the final tail geometry (the tail grew from the analysed 29 degrees to 36.5 degrees).
+- Neutral point rerun on the built geometry. The XFLR5 model used a 1050 mm span, 400 mm tail arm and 29 degree tail; the airplane as built has 1191 mm, 578 mm and 36.5 degrees.
 - Flight-tested throws, rates and PIDs.
 - Measured flight time and all-up weight.

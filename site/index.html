@@ -61,7 +61,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 .spec b{font-weight:600;font-size:21px;font-stretch:108%;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}
 .draw{background-color:var(--hero);background-image:linear-gradient(rgba(236,233,225,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(236,233,225,.06) 1px,transparent 1px);background-size:48px 48px;animation:run 1.1s linear infinite}
 @keyframes run{to{background-position:0 48px}}
-.craft{transform-box:view-box;transform-origin:620px 400px;animation:sway 9s ease-in-out infinite}
+.craft{transform-box:view-box;transform-origin:620px 520px;animation:sway 9s ease-in-out infinite}
 @keyframes sway{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(14px,-6px) rotate(1.4deg)}50%{transform:translate(0,4px) rotate(0)}75%{transform:translate(-14px,-6px) rotate(-1.4deg)}}
 .prop{transform-box:fill-box;transform-origin:center;animation:spin .14s linear infinite}
 .p2{animation-delay:-.07s}
@@ -90,67 +90,61 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
    <div class="cta"><a class="go" href="https://github.com/freepunch/whaleshark">Get the files</a><a class="go ghost" href="#parts">Start the build</a></div>
   </div>
   <div class="spec">
-   <div><b>1050 mm</b><span>Span</span></div>
+   <div><b>1191 mm</b><span>Span</span></div>
    <div><b>E395</b><span>Wing section, 150 mm chord</span></div>
    <div><b>1.2 kg</b><span>Target all-up weight</span></div>
-   <div><b>Inverted V</b><span>Tail, 400 mm arm</span></div>
+   <div><b>Inverted V</b><span>Tail, 578 mm arm</span></div>
    <div><b>4S 2200</b><span>Power, 10–12 min est.</span></div>
    <div><b>INAV 9.1</b><span>Flight control, GPS RTH</span></div>
   </div>
   <div class="draw scroll">
-   <svg viewBox="0 0 1240 810" role="img" aria-label="Top view of WhaleShark: high wing of 1050 mm span, central pod with pusher prop, two booms at 150 mm either side of center carrying an inverted V-tail 400 mm behind the wing quarter chord; the CG sits 37.5 mm behind the wing leading edge.">
+   <svg viewBox="0 0 1240 1060" role="img" aria-label="Top view of WhaleShark from the CAD: straight wing of 1191 mm span, central pod with pusher prop, two booms 300 mm apart carrying an inverted V-tail whose leading edge sits 584.5 mm behind the wing leading edge; the CG sits 37.5 mm behind the wing leading edge.">
     <defs>
-     <pattern id="spots" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="8" cy="9" r="3" fill="#fff" opacity=".09"/><circle cx="31" cy="30" r="2.2" fill="#fff" opacity=".07"/></pattern>
      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#b39d74" stroke-width="1.6"/></marker>
     </defs>
-    
     <g class="craft">
     <g class="trails" fill="none" stroke="#ece9e1" stroke-width="1.4" stroke-linecap="round">
-     <line x1="95" y1="380" x2="95" y2="810"/><line x1="1145" y1="380" x2="1145" y2="810"/>
-     <line x1="620" y1="470" x2="620" y2="810" stroke-width="3" opacity=".5"/>
+     <line x1="25" y1="450" x2="25" y2="1060"/><line x1="1215" y1="450" x2="1215" y2="1060"/>
+     <line x1="620" y1="540" x2="620" y2="1060" stroke-width="3" opacity=".5"/>
     </g>
     <g fill="none" stroke="var(--line)" stroke-width="2">
-     <!-- booms -->
-     <line x1="470" y1="275" x2="470" y2="757"/><line x1="770" y1="275" x2="770" y2="757"/>
-     <!-- wing -->
-     <rect x="95" y="230" width="1050" height="150" fill="rgba(236,233,225,.05)"/>
-     <rect x="120" y="342" width="300" height="38" fill="rgba(179,157,116,.28)"/>
-     <rect x="820" y="342" width="300" height="38" fill="rgba(179,157,116,.28)"/>
-     <line x1="95" y1="275" x2="1145" y2="275" stroke-dasharray="6 6" opacity=".55"/>
-     <!-- pod -->
-     <path d="M620 40 C585 40 578 80 578 130 L578 420 Q578 440 598 440 L642 440 Q662 440 662 420 L662 130 C662 80 655 40 620 40 Z" fill="#0b0c0b"/>
-     <!-- prop disc -->
-     <line class="prop" x1="493" y1="452" x2="747" y2="452" stroke-width="3"/>
-     <line class="prop p2" x1="493" y1="452" x2="747" y2="452" stroke-width="3" opacity=".45"/>
-     <!-- tail -->
-     <rect x="470" y="637" width="300" height="120" fill="rgba(236,233,225,.05)"/>
-     <rect x="470" y="717" width="300" height="40" fill="rgba(179,157,116,.28)"/>
-     <line x1="620" y1="637" x2="620" y2="757" opacity=".6"/>
+     <line x1="470" y1="412.5" x2="470" y2="912.5"/><line x1="770" y1="412.5" x2="770" y2="912.5"/>
+     <path d="M25 300 L1215 300 L1215 450 L25 450 Z" fill="rgba(236,233,225,.05)"/>
+     <line x1="230" y1="300" x2="230" y2="450" opacity=".35"/><line x1="1010" y1="300" x2="1010" y2="450" opacity=".35"/>
+     <line x1="405" y1="300" x2="405" y2="450" opacity=".35"/><line x1="835" y1="300" x2="835" y2="450" opacity=".35"/>
+     <line x1="80" y1="300" x2="80" y2="450" opacity=".35"/><line x1="1160" y1="300" x2="1160" y2="450" opacity=".35"/>
+     <rect x="76.4" y="408.4" width="307" height="41.6" fill="rgba(179,157,116,.28)"/>
+     <rect x="856.6" y="408.4" width="307" height="41.6" fill="rgba(179,157,116,.28)"/>
+     <line x1="25" y1="345" x2="1215" y2="345" stroke-dasharray="6 6" opacity=".55"/>
+     <path d="M620 79 C596 79 590 110 590 160 L590 495 Q590 510 605 510 L635 510 Q650 510 650 495 L650 160 C650 110 644 79 620 79 Z" fill="#0b0c0b"/>
+     <line class="prop" x1="505.5" y1="525" x2="734.5" y2="525" stroke-width="3"/>
+     <line class="prop p2" x1="505.5" y1="525" x2="734.5" y2="525" stroke-width="3" opacity=".45"/>
+     <rect x="462" y="884.5" width="316" height="120" fill="rgba(236,233,225,.05)"/>
+     <rect x="462" y="959.5" width="316" height="45" fill="rgba(179,157,116,.28)"/>
+     <line x1="620" y1="884.5" x2="620" y2="1004.5" opacity=".6"/>
     </g>
-    <!-- CG -->
-    <g transform="translate(620 267.5)"><circle r="11" fill="#ece9e1"/><path d="M0 -11 A11 11 0 0 1 11 0 L0 0 Z M0 11 A11 11 0 0 1 -11 0 L0 0 Z" fill="var(--red)"/></g>
-    <!-- dimensions -->
+    <g transform="translate(620 337.5)"><circle r="11" fill="#ece9e1"/><path d="M0 -11 A11 11 0 0 1 11 0 L0 0 Z M0 11 A11 11 0 0 1 -11 0 L0 0 Z" fill="var(--red)"/></g>
     <g stroke="#b39d74" stroke-width="1.2" fill="none">
-     <line x1="95" y1="205" x2="545" y2="205" marker-start="url(#ar)"/><line x1="695" y1="205" x2="1145" y2="205" marker-end="url(#ar)"/>
-     <line x1="95" y1="195" x2="95" y2="228"/><line x1="1145" y1="195" x2="1145" y2="228"/>
-     <line x1="1180" y1="267.5" x2="1180" y2="667" marker-start="url(#ar)" marker-end="url(#ar)"/>
-     <line x1="1150" y1="267.5" x2="1190" y2="267.5"/><line x1="780" y1="667" x2="1190" y2="667" stroke-dasharray="4 5"/>
-     <line x1="470" y1="790" x2="770" y2="790" marker-start="url(#ar)" marker-end="url(#ar)"/>
+     <line x1="25" y1="270" x2="545" y2="270" marker-start="url(#ar)"/><line x1="695" y1="270" x2="1215" y2="270" marker-end="url(#ar)"/>
+     <line x1="25" y1="258" x2="25" y2="296"/><line x1="1215" y1="258" x2="1215" y2="296"/>
+     <line x1="1228" y1="337.5" x2="1228" y2="914.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+     <line x1="1218" y1="337.5" x2="1236" y2="337.5"/><line x1="790" y1="914.5" x2="1236" y2="914.5" stroke-dasharray="4 5"/>
+     <line x1="470" y1="1040" x2="770" y2="1040" marker-start="url(#ar)" marker-end="url(#ar)"/>
     </g>
-    <text class="d" x="160" y="196">1050 mm span</text>
-    <text class="d" x="1170" y="460" text-anchor="end">400 mm</text><text class="d" x="1170" y="480" text-anchor="end">tail arm</text>
-    <text class="d" x="620" y="784" text-anchor="middle">booms 300 mm apart</text>
-    <text x="640" y="262">CG, 37.5 mm aft of LE</text>
-    <text x="270" y="405" text-anchor="middle">aileron</text><text x="970" y="405" text-anchor="middle">aileron</text>
-    <text x="110" y="298">10 mm carbon spar, 30% chord</text>
-    <text x="760" y="472">254 mm prop disc clears booms by 23 mm</text>
-    <text x="785" y="700">inverted V-tail, 120 mm chord</text>
-    <text x="785" y="745">ruddervators</text>
-    <text x="680" y="110">pod: battery,</text><text x="680" y="130">FC, O4, ESC</text>
+    <text class="d" x="90" y="261">1191 mm span</text>
+    <text class="d" x="1218" y="640" text-anchor="end">578 mm</text><text class="d" x="1218" y="660" text-anchor="end">tail arm</text>
+    <text class="d" x="620" y="1032" text-anchor="middle">booms 300 mm apart</text>
+    <text x="640" y="332">CG, 37.5 mm aft of LE</text>
+    <text x="230" y="475" text-anchor="middle">aileron</text><text x="1010" y="475" text-anchor="middle">aileron</text>
+    <text x="40" y="368">10 mm carbon spar</text>
+    <text x="745" y="545">9-inch prop clears the booms by 36 mm</text>
+    <text x="795" y="935">inverted V-tail, 120 mm chord</text>
+    <text x="795" y="990">ruddervators</text>
+    <text x="665" y="150">pod: battery,</text><text x="665" y="170">FC, O4, ESC</text>
     </g>
    </svg>
   </div>
-  <p class="cap">Top view drawn to scale from the design numbers, 1 px = 1 mm, nose up, shown in cruise. Measured from the wing leading edge rather than the nose, because the nose length changed during the build.</p>
+  <p class="cap">Top view drawn to scale from the Fusion assembly, 1 px = 1 mm, nose up, shown in cruise. Positions are given from the wing leading edge because the nose length is a parameter in the CAD.</p>
  </div>
 </header>
 
@@ -175,11 +169,11 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
  <div class="wrap">
   <h2>One printed pod, a sectioned wing on a carbon spar, and twin booms carrying the tail</h2>
   <div class="grid">
-   <figure class="shot"><img src="img/ga_iso.png" alt="WhaleShark CAD assembly seen from the front left: pod, straight wing with ailerons, two carbon booms and the inverted V-tail" width="894" height="624"><figcaption>Full assembly in Fusion 360, front three-quarter view.</figcaption></figure>
+   <figure class="shot"><img src="img/ga_iso_left.png" alt="WhaleShark CAD assembly seen from the front left: pod, straight wing with both ailerons, two carbon booms and the inverted V-tail" width="1340" height="935"><figcaption>Full assembly in Fusion 360, front three-quarter view.</figcaption></figure>
    <div class="side">
-    <figure class="shot"><img src="img/ga_rear.png" alt="View from behind: the V-tail panels rise from the boom ends to an apex above the pod" width="1378" height="260" loading="lazy"><figcaption>From behind: the tail rises from the booms, clear of the ground.</figcaption></figure>
-    <figure class="shot"><img src="img/ga_side.png" alt="Side view of the pod, boom and tail" width="1400" height="290" loading="lazy"><figcaption>Side view.</figcaption></figure>
-    <figure class="shot"><img src="img/ga_iso_right.png" alt="Rear three-quarter view showing the pusher motor mount and tail" width="985" height="549" loading="lazy"><figcaption>Rear three-quarter view.</figcaption></figure>
+    <figure class="shot"><img src="img/ga_rear.png" alt="View from behind: the V-tail panels rise from the boom ends to an apex above the pod" width="1400" height="263" loading="lazy"><figcaption>From behind: the tail rises from the booms, clear of the ground.</figcaption></figure>
+    <figure class="shot"><img src="img/ga_side.png" alt="Side view of the pod, boom and tail" width="1400" height="291" loading="lazy"><figcaption>Side view.</figcaption></figure>
+    <figure class="shot"><img src="img/ga_iso_right.png" alt="Rear three-quarter view showing the pusher motor mount and tail" width="1477" height="824" loading="lazy"><figcaption>Rear three-quarter view.</figcaption></figure>
    </div>
   </div>
  </div>
@@ -258,33 +252,34 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
   <div class="two">
    <figure>
-    <svg class="fsvg" viewBox="0 0 560 200" role="img" aria-label="Side view of the balance: CG at 25 percent of chord, with the first-flight range just ahead of it and the 400 mm tail arm to the tail's quarter chord">
+    <svg class="fsvg" viewBox="0 0 760 200" role="img" aria-label="Side view of the balance: CG at 25 percent of chord, with the first-flight range just ahead of it and the 578 mm tail arm to the tail's quarter chord">
      <rect x="30" y="70" width="150" height="16" fill="var(--sea2)"/>
-     <rect x="420" y="72" width="120" height="12" fill="none" stroke="currentColor" stroke-width="1.2"/>
-     <line x1="30" y1="78" x2="540" y2="78" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 5" opacity=".6"/>
+     <rect x="614.5" y="72" width="120" height="12" fill="none" stroke="currentColor" stroke-width="1.2"/>
+     <line x1="30" y1="78" x2="740" y2="78" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 5" opacity=".6"/>
      <rect x="60" y="56" width="5" height="44" fill="var(--red)" opacity=".25"/>
      <line x1="67.5" y1="46" x2="67.5" y2="110" stroke="var(--red)" stroke-width="2"/>
-     <line x1="67.5" y1="140" x2="450" y2="140" stroke="currentColor" stroke-width="1.2"/>
-     <line x1="67.5" y1="132" x2="67.5" y2="148" stroke="currentColor"/><line x1="450" y1="132" x2="450" y2="148" stroke="currentColor"/>
+     <line x1="67.5" y1="140" x2="644.5" y2="140" stroke="currentColor" stroke-width="1.2"/>
+     <line x1="67.5" y1="132" x2="67.5" y2="148" stroke="currentColor"/><line x1="644.5" y1="132" x2="644.5" y2="148" stroke="currentColor"/>
      <text x="72" y="40">CG target, 37.5 mm aft of LE</text>
-     <text x="30" y="128">wing, 150 mm</text><text x="420" y="64">tail, 120 mm</text>
-     <text x="258" y="165" text-anchor="middle">400 mm, wing ¼ chord to tail ¼ chord</text>
+     <text x="30" y="128">wing, 150 mm</text><text x="614.5" y="64">tail, 120 mm</text>
+     <text x="356" y="165" text-anchor="middle">578 mm, wing ¼ chord to tail ¼ chord</text>
      <text x="30" y="192">First flights: 30–35 mm aft of LE, the shaded band. Never aft of 37.5 mm.</text>
     </svg>
-    <figcaption>Scale halved from the top view. The shaded band is where to balance for the first flights; slightly nose-heavy is the forgiving side.</figcaption>
+    <figcaption>Drawn to scale. The shaded band is where to balance for the first flights; slightly nose-heavy is the forgiving side.</figcaption>
    </figure>
    <div class="txt">
-    <h3>XFLR5 plane model: stable, best L/D near 18</h3>
-    <p>The full wing and tail ran as a vortex-lattice model at 1.2 kg and 25 m/s with the CG at 25% chord. Cm falls as angle of attack rises, so the airplane pitches back toward trim on its own. Trim lands near 0 to 1° and the best lift-to-drag ratio is about 18 at 6 to 7°, both read from the plots.</p>
+    <h3>XFLR5 model: stable, best L/D near 18, on the original layout</h3>
+    <p>The wing and tail ran as a vortex-lattice model at 1.2 kg and 25 m/s with the CG at 25% chord, using the first layout: 1050 mm span and a 400 mm tail arm. Cm falls as angle of attack rises, so the airplane pitches back toward trim on its own. Trim lands near 0 to 1° and the best lift-to-drag ratio is about 18 at 6 to 7°, both read from the plots.</p>
     <div class="scroll"><table>
-     <thead><tr><th>Tail figure</th><th class="r">Target</th><th class="r">Built</th></tr></thead>
+     <thead><tr><th>Tail figure</th><th class="r">XFLR5 model</th><th class="r">As built</th></tr></thead>
      <tbody>
-      <tr><td>Horizontal tail volume</td><td class="r">0.50</td><td class="r">0.61</td></tr>
-      <tr><td>Vertical tail volume</td><td class="r">0.040</td><td class="r">0.064</td></tr>
-      <tr><td>V-tail angle above horizontal</td><td class="r">29° first pass</td><td class="r">36.5°</td></tr>
+      <tr><td>Span, tail arm</td><td class="r">1050, 400 mm</td><td class="r">1191, 578 mm</td></tr>
+      <tr><td>Horizontal tail volume</td><td class="r">0.61</td><td class="r">0.78</td></tr>
+      <tr><td>Vertical tail volume</td><td class="r">0.064</td><td class="r">0.072</td></tr>
+      <tr><td>V-tail angle above horizontal</td><td class="r">29°</td><td class="r">36.5°</td></tr>
      </tbody>
     </table></div>
-    <p>Both volumes are on the stable side. The tail changed after the XFLR5 run, so the neutral point should be rerun on the current geometry before moving the CG aft of 25%.</p>
+    <p>The airplane as built has a longer wing and a much longer tail arm than the analysed one. Both tail volumes went up, which adds pitch and yaw stability and moves the neutral point aft, but it also puts more weight far behind the CG. Rerun XFLR5 on the built geometry before moving the CG aft of 25%.</p>
    </div>
   </div>
  </div>
@@ -300,30 +295,30 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
   <h2>Printed in sections around a carbon spar, with every wire channel built to print without support</h2>
   <figure>
    <div class="scroll">
-   <svg class="fsvg" viewBox="0 0 1100 150" style="min-width:640px" role="img" aria-label="Right wing half in four printed sections, Base, Middle 1, Middle 2 and Tip, with the aileron on Middle 2 and the wire channel running from the servo to the root">
+   <svg class="fsvg" viewBox="0 0 1180 150" style="min-width:640px" role="img" aria-label="Right wing half in four printed sections, Base, Middle 1, Middle 2 and Tip, with the aileron across Middle 1 and Middle 2 and the wire channel running from the servo to the root">
     <g stroke="currentColor" stroke-width="1.4">
      <rect x="20" y="30" width="350" height="80" fill="var(--panel)"/>
      <rect x="370" y="30" width="380" height="80" fill="var(--panel)"/>
      <rect x="750" y="30" width="300" height="80" fill="var(--panel)"/>
-     <path d="M1050 30 L1080 42 L1080 98 L1050 110 Z" fill="var(--panel)"/>
-     <rect x="750" y="85" width="300" height="25" fill="var(--sea2)" opacity=".85"/>
+     <path d="M1050 30 L1140 30 L1160 50 L1160 110 L1050 110 Z" fill="var(--panel)"/>
+     <rect x="413" y="85" width="614" height="25" fill="var(--sea2)" opacity=".85"/>
     </g>
     <line x1="20" y1="48" x2="1060" y2="48" stroke="currentColor" stroke-dasharray="7 5" opacity=".6"/>
     <path d="M20 60 L960 60 L960 85" fill="none" stroke="var(--red)" stroke-width="2.2"/>
-    <path d="M220 60 L220 22" fill="none" stroke="var(--red)" stroke-width="2.2"/>
+    <path d="M240 60 L240 22" fill="none" stroke="var(--red)" stroke-width="2.2"/>
     <rect x="945" y="62" width="30" height="18" fill="var(--bg)" stroke="currentColor"/>
-    <text x="30" y="135">Base, 0–175 mm</text><text x="380" y="135">Middle 1, to 350 mm</text><text x="760" y="135">Middle 2, aileron</text><text x="1050" y="135">Tip</text>
-    <text x="230" y="18">tail-lead branch to boom</text><text x="30" y="24">root</text>
+    <text x="30" y="135">Base, 40–215 mm</text><text x="380" y="135">Middle 1, 200–390 mm</text><text x="760" y="135">Middle 2, 390–540 mm</text><text x="1060" y="135">Tip, to 595 mm</text>
+    <text x="250" y="18">tail-lead branch to boom</text><text x="30" y="24">root</text>
     <text x="620" y="80">servo lead channel</text>
    </svg>
    </div>
-   <figcaption>Right wing half, span to scale, chord exaggerated. Red is the wire path: aileron servo lead from Middle 2 to the root, plus the branch that brings the ruddervator leads in from the boom.</figcaption>
+   <figcaption>Right wing half, span to scale at 2 px per mm from the root at 40 mm off centre, chord exaggerated. The aileron (tan) runs 237 to 544 mm out. Red is the wire path: aileron servo lead from Middle 2 to the root, plus the branch that brings the ruddervator leads in from the boom.</figcaption>
   </figure>
   <div class="parts">
-   <div class="part"><h3>Wing</h3><p>Four sections per side slide onto a 10 mm carbon tube at 30% chord. The ailerons sit on the Middle 2 section and hinge on the printed parts.</p></div>
+   <div class="part"><h3>Wing</h3><p>Four sections per side, Base, Middle 1, Middle 2 and Tip, slide onto a 10 mm carbon tube. Each aileron spans Middle 1 and Middle 2, 307 mm long and printed in two pieces.</p></div>
    <div class="part"><h3>Wire channels</h3><p>The channels have 3 mm peaked roofs and ramped junctions, so the wing prints standing on its root face with no support to dig out.</p></div>
    <div class="part"><h3>Pod</h3><p>Pod2 is a cleaned rebuild of the first pod, with the nose stretched 80 mm by one parameter. It has two hatches with screw bosses and tongues, a wing saddle, and the 44 mm motor mount pattern at the rear.</p></div>
-   <div class="part"><h3>Tail</h3><p>The booms are two 500 mm carbon tubes, 300 mm apart. The inverted V panels are 187 × 120 mm flat and rise 36.5° from the booms to meet 111 mm above them, so the tail stays clear of the ground on landing.</p></div>
+   <div class="part"><h3>Tail</h3><p>The booms are two 500 mm carbon tubes, 300 mm apart, running from 112.5 to 612.5 mm behind the wing leading edge. The inverted V panels are 187 × 120 mm flat and rise 36.5° from the booms to meet 111 mm above them, so the tail stays clear of the ground on landing.</p></div>
   </div>
   <div class="two">
    <figure class="shot"><img src="img/pod_iso.png" alt="The printed pod: nose with camera opening and cooling slots, wing saddle, and motor mount at the rear" width="1078" height="713" loading="lazy"><figcaption>The pod, printed in seven parts: nose, middle and rear shells, two bays, battery tray and VTX plate.</figcaption></figure>
@@ -389,15 +384,15 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
      <li><b>Cut the spar.</b><span>Cut one 1000 mm carbon tube to length if needed and scuff the ends and middle with 220 grit. Wear a mask; carbon dust is bad to breathe.</span></li>
      <li><b>Dry-fit every section.</b><span>Slide Base, Middle 1, Middle 2 and Tip onto each side. Sight down the trailing edge to check for twist before any glue.</span></li>
      <li><b>Glue the root and tip only.</b><span>30-minute epoxy at the root and tip sections. The middle sections float so a broken one can be swapped.</span></li>
-     <li><b>Fit the aileron servos.</b><span>Servo in the Middle 2 pocket, arm aft, lead through the channel to the root. Fit the ailerons and check for binding through full travel.</span></li>
+     <li><b>Fit the aileron servos.</b><span>Servo in its pocket, arm aft, lead through the channel to the root. Fit both aileron pieces and check for binding through full travel.</span></li>
     </ol>
    </div>
    <div class="sub">
     <h3>Booms and tail</h3>
     <ol class="steps">
      <li><b>Cut the booms.</b><span>Cut the second tube into two 500 mm booms.</span></li>
-     <li><b>Fix them to the spar.</b><span>150 mm either side of centre, 300 mm apart. Check they're parallel from above and level from the front, then epoxy.</span></li>
-     <li><b>Fit the tail.</b><span>Panels rise 36.5° above horizontal from the boom ends and meet at an apex 111 mm above the booms. The tail LE sits 407.5 mm behind the wing LE.</span></li>
+     <li><b>Fix them to the spar.</b><span>150 mm either side of centre, 300 mm apart, starting 112.5 mm behind the wing LE. Check they're parallel from above and level from the front, then epoxy.</span></li>
+     <li><b>Fit the tail.</b><span>Panels rise 36.5° above horizontal from the boom ends and meet at an apex 111 mm above the booms. The tail LE sits 584.5 mm behind the wing LE.</span></li>
      <li><b>Route the tail leads.</b><span>Servo in each panel root, 500 mm extension forward along the boom and into the wing through the tail-lead branch.</span></li>
     </ol>
    </div>
@@ -493,20 +488,20 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     </ol>
    </div>
    <figure>
-    <svg class="fsvg" viewBox="0 0 560 200" role="img" aria-label="Side view of the balance: CG at 25 percent of chord, with the first-flight range just ahead of it and the 400 mm tail arm to the tail's quarter chord">
+    <svg class="fsvg" viewBox="0 0 760 200" role="img" aria-label="Side view of the balance: CG at 25 percent of chord, with the first-flight range just ahead of it and the 578 mm tail arm to the tail's quarter chord">
      <rect x="30" y="70" width="150" height="16" fill="var(--sea2)"/>
-     <rect x="420" y="72" width="120" height="12" fill="none" stroke="currentColor" stroke-width="1.2"/>
-     <line x1="30" y1="78" x2="540" y2="78" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 5" opacity=".6"/>
+     <rect x="614.5" y="72" width="120" height="12" fill="none" stroke="currentColor" stroke-width="1.2"/>
+     <line x1="30" y1="78" x2="740" y2="78" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 5" opacity=".6"/>
      <rect x="60" y="56" width="5" height="44" fill="var(--red)" opacity=".25"/>
      <line x1="67.5" y1="46" x2="67.5" y2="110" stroke="var(--red)" stroke-width="2"/>
-     <line x1="67.5" y1="140" x2="450" y2="140" stroke="currentColor" stroke-width="1.2"/>
-     <line x1="67.5" y1="132" x2="67.5" y2="148" stroke="currentColor"/><line x1="450" y1="132" x2="450" y2="148" stroke="currentColor"/>
+     <line x1="67.5" y1="140" x2="644.5" y2="140" stroke="currentColor" stroke-width="1.2"/>
+     <line x1="67.5" y1="132" x2="67.5" y2="148" stroke="currentColor"/><line x1="644.5" y1="132" x2="644.5" y2="148" stroke="currentColor"/>
      <text x="72" y="40">CG target, 37.5 mm aft of LE</text>
-     <text x="30" y="128">wing, 150 mm</text><text x="420" y="64">tail, 120 mm</text>
-     <text x="258" y="165" text-anchor="middle">400 mm, wing ¼ chord to tail ¼ chord</text>
+     <text x="30" y="128">wing, 150 mm</text><text x="614.5" y="64">tail, 120 mm</text>
+     <text x="356" y="165" text-anchor="middle">578 mm, wing ¼ chord to tail ¼ chord</text>
      <text x="30" y="192">Shaded: first-flight band, 30–35 mm aft of LE</text>
     </svg>
-    <figcaption>Half scale. Slightly nose-heavy flies; tail-heavy usually doesn't.</figcaption>
+    <figcaption>Drawn to scale. Slightly nose-heavy flies; tail-heavy usually doesn't.</figcaption>
    </figure>
   </div>
  </div>
@@ -569,7 +564,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
   <h2>Balance is the one thing standing between this airframe and a first flight</h2>
   <div class="issues">
    <div class="iss"><span class="tag">Blocking</span><div><b>Tail-heavy balance.</b> A hand balance with the battery forward put the CG near 75% of chord against a 25% target, with parts in standard PLA. The plan: reprint in LW-PLA, move the electronics into the nose, and use the extra nose room or a heavier pack. Ballast only for the last few millimetres.</div></div>
-   <div class="iss"><span class="tag">Before flight</span><div><b>Neutral point rerun.</b> The tail grew from 29° to 36.5° and its booms moved out after the XFLR5 model. Rerun the plane analysis on the current geometry.</div></div>
+   <div class="iss"><span class="tag">Before flight</span><div><b>Neutral point rerun.</b> The XFLR5 model used a 1050 mm span and a 400 mm tail arm; the airplane as built has 1191 mm and 578 mm, with the tail at 36.5° instead of 29°. Rerun the plane analysis on the built geometry.</div></div>
    <div class="iss"><span class="tag">Accepted</span><div><b>Prop clearance on belly landings.</b> The upward tail keeps itself out of the grass, but the pusher prop sits close to the ground. Landings are motor-off, spare props are cheap, and a folding prop is the upgrade.</div></div>
   </div>
  </div>

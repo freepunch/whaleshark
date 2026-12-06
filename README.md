@@ -1,6 +1,6 @@
 # WhaleShark
 
-An open-source, 3D-printed twin-boom pusher FPV airplane. 1050 mm span, E395 wing, inverted V-tail, 4S power, INAV on a Matek F405-WING-V2. Named for being big and fairly slow.
+An open-source, 3D-printed twin-boom pusher FPV airplane. 1191 mm span, E395 wing, inverted V-tail, 4S power, INAV on a Matek F405-WING-V2. Named for being big and fairly slow.
 
 **Status: not yet flown.** The design is complete and the first airframe is being built. Expect changes after the first flights.
 
@@ -8,10 +8,10 @@ An open-source, 3D-printed twin-boom pusher FPV airplane. 1050 mm span, E395 win
 
 | | |
 |---|---|
-| Wingspan | 1050 mm |
+| Wingspan | 1191 mm |
 | Chord | 150 mm, constant |
 | Airfoil | E395 wing, NACA 0012 tail |
-| Tail | Inverted V, 36.5 degrees, 400 mm tail arm |
+| Tail | Inverted V, 36.5 degrees, 578 mm tail arm |
 | Target weight | 1.2 kg |
 | CG | 37.5 mm behind wing leading edge (25% chord) |
 | Power | 2814 1400KV, APC 9x6EP, 4S 2200 mAh |
