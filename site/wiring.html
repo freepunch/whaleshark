@@ -149,7 +149,8 @@ a{color:var(--accent)}
   <text x="530" y="300" text-anchor="middle" font-size="11" class="t-muted">Onboard regulators</text>
   <text x="530" y="318" text-anchor="middle" font-size="11" class="t-mono">5 V · 2 A  → RX, GPS</text>
   <text x="530" y="336" text-anchor="middle" font-size="11" class="t-mono">9 V · 2 A  → O4</text>
-  <text x="530" y="354" text-anchor="middle" font-size="11" class="t-mono">Vx 5 V · 5 A → S3–S9</text>
+  <text x="530" y="354" text-anchor="middle" font-size="11" class="t-mono">Vx 5 V · 5 A → S1–S9*</text>
+  <text x="530" y="372" text-anchor="middle" font-size="10" class="t-muted">*S5–S9 need the Vx2 bridge</text>
   <text x="530" y="390" text-anchor="middle" font-size="11" class="t-muted">Current sensor on board,</text>
   <text x="530" y="405" text-anchor="middle" font-size="11" class="t-muted">INAV scale 150</text>
 
@@ -210,6 +211,7 @@ a{color:var(--accent)}
   <p><strong>Two things that can damage parts</strong></p>
   <p>The O4 accepts 3.7 to 13.2 V. A full 4S pack is 16.8 V, so power it only from the 9 V pad, never from the battery pads.</p>
   <p>Pull the red center wire out of the ESC's signal plug and tape it back. The servo rail is already powered by the board's Vx regulator, and two regulators on one rail fight each other.</p>
+  <p><strong>Also:</strong> from the factory only S1 to S4 get servo power. The ruddervators on S5 and S6 stay dead until you bridge the small Vx2 pad to the Vx pad with a drop of solder. Check with the meter: about 5 V between the middle and ground pins of S5 and S6, battery plugged in.</p>
 </div>
 
 <section>
