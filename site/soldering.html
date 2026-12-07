@@ -274,11 +274,11 @@ a{color:var(--accent)}
       <div class="n">5</div>
       <div>
         <h3>GPS (UART3, 5 V and I2C)</h3>
-        <p>The M10Q-5883 has its data lines to solder plus a compass on I2C. Solder GPS TX (yellow) to RX3, GPS RX (white) to TX3, and red and black to a 5 V and ground pair. The compass connects through the JST-GH I2C cable that comes with the board, so that part plugs in with no solder.</p>
+        <p>Use the six-wire cable that came with the GPS: cut off the small plug at the far end and solder the bare ends. Its colours are Matek's, not your scheme. Red (5V) to a 5V pad, black (G) to ground. Slate blue-grey (GPS TX) to RX3, yellow (GPS RX) to TX3. Green (CL) to CL2 and light grey (DA) to DA2: the compass has to be on the I2C2 pads, because I2C1 serves the onboard barometer.</p>
         <p class="why">Make these wires long enough to put the GPS on top of the pod, at least 10 cm from the ESC and battery leads. Magnetic noise from high-current wires throws the compass off.</p>
         <ul class="check">
-          <li><label><input type="checkbox" id="s5a"><span>Yellow (GPS TX) → RX3, white (GPS RX) → TX3, red on 5 V</span></label></li>
-          <li><label><input type="checkbox" id="s5b"><span>I2C cable plugged in, wires long enough to reach the top of the pod</span></label></li>
+          <li><label><input type="checkbox" id="s5a"><span>Slate (GPS TX) → RX3, yellow (GPS RX) → TX3, red on 5V, black on G</span></label></li>
+          <li><label><input type="checkbox" id="s5b"><span>Green (CL) → CL2, light grey (DA) → DA2, wires long enough to reach the top of the pod</span></label></li>
         </ul>
       </div>
     </article>

@@ -223,8 +223,8 @@ a{color:var(--accent)}
       <tr><td>ESC signal</td><td class="mono">S1</td><td>none</td><td>Signal and ground only. INAV's plane layout puts the motor on S1.</td></tr>
       <tr><td>Motor</td><td>to ESC</td><td><span class="chip" style="background:var(--w-mot)"></span>3 phases</td><td>Any order. Swap two wires if it spins the wrong way.</td></tr>
       <tr><td>ELRS receiver</td><td class="mono">RX2, TX2, 5V, G</td><td><span class="chip" style="background:var(--w-5v)"></span>5 V</td><td>Receiver TX to RX2, receiver RX to TX2. Ports tab: Serial RX on UART2, receiver type CRSF.</td></tr>
-      <tr><td>GPS</td><td class="mono">RX3, TX3, 5V, G</td><td><span class="chip" style="background:var(--w-5v)"></span>5 V</td><td>GPS TX to RX3, GPS RX to TX3. Ports tab: GPS on UART3.</td></tr>
-      <tr><td>Compass</td><td class="mono">I2C (SDA, SCL)</td><td>from GPS lead</td><td>Use the JST-GH I2C cable that comes with the board.</td></tr>
+      <tr><td>GPS</td><td class="mono">RX3, TX3, 5V, G</td><td><span class="chip" style="background:var(--w-5v)"></span>5 V</td><td>Slate (GPS TX) to RX3, yellow (GPS RX) to TX3, using the GPS's own cable. Ports tab: GPS on UART3.</td></tr>
+      <tr><td>Compass</td><td class="mono">DA2, CL2</td><td>from GPS lead</td><td>Green (CL) to CL2, light grey (DA) to DA2. Must be the I2C2 pads; I2C1 serves the onboard barometer.</td></tr>
       <tr><td>DJI O4</td><td class="mono">9V, G, TX1, RX1</td><td><span class="chip" style="background:var(--w-9v)"></span>9 V</td><td>O4 RX to TX1, O4 TX to RX1. Ports tab: MSP DisplayPort on UART1 for the goggles OSD. Leave the 12 V jumper open.</td></tr>
       <tr><td>Left aileron</td><td class="mono">S3</td><td><span class="chip" style="background:var(--w-vx)"></span>Vx 5 V</td><td>300 mm lead plus a 500 mm extension.</td></tr>
       <tr><td>Right aileron</td><td class="mono">S4</td><td><span class="chip" style="background:var(--w-vx)"></span>Vx 5 V</td><td>300 mm lead plus a 500 mm extension.</td></tr>
@@ -241,20 +241,37 @@ a{color:var(--accent)}
 </style>
 <section>
   <h2>Wire colours on this build</h2>
-  <p class="sub" style="margin-bottom:12px">The receiver, GPS and O4 each use the same four colours of 22 AWG silicone wire. Colours are named from the device's side: yellow is the wire the device talks on, white is the wire it listens on.</p>
+  <p class="sub" style="margin-bottom:12px">The receiver and O4 use your own 22 AWG wire in four colours, named from the device's side: yellow is the wire the device talks on, white is the wire it listens on.</p>
   <div class="tablewrap">
   <table>
-    <thead><tr><th>Wire</th><th>Job</th><th>ELRS receiver</th><th>GPS</th><th>DJI O4</th></tr></thead>
+    <thead><tr><th>Wire</th><th>Job</th><th>ELRS receiver</th><th>DJI O4</th></tr></thead>
     <tbody>
-      <tr><td><span class="sw" style="background:#d23a2c"></span>Red</td><td>Power</td><td class="mono">5V</td><td class="mono">5V</td><td class="mono">9V</td></tr>
-      <tr><td><span class="sw" style="background:#111"></span>Black</td><td>Ground</td><td class="mono">G</td><td class="mono">G</td><td class="mono">G</td></tr>
-      <tr><td><span class="sw" style="background:#e8c21a"></span>Yellow</td><td>Device TX, data out</td><td class="mono">RX2</td><td class="mono">RX3</td><td class="mono">RX1</td></tr>
-      <tr><td><span class="sw" style="background:#f4f4f0"></span>White</td><td>Device RX, data in</td><td class="mono">TX2</td><td class="mono">TX3</td><td class="mono">TX1</td></tr>
+      <tr><td><span class="sw" style="background:#d23a2c"></span>Red</td><td>Power</td><td class="mono">5V</td><td class="mono">9V</td></tr>
+      <tr><td><span class="sw" style="background:#111"></span>Black</td><td>Ground</td><td class="mono">G</td><td class="mono">G</td></tr>
+      <tr><td><span class="sw" style="background:#e8c21a"></span>Yellow</td><td>Device TX, data out</td><td class="mono">RX2</td><td class="mono">RX1</td></tr>
+      <tr><td><span class="sw" style="background:#f4f4f0"></span>White</td><td>Device RX, data in</td><td class="mono">TX2</td><td class="mono">TX1</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="rule"><strong>Quick check:</strong> every yellow wire lands on an RX pad and every white wire lands on a TX pad. The only red wire on a 9 V pad is the O4's; the other two reds go to 5 V.</p>
+  <p class="rule"><strong>Quick check:</strong> on the receiver and O4, every yellow wire lands on an RX pad and every white wire on a TX pad. The only red wire on a 9 V pad is the O4's.</p>
   <p class="sub" style="margin-top:8px">If you use the O4's own DJI cable instead of your wire, its colours follow DJI's pinout, not this table. Match by pin function, not colour.</p>
+
+  <h2 style="margin-top:28px">GPS cable (Matek M10Q-5883)</h2>
+  <p class="sub" style="margin-bottom:12px">The GPS keeps the six-wire cable it came with, plug end cut off. Its colours are Matek's and do not follow the table above: here yellow is the GPS's RX, not its TX.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Wire</th><th>GPS pin</th><th>Flight controller pad</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:#d23a2c"></span>Red</td><td class="mono">5V</td><td class="mono">5V</td><td>Never the 9 V pad</td></tr>
+      <tr><td><span class="sw" style="background:#e8c21a"></span>Yellow</td><td class="mono">RX</td><td class="mono">TX3</td><td>Crossed: GPS listens, FC talks</td></tr>
+      <tr><td><span class="sw" style="background:#6f7f95"></span>Slate blue-grey</td><td class="mono">TX</td><td class="mono">RX3</td><td>Crossed: GPS talks, FC listens</td></tr>
+      <tr><td><span class="sw" style="background:#13906e"></span>Green</td><td class="mono">CL (SCL)</td><td class="mono">CL2</td><td>Compass clock</td></tr>
+      <tr><td><span class="sw" style="background:#c9ccd0"></span>Light grey</td><td class="mono">DA (SDA)</td><td class="mono">DA2</td><td>Compass data</td></tr>
+      <tr><td><span class="sw" style="background:#111"></span>Black</td><td class="mono">G</td><td class="mono">G</td><td></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="rule"><strong>Check before soldering:</strong> the connector order on the GPS board, top to bottom, is 5V, RX, TX, CL, DA, G, and the wires enter it red, yellow, slate, green, light grey, black. If your cable differs, follow the printed pin names, not this table.</p>
 </section>
 
 <div class="cols">
