@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhaleShark AirAware</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one schematic sheet up top, then the connection table, routing notes and a bench checklist. */
+:root{
+  --bg:#f1efea; --panel:#faf9f6; --fg:#121412; --muted:#585b54; --rule:#cdc9be; --box:#e7e4dc; --boxline:#8b877c; --warn-bg:#ece3d0; --warn-fg:#4d3b1a; --accent:#7d6a47;
+  
+  --w-bat:#c8322b; --w-5v:#d9822b; --w-9v:#7b4fc4; --w-vx:#2f8f4e; --w-sig:#2266c4; --w-mot:#8a6d1e;
+  
+  --font-body:Archivo,"Helvetica Neue",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media all{:root,:root[data-theme="light"]{
+  --bg:#0c0d0c; --panel:#141614; --fg:#ece9e1; --muted:#9a9c94; --rule:#2a2d29; --box:#1b1d1b; --boxline:#5b5d57; --warn-bg:#262117; --warn-fg:#e2cc9f; --accent:#b39d74;
+  
+  --w-bat:#ef6a5f; --w-5v:#f0a356; --w-9v:#a989ec; --w-vx:#5cc27c; --w-sig:#5d9bf0; --w-mot:#cfae5a;
+   color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d0c; --panel:#141614; --fg:#ece9e1; --muted:#9a9c94; --rule:#2a2d29; --box:#1b1d1b; --boxline:#5b5d57; --warn-bg:#262117; --warn-fg:#e2cc9f; --accent:#b39d74;
+  
+  --w-bat:#ef6a5f; --w-5v:#f0a356; --w-9v:#a989ec; --w-vx:#5cc27c; --w-sig:#5d9bf0; --w-mot:#cfae5a;
+   color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+header{display:grid;gap:6px}
+h1{font-size:1.75rem;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:1.15rem;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:70ch}
+.mono{font-family:var(--font-mono);font-size:.9em}
+.sheet{background:var(--panel);border:1px solid var(--rule);border-radius:0;overflow-x:auto}
+.sheet svg{display:block;min-width:880px;width:100%;height:auto}
+svg text{fill:var(--fg);font-family:var(--font-body)}
+svg .t-mono{font-family:var(--font-mono)}
+svg .t-muted{fill:var(--muted)}
+svg .box{fill:var(--box);stroke:var(--boxline);stroke-width:1.2}
+svg .fc{fill:var(--panel);stroke:var(--fg);stroke-width:1.6}
+svg .w{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:.88rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-radius:0;padding:12px 14px;display:grid;gap:6px}
+.warn p{margin:0}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.cols > section{min-width:0}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:6px}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:4px;width:16px;height:16px;accent-color:var(--w-sig)}
+.check input:focus-visible{outline:2px solid var(--w-sig);outline-offset:2px}
+.foot{color:var(--muted);font-size:.85rem}
+.foot a{color:var(--w-sig)}
+</style>
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.wrap>*{min-width:0}
+.brand{display:block!important;background:#0b0c0b;color:#ece9e1;background-image:linear-gradient(rgba(236,233,225,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(236,233,225,.045) 1px,transparent 1px);background-size:48px 48px}
+.brand .in{max-width:1100px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.brand a{color:#ece9e1;text-decoration:none}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:125%;letter-spacing:.04em;font-size:14px}
+.mark svg{width:28px;height:28px}
+.links{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.links a{color:#c9c5ba;padding:6px 0}
+.links a[aria-current]{color:#b39d74}
+.links a:hover,.links a:focus-visible{color:#ece9e1;text-decoration:underline;text-underline-offset:4px}
+h1{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:800!important;font-size:clamp(30px,4.4vw,46px)!important;letter-spacing:-.02em;line-height:1.05}
+h2,h3{font-stretch:108%;font-weight:700!important}
+th{text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="brand"><div class="in"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z" fill="none" stroke="#ece9e1" stroke-width="1.6"/><path d="M9 22 Q16 15 24 17 L31 13 L29 19 Q32 21 33 23 Q26 26 20 25 Q14 27 9 22 Z" fill="#b39d74"/></svg>WHALESHARK</a><nav class="links" aria-label="Pages"><a href="index.html">Build guide</a><a href="wiring.html">Wiring</a><a href="soldering.html">Soldering</a><a href="airaware.html" aria-current="page">AirAware</a></nav></div></header>
+<style>
+.aa h1{margin:0}
+.lead{font-size:17px;max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.fig{background:var(--panel);border:1px solid var(--rule);padding:16px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+figure{margin:0}
+ol.steps{margin:0;padding-left:1.3em;display:grid;gap:10px}
+ol.steps li::marker{font-weight:700;color:var(--accent)}
+.lvl td:first-child{font-weight:700}
+.aa table{min-width:0}.aa table td{white-space:normal}
+.two>*{min-width:0}
+code{font-family:var(--font-mono);font-size:.9em;overflow-wrap:anywhere}
+pre{background:var(--box);border:1px solid var(--rule);padding:12px 14px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;margin:0}
+.repo{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#ece9e1;color:#0b0c0b!important;font-weight:600;text-decoration:none}
+</style>
+<div class="wrap aa">
+<header>
+  <h1>AirAware ground station</h1>
+  <p class="lead">An ADS-B receiver in a hard case that sits beside you at the field while WhaleShark flies. It listens for manned aircraft on 1090 MHz, draws them on a radar scope centred on your position, and sounds an alarm when one comes inside a set radius and altitude of your operating area.</p>
+  <p class="sub">Software, hardware notes and antenna plans live in their own repository, <a href="https://github.com/freepunch/adsb-scope">freepunch/adsb-scope</a>. This page is the WhaleShark-side summary: what to build, how to set it up at the field, and how to use it while flying.</p>
+</header>
+
+<div class="warn">
+  <p><strong>A backup to your eyes, never a clearance.</strong> AirAware only sees aircraft that broadcast ADS-B Out and that your antenna can hear. Gliders, some helicopters, older light aircraft and anything with its transponder off are invisible to it. Under Part 107 you still keep visual line of sight, give way to every manned aircraft, and use a visual observer where needed.</p>
+</div>
+
+<section class="two">
+  <figure class="fig">
+    <svg viewBox="0 0 520 300" role="img" aria-label="Signal chain: antenna to RTL-SDR dongle to the readsb decoder on a Raspberry Pi, which streams aircraft data on port 30003 to the AirAware app; a USB GPS feeds gpsd so the scope centres on your position; output to the touchscreen and alarm tone.">
+      <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs>
+      <g style="color:var(--fg)" font-size="13">
+        <g fill="var(--box)" stroke="var(--boxline)">
+          <rect x="10" y="30" width="110" height="54"/><rect x="150" y="30" width="110" height="54"/>
+          <rect x="290" y="30" width="110" height="54"/><rect x="290" y="150" width="110" height="54"/>
+          <rect x="150" y="150" width="110" height="54"/><rect x="410" y="150" width="100" height="54"/>
+          <rect x="290" y="238" width="110" height="46"/>
+        </g>
+        <g fill="currentColor">
+          <text x="65" y="54" text-anchor="middle" font-weight="700">Antenna</text><text x="65" y="72" text-anchor="middle" class="t-muted" font-size="11">1090 MHz</text>
+          <text x="205" y="54" text-anchor="middle" font-weight="700">RTL-SDR</text><text x="205" y="72" text-anchor="middle" class="t-muted" font-size="11">USB dongle</text>
+          <text x="345" y="54" text-anchor="middle" font-weight="700">readsb</text><text x="345" y="72" text-anchor="middle" class="t-muted" font-size="11">decoder on the Pi</text>
+          <text x="345" y="174" text-anchor="middle" font-weight="700">AirAware</text><text x="345" y="192" text-anchor="middle" class="t-muted" font-size="11">scope + alerts</text>
+          <text x="205" y="174" text-anchor="middle" font-weight="700">GPS puck</text><text x="205" y="192" text-anchor="middle" class="t-muted" font-size="11">via gpsd</text>
+          <text x="460" y="174" text-anchor="middle" font-weight="700">7" screen</text><text x="460" y="192" text-anchor="middle" class="t-muted" font-size="11">touch</text>
+          <text x="345" y="266" text-anchor="middle" font-weight="700">Alarm tone</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1.6" fill="none">
+          <line x1="120" y1="57" x2="148" y2="57" marker-end="url(#m)"/><line x1="260" y1="57" x2="288" y2="57" marker-end="url(#m)"/>
+          <line x1="345" y1="84" x2="345" y2="148" marker-end="url(#m)"/><line x1="260" y1="177" x2="288" y2="177" marker-end="url(#m)"/>
+          <line x1="400" y1="177" x2="408" y2="177" marker-end="url(#m)"/><line x1="345" y1="204" x2="345" y2="236" marker-end="url(#m)"/>
+        </g>
+        <text x="355" y="120" font-size="11" fill="currentColor" class="t-muted">TCP :30003</text>
+        <text x="150" y="232" font-size="11" fill="currentColor" class="t-muted">centres the scope on you</text>
+      </g>
+    </svg>
+    <figcaption>The decoder does the radio work; AirAware reads its message stream, tracks each aircraft, and works out range and height relative to you.</figcaption>
+  </figure>
+  <figure class="fig">
+    <svg viewBox="0 0 520 300" role="img" aria-label="Alert rings around the WhaleShark operating area: advisory at 3 nautical miles below 2000 feet above ground, warning at 1.5 nautical miles below 1000 feet, alert at 0.5 nautical miles below 700 feet.">
+      <g fill="none" stroke-width="2">
+        <circle cx="180" cy="150" r="132" stroke="#b39d74"/>
+        <circle cx="180" cy="150" r="66" stroke="#e8a33a"/>
+        <circle cx="180" cy="150" r="22" stroke="#e5604f"/>
+      </g>
+      <path d="M180 141 L183 149 L196 151 L183 153 L182 158 L186 160 L174 160 L178 158 L177 153 L164 151 L177 149 Z" fill="currentColor" style="color:var(--fg)"/>
+      <g font-size="13" fill="currentColor" style="color:var(--fg)">
+        <text x="330" y="70" font-weight="700" fill="#b39d74">Advisory</text><text x="330" y="88" class="t-muted">3 nm, under 2000 ft AGL</text>
+        <text x="330" y="138" font-weight="700" fill="#e8a33a">Warning</text><text x="330" y="156" class="t-muted">1.5 nm, under 1000 ft</text><text x="330" y="172" class="t-muted">or a predicted pass</text><text x="330" y="188" class="t-muted">within 0.5 nm in 90 s</text>
+        <text x="330" y="228" font-weight="700" fill="#e5604f">Alert</text><text x="330" y="246" class="t-muted">0.5 nm, under 700 ft</text><text x="330" y="262" class="t-muted">repeating tone</text>
+      </g>
+      <g stroke="var(--boxline)" stroke-width="1" stroke-dasharray="3 4"><line x1="312" y1="76" x2="292" y2="96"/><line x1="312" y1="150" x2="248" y2="150"/><line x1="312" y1="236" x2="198" y2="164"/></g>
+    </svg>
+    <figcaption>Default rings, centred on your GPS position. Radius and ceiling for each level are adjustable from the SETUP page on the touchscreen. A fourth state, LOST, flags an aircraft that was inside the advisory ring and stopped reporting.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Parts</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Part</th><th>What to buy</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Computer</td><td>Raspberry Pi 3B/3B+ or Pi 4</td><td>Pi 3 works; run the scope at 15 fps</td></tr>
+      <tr><td>Screen</td><td>Waveshare 7" HDMI LCD (C), 1024 × 600 touch</td><td>Bezel-mounted in a printed lid panel</td></tr>
+      <tr><td>Receiver</td><td>RTL-SDR dongle, or FlightAware Pro Stick Plus</td><td>The Pro Stick Plus has a 1090 MHz filter and amplifier built in</td></tr>
+      <tr><td>Antenna</td><td>1090 MHz stubby on SMA, or build your own</td><td>Plans for a quarter-wave ground plane and a coaxial collinear below</td></tr>
+      <tr><td>GPS</td><td>VK-162 style USB puck</td><td>Lets the scope and alert rings follow you to any field</td></tr>
+      <tr><td>Power</td><td>Anker 323 power bank (portable) or official Pi 5.1 V supply (bench)</td><td>About 2.5 to 3 hours from the power bank</td></tr>
+      <tr><td>USB hub</td><td>Self-powered hub</td><td>Recommended on a Pi 3: carries the screen and radios so the Pi's 5 V rail doesn't sag</td></tr>
+      <tr><td>Case</td><td>Apache 2800 (or 1800 for a smaller unit)</td><td>Printed lid panel and deck plate in PETG</td></tr>
+      <tr><td>Storage</td><td>microSD, 16 GB or larger</td><td>Raspberry Pi OS Lite 64-bit</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>Build</h2>
+    <ol class="steps">
+      <li><strong>Flash the Pi</strong> with Raspberry Pi OS Lite 64-bit, auto-login on.</li>
+      <li><strong>Install the decoder:</strong> readsb, or <code>sudo apt install dump1090-fa</code>. Check that <code>nc localhost 30003 | head</code> prints aircraft messages.</li>
+      <li><strong>Install GPS:</strong> <code>sudo apt install gpsd gpsd-clients</code>, plug in the puck, confirm a fix with <code>cgps</code>.</li>
+      <li><strong>Install AirAware</strong> from the repository, then run the installer so it boots straight to the radar.</li>
+      <li><strong>Set <code>config.json</code></strong> for the field (below).</li>
+      <li><strong>Mount it in the case:</strong> screen in the lid, Pi, dongle and GPS on the deck plate, dongle away from the Pi since both run warm. Antenna through a sealed SMA bulkhead or on an internal mast.</li>
+      <li><strong>Check power under load:</strong> <code>vcgencmd get_throttled</code> should return <code>0x0</code>. Anything else, add the self-powered hub.</li>
+      <li><strong>Last:</strong> enable the overlay file system in raspi-config so pulling the power can't corrupt the SD card.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Field config</h2>
+<pre>git clone https://github.com/freepunch/adsb-scope
+cd adsb-scope
+sudo bash deploy/install.sh &amp;&amp; sudo reboot</pre>
+    <p class="sub" style="margin:12px 0 8px">Then in <code>config.json</code>:</p>
+<pre>{
+  "host": "127.0.0.1",
+  "port": 30003,
+  "gps_enabled": true,
+  "fullscreen": true,
+  "hide_cursor": true,
+  "render_fps": 15
+}</pre>
+    <p style="margin-top:14px"><a class="repo" href="https://github.com/freepunch/adsb-scope">Open the AirAware repository</a></p>
+  </div>
+</section>
+
+<section class="two">
+  <div>
+    <h2>At the field, before WhaleShark flies</h2>
+    <ol class="steps">
+      <li>Set the case up near the pilot, lid open, antenna on and vertical, with a clear view of the horizon.</li>
+      <li>Power on. Radar appears in about 30 seconds.</li>
+      <li>Wait for a GPS fix in the status bar, usually under a minute outdoors. Site elevation sets itself from the fix.</li>
+      <li>Check the altimeter setting on the SETUP page. AirAware derives it from nearby aircraft; switch to MANUAL and enter the local value if few aircraft are around.</li>
+      <li><strong>Zoom the scope to 5 or 10 nm.</strong> The alert rings are 0.5 to 3 nm and shrink to a dot at the 100 nm default. The alarm works at any zoom; only the drawing needs it.</li>
+      <li>Confirm the sound is on, then tell your visual observer what each tone means.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>When an alarm sounds</h2>
+    <div class="tablewrap"><table class="lvl">
+      <thead><tr><th>Level</th><th>What to do</th></tr></thead>
+      <tbody>
+        <tr><td style="color:#b39d74">Advisory</td><td>Find the aircraft on the scope, then look for it in the sky. Keep flying, keep watching.</td></tr>
+        <tr><td style="color:#e8a33a">Warning</td><td>Bring WhaleShark closer and lower, toward the landing area. Have the visual observer track the traffic.</td></tr>
+        <tr><td style="color:#e5604f">Alert</td><td>Descend and land now, or hold low and close if landing isn't immediately safe. Manned aircraft always have right of way.</td></tr>
+        <tr><td>Lost</td><td>Treat it as still there. It stopped reporting, it didn't leave.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <h2>Build a better antenna</h2>
+  <p class="sub" style="margin-bottom:12px">AirAware's Coverage tab plots the farthest aircraft heard in every direction, so you can compare antennas with data. Two designs, both for 1090 MHz, where one wavelength is about 275 mm:</p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Antenna</th><th>Key dimensions</th><th>Trade-off</th></tr></thead>
+    <tbody>
+      <tr><td>Quarter-wave ground plane ("spider")</td><td>69 mm vertical radiator on an SMA connector, four 76 mm radials bent 45° down</td><td>Simple and reliable; the baseline</td></tr>
+      <tr><td>Coaxial collinear (CoCo)</td><td>8 coax segments, each half a wavelength times the coax's velocity factor (about 117 mm for RG-6), crossed at every joint, 69 mm whip on top</td><td>More gain toward the horizon if built precisely; a sloppy one loses to the spider</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub" style="margin-top:10px">Full build steps and the test procedure are in <code>ANTENNAS.md</code> in the AirAware repository.</p>
+</section>
+
+<p class="foot">AirAware is a separate open-source project by the WhaleShark designer. Alert defaults and build details are taken from its repository; check there for the latest. Not a certified collision-avoidance system.</p>
+</div>
+</body>
+</html>
