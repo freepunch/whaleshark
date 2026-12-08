@@ -61,6 +61,16 @@ ul.plain{margin:0;padding-left:1.1em;display:grid;gap:6px}
 .check input:focus-visible{outline:2px solid var(--w-sig);outline-offset:2px}
 .foot{color:var(--muted);font-size:.85rem}
 .foot a{color:var(--w-sig)}
+.phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+@media(max-width:820px){.phases{grid-template-columns:minmax(0,1fr)}}
+.phases h3{margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.phases h3 span{display:inline-grid;place-items:center;width:26px;height:26px;background:#b39d74;color:#0b0c0b;font-size:.85rem}
+.phases>div{min-width:0}
+ol.steps li{min-width:0}ol.steps{min-width:0;grid-template-columns:minmax(0,1fr)}
+.bom td:nth-child(4){min-width:9em}
+.bom td:nth-child(2){white-space:nowrap}.bom .num{text-align:right;white-space:nowrap}
+.bom .grp td{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#b39d74;background:var(--box)}
+.bom tfoot td{font-weight:700;border-top:1px solid var(--boxline)}
 </style>
 <style>
 body{margin:0}
@@ -164,43 +174,167 @@ pre{background:var(--box);border:1px solid var(--rule);padding:12px 14px;overflo
 </section>
 
 <section>
-  <h2>Parts</h2>
-  <div class="tablewrap"><table>
-    <thead><tr><th>Part</th><th>What to buy</th><th>Notes</th></tr></thead>
+  <h2>Bill of materials</h2>
+  <p class="sub" style="margin-bottom:12px">For the portable build in the Apache 2800, battery powered, as carried to the field. Prices are approximate US prices checked in December 2026; lines marked <em>est.</em> are typical prices for a generic part, not a specific listing. Raspberry Pi prices have risen several times this year, so check before ordering.</p>
+  <div class="tablewrap"><table class="bom">
+    <thead><tr><th>#</th><th>Qty</th><th>Part</th><th>Spec / notes</th><th class="num">Approx.</th></tr></thead>
     <tbody>
-      <tr><td>Computer</td><td>Raspberry Pi 3B/3B+ or Pi 4</td><td>Pi 3 works; run the scope at 15 fps</td></tr>
-      <tr><td>Screen</td><td>Waveshare 7" HDMI LCD (C), 1024 × 600 touch</td><td>Bezel-mounted in a printed lid panel</td></tr>
-      <tr><td>Receiver</td><td>RTL-SDR dongle, or FlightAware Pro Stick Plus</td><td>The Pro Stick Plus has a 1090 MHz filter and amplifier built in</td></tr>
-      <tr><td>Antenna</td><td>1090 MHz stubby on SMA, or build your own</td><td>Plans for a quarter-wave ground plane and a coaxial collinear below</td></tr>
-      <tr><td>GPS</td><td>VK-162 style USB puck</td><td>Lets the scope and alert rings follow you to any field</td></tr>
-      <tr><td>Power</td><td>Anker 323 power bank (portable) or official Pi 5.1 V supply (bench)</td><td>About 2.5 to 3 hours from the power bank</td></tr>
-      <tr><td>USB hub</td><td>Self-powered hub</td><td>Recommended on a Pi 3: carries the screen and radios so the Pi's 5 V rail doesn't sag</td></tr>
-      <tr><td>Case</td><td>Apache 2800 (or 1800 for a smaller unit)</td><td>Printed lid panel and deck plate in PETG</td></tr>
-      <tr><td>Storage</td><td>microSD, 16 GB or larger</td><td>Raspberry Pi OS Lite 64-bit</td></tr>
+      <tr class="grp"><td colspan="5">Electronics</td></tr>
+      <tr><td>1</td><td>1</td><td>Raspberry Pi 3 Model B+</td><td>1 GB is enough. A Pi 4 also works but draws more from the battery</td><td class="num">$40</td></tr>
+      <tr><td>2</td><td>1</td><td>Waveshare 7" HDMI LCD (C)</td><td>1024 × 600 IPS, capacitive touch. Ships with an HDMI cable and a USB-A to micro-USB cable</td><td class="num">$44</td></tr>
+      <tr><td>3</td><td>1</td><td>FlightAware Pro Stick Plus</td><td>RTL-SDR with 1090 MHz filter and amplifier, SMA female. A plain RTL-SDR works with less range</td><td class="num">$46</td></tr>
+      <tr><td>4</td><td>1</td><td>1090 MHz antenna, SMA male</td><td>Stubby or magnetic-base whip. Or build the spider below for about $5 in parts</td><td class="num">$12 est.</td></tr>
+      <tr><td>5</td><td>1</td><td>VK-162 USB GPS puck</td><td>u-blox based, appears as a serial port to gpsd</td><td class="num">$15</td></tr>
+      <tr><td>6</td><td>1</td><td>microSD card, 32 GB</td><td>A1 rated, name brand</td><td class="num">$10 est.</td></tr>
+      <tr class="grp"><td colspan="5">Power</td></tr>
+      <tr><td>7</td><td>1</td><td>Anker 323 power bank, 10,000 mAh</td><td>USB-C and USB-A outputs. Rated 12 W total across both ports, so this build runs close to its limit</td><td class="num">$26</td></tr>
+      <tr><td>8</td><td>1</td><td>Powered USB 2.0 hub, 4 port</td><td>One that can take 5 V from a USB cable, so the bank can feed it. Carries the screen, SDR and GPS off the Pi's rail</td><td class="num">$15 est.</td></tr>
+      <tr><td>9</td><td>2</td><td>Short micro-USB cables, 20 AWG power</td><td>Bank to Pi, bank to hub. Short and thick; thin cables cause the undervoltage warnings</td><td class="num">$10 est.</td></tr>
+      <tr class="grp"><td colspan="5">Case and hardware</td></tr>
+      <tr><td>10</td><td>1</td><td>Apache 2800 case (Harbor Freight)</td><td>Interior 302 × 229 × 135 mm, IP65, purge valve. Remove the foam</td><td class="num">$30</td></tr>
+      <tr><td>11</td><td>1</td><td>SMA bulkhead with O-ring, plus 15 cm SMA pigtail</td><td>Only for the external-antenna option. Add a rubber SMA dust cap</td><td class="num">$10 est.</td></tr>
+      <tr><td>12</td><td>12</td><td>M3 heat-set inserts</td><td>Corner tabs, cable clamp, deck plate</td><td class="num">$6 est.</td></tr>
+      <tr><td>13</td><td>12</td><td>M3 × 8 mm screws</td><td>Button head</td><td class="num">$4 est.</td></tr>
+      <tr><td>14</td><td>~300 g</td><td>PETG filament, matte black</td><td>Lid panel, corner tabs, cable clamp, deck plate, cradles, label plate</td><td class="num">$8 est.</td></tr>
+      <tr><td>15</td><td>1</td><td>Hook-and-loop tape, cable ties</td><td>Hold the bank and hub; tidy the cables</td><td class="num">$5 est.</td></tr>
     </tbody>
+    <tfoot><tr><td></td><td></td><td colspan="2">Total, approximately</td><td class="num">$280</td></tr></tfoot>
   </table></div>
+  <p class="sub" style="margin-top:10px">Tools: calipers, soldering iron (only for the spider antenna), a step drill for the bulkhead hole, and a 3D printer. No soldering is needed for the core build.</p>
 </section>
 
 <section class="two">
-  <div>
-    <h2>Build</h2>
-    <ol class="steps">
-      <li><strong>Flash the Pi</strong> with Raspberry Pi OS Lite 64-bit, auto-login on.</li>
-      <li><strong>Install the decoder:</strong> readsb, or <code>sudo apt install dump1090-fa</code>. Check that <code>nc localhost 30003 | head</code> prints aircraft messages.</li>
-      <li><strong>Install GPS:</strong> <code>sudo apt install gpsd gpsd-clients</code>, plug in the puck, confirm a fix with <code>cgps</code>.</li>
-      <li><strong>Install AirAware</strong> from the repository, then run the installer so it boots straight to the radar.</li>
-      <li><strong>Set <code>config.json</code></strong> for the field (below).</li>
-      <li><strong>Mount it in the case:</strong> screen in the lid, Pi, dongle and GPS on the deck plate, dongle away from the Pi since both run warm. Antenna through a sealed SMA bulkhead or on an internal mast.</li>
-      <li><strong>Check power under load:</strong> <code>vcgencmd get_throttled</code> should return <code>0x0</code>. Anything else, add the self-powered hub.</li>
-      <li><strong>Last:</strong> enable the overlay file system in raspi-config so pulling the power can't corrupt the SD card.</li>
-    </ol>
-  </div>
-  <div>
-    <h2>Field config</h2>
-<pre>git clone https://github.com/freepunch/adsb-scope
-cd adsb-scope
-sudo bash deploy/install.sh &amp;&amp; sudo reboot</pre>
-    <p class="sub" style="margin:12px 0 8px">Then in <code>config.json</code>:</p>
+  <figure class="fig">
+    <svg viewBox="0 0 520 380" role="img" aria-label="Top view of the case base, hinge at the top. Raspberry Pi at the hinge side centre with ports facing the hinge, RTL-SDR at the far left away from the Pi, power bank along the front, USB hub beside it, GPS puck flat at the right, antenna bulkhead in the left wall.">
+      <g font-size="12" fill="currentColor" style="color:var(--fg)">
+        <rect x="20" y="40" width="480" height="300" fill="none" stroke="var(--boxline)" stroke-width="2"/>
+        <line x1="20" y1="30" x2="500" y2="30" stroke="#b39d74" stroke-width="3"/>
+        <text x="260" y="22" text-anchor="middle" fill="#b39d74">hinge (lid and screen above)</text>
+        <g fill="var(--box)" stroke="var(--boxline)">
+          <rect x="190" y="55" width="140" height="92"/>
+          <rect x="50" y="70" width="40" height="110"/>
+          <rect x="60" y="255" width="260" height="65"/>
+          <rect x="340" y="255" width="120" height="65"/>
+          <rect x="380" y="90" width="80" height="80" rx="40"/>
+          <rect x="190" y="175" width="140" height="55"/>
+        </g>
+        <text x="260" y="96" text-anchor="middle" font-weight="700">Pi 3B+</text><text x="260" y="114" text-anchor="middle" class="t-muted" font-size="11">USB and HDMI face the hinge</text>
+        <text x="70" y="128" text-anchor="middle" font-weight="700" transform="rotate(-90 70 128)">Pro Stick</text>
+        <text x="190" y="285" text-anchor="middle" font-weight="700">Anker 323 in cradle</text><text x="190" y="303" text-anchor="middle" class="t-muted" font-size="11">removable to charge</text>
+        <text x="400" y="285" text-anchor="middle" font-weight="700">USB hub</text>
+        <text x="420" y="128" text-anchor="middle" font-weight="700">GPS</text><text x="420" y="144" text-anchor="middle" class="t-muted" font-size="11">sky side up</text>
+        <text x="260" y="200" text-anchor="middle" font-weight="700">spare antenna</text><text x="260" y="216" text-anchor="middle" class="t-muted" font-size="11">and coiled pigtail</text>
+        <circle cx="20" cy="125" r="7" fill="#e5604f"/><text x="34" y="200" class="t-muted" font-size="11">SMA bulkhead</text><line x1="40" y1="190" x2="22" y2="133" stroke="var(--boxline)" stroke-dasharray="3 3"/>
+        <text x="260" y="365" text-anchor="middle" class="t-muted" font-size="11">front (latches)</text>
+      </g>
+    </svg>
+    <figcaption>Base deck, top view. A suggested arrangement, not a measured drawing. The rules that matter: Pi ports toward the hinge so the screen cables stay short, SDR away from the Pi because both run warm and the Pi is noisy at 1090 MHz, GPS flat with nothing metal over it.</figcaption>
+  </figure>
+  <figure class="fig">
+    <svg viewBox="0 0 520 380" role="img" aria-label="Cable map: power bank feeds the Pi's micro-USB power input and the USB hub; Pi HDMI to the screen; screen TOUCH to a Pi USB port; Pi USB to the hub for data; hub feeds the screen PWR port, the GPS and the Pro Stick; antenna to the Pro Stick over SMA.">
+      <defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs>
+      <g font-size="12" fill="currentColor" style="color:var(--fg)">
+        <g fill="none" stroke-width="2">
+          <path d="M120 185 H155 V70 H188" stroke="#e5604f" style="color:#e5604f" marker-end="url(#m2)"/>
+          <path d="M120 215 H155 V280 H188" stroke="#e5604f" style="color:#e5604f" marker-end="url(#m2)"/>
+          <path d="M310 55 H398" stroke="#b39d74" style="color:#b39d74" marker-end="url(#m2)"/>
+          <path d="M400 85 H312" stroke="#ece9e1" style="color:#ece9e1" marker-end="url(#m2)"/>
+          <path d="M235 100 V248" stroke="#ece9e1" style="color:#ece9e1" marker-end="url(#m2)"/>
+          <path d="M290 250 V130 H450 V113" stroke="#e5604f" style="color:#e5604f" marker-end="url(#m2)"/>
+          <path d="M310 265 H360 V190 H398" stroke="#ece9e1" style="color:#ece9e1" marker-end="url(#m2)"/>
+          <path d="M310 300 H385 V275 H398" stroke="#ece9e1" style="color:#ece9e1" marker-end="url(#m2)"/>
+          <path d="M450 330 V292" stroke="#8ab4c9" style="color:#8ab4c9" marker-end="url(#m2)"/>
+        </g>
+        <g fill="var(--box)" stroke="var(--boxline)">
+          <rect x="20" y="170" width="100" height="60"/><rect x="190" y="40" width="120" height="60"/>
+          <rect x="190" y="250" width="120" height="60"/><rect x="400" y="40" width="100" height="70"/>
+          <rect x="400" y="170" width="100" height="40"/><rect x="400" y="250" width="100" height="40"/>
+          <rect x="400" y="330" width="100" height="36"/>
+        </g>
+        <text x="70" y="196" text-anchor="middle" font-weight="700">Anker 323</text><text x="70" y="214" text-anchor="middle" class="t-muted" font-size="11">5 V bank</text>
+        <text x="250" y="66" text-anchor="middle" font-weight="700">Pi 3B+</text><text x="250" y="84" text-anchor="middle" class="t-muted" font-size="11">micro-USB power in</text>
+        <text x="250" y="276" text-anchor="middle" font-weight="700">USB hub</text><text x="250" y="294" text-anchor="middle" class="t-muted" font-size="11">fed by the bank</text>
+        <text x="450" y="64" text-anchor="middle" font-weight="700">7" screen</text><text x="450" y="82" text-anchor="middle" class="t-muted" font-size="10">HDMI · TOUCH · PWR</text>
+        <text x="450" y="195" text-anchor="middle" font-weight="700">GPS puck</text>
+        <text x="450" y="275" text-anchor="middle" font-weight="700">Pro Stick</text>
+        <text x="450" y="353" text-anchor="middle" font-weight="700">Antenna</text>
+        <g font-size="11" class="t-muted">
+          <text x="320" y="48">HDMI</text><text x="320" y="100">TOUCH</text>
+          <text x="241" y="180">data</text><text x="296" y="150">screen PWR</text>
+          <text x="456" y="316">SMA</text>
+        </g>
+        <g font-size="11"><rect x="20" y="298" width="12" height="3" fill="#e5604f"/><text x="38" y="303">power</text><rect x="20" y="316" width="12" height="3" fill="#ece9e1"/><text x="38" y="321">USB data</text><rect x="20" y="334" width="12" height="3" fill="#b39d74"/><text x="38" y="339">video</text><rect x="20" y="352" width="12" height="3" fill="#8ab4c9"/><text x="38" y="357">RF</text></g>
+      </g>
+    </svg>
+    <figcaption>Cable map with the hub fitted. The touch cable must go to a Pi USB port for data; the screen's PWR port only takes power. Keep the power cables away from the SDR and the antenna lead.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Assembly</h2>
+  <p class="sub" style="margin-bottom:14px">Get the software working on the bench before you drill or print anything. A problem is much easier to find with everything on the table than inside the case.</p>
+  <div class="phases">
+    <div>
+      <h3><span>A</span> Bench bring-up</h3>
+      <ol class="steps">
+        <li>Flash Raspberry Pi OS Lite 64-bit with Raspberry Pi Imager. Set the username, Wi-Fi and SSH in the Imager settings.</li>
+        <li>Boot with a monitor or over SSH. Install the decoder: readsb, or <code>sudo apt install dump1090-fa</code>. Plug in the Pro Stick and antenna, then run <code>nc localhost 30003 | head</code>. You want lines starting <code>MSG,</code>.</li>
+        <li>Install GPS: <code>sudo apt install gpsd gpsd-clients</code>, <code>sudo systemctl enable --now gpsd</code>, then <code>cgps</code> near a window until it shows a fix.</li>
+        <li>Install the app: <code>sudo apt install cage python3-pyside6.qtwidgets</code>, clone the repository into your home folder, and run <code>python3 -m adsb_scope</code> once. It writes <code>config.json</code>.</li>
+        <li>Edit <code>config.json</code> with the field settings below, then <code>sudo bash deploy/install.sh &amp;&amp; sudo reboot</code>. It should boot straight to the radar in about 30 seconds.</li>
+        <li>Connect the screen and hub exactly as in the cable map and leave it running for 15 minutes. <code>vcgencmd get_throttled</code> must still read <code>0x0</code>.</li>
+      </ol>
+    </div>
+    <div>
+      <h3><span>B</span> Measure and print</h3>
+      <ol class="steps">
+        <li>With calipers, measure the lid opening wall to wall at the inner lip (<code>lid_inner_w</code>, <code>lid_inner_h</code>), the lid depth, the screen's mounting hole spacing and its boss height. The hole spacing varies between board revisions, so measure yours.</li>
+        <li>Enter them as Fusion user parameters. The screen's fixed numbers are 164.90 × 106.96 × 8.0 mm overall with a 154.21 × 85.92 mm display area. Pocket = panel + 0.6 mm, cutout = display area + 1.6 mm.</li>
+        <li>Check that the pocket depth (8.3 mm) leaves at least 1.2 mm of floor in the 4 mm plate. If not, thicken the plate.</li>
+        <li>Print a 40 mm corner coupon first and seat a corner of the screen in it. Adjust before the roughly 6 hour full print.</li>
+        <li>Print in matte black PETG, face down on a textured plate, 5 perimeters, 25% gyroid: lid plate, 4 corner tabs, cable clamp, deck plate, bank cradle, label plate.</li>
+        <li>Press the M3 heat-set inserts into the bosses with the iron at PETG temperature, square to the face.</li>
+      </ol>
+    </div>
+    <div>
+      <h3><span>C</span> Lid</h3>
+      <ol class="steps">
+        <li>Pull the lid foam out.</li>
+        <li>Drop the screen into the pocket from behind, glass facing out through the cutout. Check the connector edge lines up with the 60 × 14 mm cable slot on the hinge side.</li>
+        <li>Screw the four corner tabs over the module's corners. Snug, not tight: the glass only needs holding, not clamping.</li>
+        <li>Plug HDMI, TOUCH and PWR into the screen and lay them through the slot. Close the half-bridge clamp over them.</li>
+        <li>Clip the L-brackets over the lid's inner lip. The panel should pop out with thumb pressure for service, with no holes through the shell.</li>
+        <li>Open and close the lid fully three or four times. The cables should flex at the clamp and not pull on the screen's connectors.</li>
+      </ol>
+    </div>
+    <div>
+      <h3><span>D</span> Base and antenna</h3>
+      <ol class="steps">
+        <li>Fit the deck plate. Mount the Pi with its ports toward the hinge, the Pro Stick at the far side from the Pi, the GPS flat with the sky side up, and the bank in its cradle along the front.</li>
+        <li><strong>External antenna:</strong> pick a flat, unribbed section of side wall near the Pro Stick. Drill with a step drill to the bulkhead's size, O-ring on the outside, and tighten the flange nut. Run the pigtail to the stick. Cap it when no antenna is fitted. Drilling ends the factory IP65 rating; a well-seated O-ring keeps out splash and dust.</li>
+        <li><strong>Internal option:</strong> skip the hole and print a mast near the hinge that stands the antenna upright when the lid is open. The case stays sealed but you lose some range toward the horizon.</li>
+        <li>Wire per the cable map. Route power cables along the opposite wall from the SDR and antenna lead. Tie everything down so nothing moves when the case is carried.</li>
+        <li>Fix the hub and bank with hook-and-loop so the bank can come out to charge.</li>
+      </ol>
+    </div>
+    <div>
+      <h3><span>E</span> Close-out checks</h3>
+      <ol class="steps">
+        <li>Power on from the bank with the lid open. Radar within about 30 seconds.</li>
+        <li>Run the repository's checklist over SSH:
+<pre style="margin-top:8px">vcgencmd get_throttled                  # 0x0
+lsusb                                   # SDR, GPS, touch present
+systemctl is-active readsb              # active
+systemctl is-active adsb-scope@$USER    # active
+timeout 10 nc localhost 30003 | head -3 # MSG, lines</pre></li>
+        <li>Touch test: zoom with the on-screen +/− and open the SETUP page.</li>
+        <li>Pull the bank's cable and plug it back in several times. It should come back to the radar every time.</li>
+        <li><strong>Last of all:</strong> <code>sudo raspi-config</code> → Performance Options → Overlay File System → Enable. After this, pulling power can't corrupt the card, but nothing you change will survive a reboot until you turn the overlay off again.</li>
+        <li>Fit the label plate. Charge the bank. Done.</li>
+      </ol>
+    </div>
+    <div>
+      <h3><span>F</span> Field config</h3>
 <pre>{
   "host": "127.0.0.1",
   "port": 30003,
@@ -209,7 +343,9 @@ sudo bash deploy/install.sh &amp;&amp; sudo reboot</pre>
   "hide_cursor": true,
   "render_fps": 15
 }</pre>
-    <p style="margin-top:14px"><a class="repo" href="https://github.com/freepunch/adsb-scope">Open the AirAware repository</a></p>
+      <p class="sub" style="margin:12px 0">With <code>gps_enabled</code> on, the scope and alert rings recentre on wherever the case is, so you never edit coordinates at a new field. <code>render_fps</code> 15 suits a Pi 3.</p>
+      <p style="margin-top:14px"><a class="repo" href="https://github.com/freepunch/adsb-scope">Open the AirAware repository</a></p>
+    </div>
   </div>
 </section>
 
