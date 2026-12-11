@@ -27,6 +27,16 @@ This is the full build, from printing to first flight. Every length is in millim
 - Print one hinge test piece before the full wing set and adjust the clearance to your printer.
 - Weigh every part as it comes off the printer and log it. The tail parts matter most: each gram at the tail needs about 2.5 grams of extra nose weight to balance.
 
+### Weight log (reference build)
+
+Measured on a kitchen scale as each part comes off the printer. Printed on a Bambu with the presets in `print/bambu/`.
+
+| Part | Material | Weight | Same part in plain PLA | Saving |
+|---|---|---|---|---|
+| WingL_Tip | Inland LW-PLA (pre-foamed) | 21 g | 31 g | 10 g, 32% |
+
+Pre-foamed LW-PLA came out about a third lighter than plain PLA, not the half the label suggests. Expect a similar ratio on the other LW-PLA parts.
+
 ## 2. Wing
 
 1. Use one 1000 mm carbon tube as the spar. Check its length against your printed sections before cutting, then scuff the ends and the middle 300 mm with 220 grit.

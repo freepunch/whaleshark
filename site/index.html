@@ -194,15 +194,24 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 </style>
 <section class="band" id="status">
  <div class="wrap">
-  <h2>Design is closed; the flight controller is flashed and its headers are on</h2>
+  <h2>Design is closed; the flight controller is wired and the airframe is printing</h2>
   <div class="phases">
    <div class="ph"><h3>1 · Design <small>complete</small></h3><ul><li>Sizing for 1.2 kg at 25 m/s</li><li>Airfoil trade, AG35 vs E395</li><li>XFLR5 plane model: stable in pitch</li><li>Tail sized by volume coefficients</li></ul></div>
    <div class="ph"><h3>2 · Structure <small>complete</small></h3><ul><li>Wing in four printed sections on a carbon spar</li><li>Pod rebuilt as pod2, nose +80 mm</li><li>Inverted V-tail at 36.5°</li><li>Support-free wire channels</li></ul></div>
-   <div class="ph now"><h3>3 · Avionics <small>in progress</small></h3><ul><li class="done">INAV 9.1 flashed, gyro, accel and baro verified</li><li class="done">Servo headers soldered</li><li>Battery and ESC pads next</li><li>Receiver, GPS, O4 wiring</li></ul></div>
+   <div class="ph now"><h3>3 · Avionics <small>in progress</small></h3><ul><li class="done">INAV 9.1 flashed, gyro, accel and baro verified</li><li class="done">Servo headers soldered, Vx2 bridged</li><li class="done">Battery and ESC power soldered</li><li class="done">Receiver and GPS wired, ports set</li><li>O4 wiring, bind and mixer next</li></ul></div>
    <div class="ph"><h3>4 · Flight test <small>not started</small></h3><ul><li>Fix the tail-heavy balance</li><li>Bench checks and failsafe</li><li>Hand launch</li><li>Trim and tune</li></ul></div>
+  </div>
+  <div class="wlog">
+   <h3>Weight log</h3>
+   <div class="scroll"><table>
+    <thead><tr><th>Part</th><th>Material</th><th class="r">Weight</th><th class="r">In plain PLA</th></tr></thead>
+    <tbody><tr><td>WingL_Tip</td><td>Inland LW-PLA</td><td class="r">21 g</td><td class="r">31 g</td></tr></tbody>
+   </table></div>
+   <p class="wnote">Pre-foamed LW-PLA is printing about 32% lighter than plain PLA. Every part gets logged here as it comes off the printer; the total sets how much nose weight the balance needs.</p>
   </div>
  </div>
 </section>
+<style>.wlog{margin-top:22px;display:grid;gap:10px;max-width:46em}.wlog h3{margin:0}.wnote{margin:0;font-size:14px;color:var(--mut)}</style>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
