@@ -2,7 +2,7 @@
 
 This is the full build, from printing to first flight. Every length is in millimetres. Positions are measured from the **wing leading edge (LE)**, not the nose, because the nose length is a parameter in the CAD and may differ between versions.
 
-> **Status:** WhaleShark has not flown yet. The design passed XFLR5 stability analysis, but the first airframe balanced tail-heavy in plain PLA. Read [Balance](#6-balance) before you print.
+> **Status:** WhaleShark has not flown yet. The first layout passed XFLR5 stability analysis and the built geometry has a desk estimate of its neutral point (see [DESIGN.md](DESIGN.md#neutral-point-as-built-december-2026)), but the first airframe balanced tail-heavy in plain PLA. Read [Balance](#6-balance) before you print.
 
 ## 0. What you need
 
@@ -88,8 +88,10 @@ Save a `diff all` from the CLI into `inav/` when your setup is working.
 
 ## 6. Balance
 
-- **Target CG: 37.5 mm behind the wing LE** (25% of the 150 mm chord).
-- **First flights: 30 to 35 mm behind the LE.** Never aft of 37.5 mm until the airplane has flown.
+- **First flights: 42 to 50 mm behind the wing LE** (28 to 33% of the 150 mm chord). Aim for the middle, about 46 mm.
+- **Forward limit: 30 mm.** Further forward is stable but leaves little elevator to flare.
+- **Aft limit: 58 mm.** Never aft of 58 mm, and only move aft of 50 mm after the airplane has flown, in small steps with a dive test at each.
+- These numbers come from a neutral point estimate of 65 to 73 mm behind the LE for the airplane as built. It is a desk estimate, not a flight result; the assumptions are listed in [DESIGN.md](DESIGN.md#neutral-point-as-built-december-2026). Earlier versions of this guide gave 30 to 35 mm, based on the first layout. That is still safe, just more nose-heavy than needed.
 - Balance with everything installed, battery included, props on. Support it with fingertips under the wing at the mark; it should sit level or slightly nose-down.
 
 If it is tail-heavy, fix it in this order:
@@ -99,11 +101,11 @@ If it is tail-heavy, fix it in this order:
 3. Slide the battery as far forward as the bay allows. A heavier pack moved forward also helps.
 4. Add ballast in the nose only for the last few millimetres.
 
-The first prototype measured near 75% of chord in plain PLA, so this is not optional.
+The first prototype measured near 75% of chord (about 112 mm) in plain PLA. That is behind the neutral point, so it would have been unstable. Balancing at 46 mm instead of the old 32 mm needs roughly 60 g less nose weight at 1.2 kg, but the tail-heavy problem does not go away.
 
 ## 7. Before the first flight
 
-- [ ] CG between 30 and 35 mm behind the LE
+- [ ] CG between 42 and 50 mm behind the LE
 - [ ] All surfaces move the right way in Manual and in Angle mode
 - [ ] Throws: roughly 10 mm up and down on ailerons and ruddervators, measured at the trailing edge, to start
 - [ ] Prop is the EP pusher, spins the right way, nut tight
@@ -117,6 +119,7 @@ Launch: hand launch, wings level, about 60 to 70% throttle, nose a few degrees u
 
 ## Open items
 
-- Neutral point rerun on the built geometry. The XFLR5 model used a 1050 mm span, 400 mm tail arm and 29 degree tail; the airplane as built has 1191 mm, 578 mm and 36.5 degrees.
+- Confirm the neutral point in flight (dive test, glide trim) or with a full XFLR5 rerun on the built geometry. The current figure is a vortex-lattice estimate from `scripts/stability/neutral_point.py`.
+- Record the wing and tail incidences so trim can be computed.
 - Flight-tested throws, rates and PIDs.
 - Measured flight time and all-up weight.

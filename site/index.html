@@ -102,7 +102,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
    <div><b>INAV 9.1</b><span>Flight control, GPS RTH</span></div>
   </div>
   <div class="draw scroll">
-   <svg viewBox="0 0 1240 1060" role="img" aria-label="Top view of WhaleShark from the CAD: straight wing of 1191 mm span, central pod with pusher prop, two booms 300 mm apart carrying an inverted V-tail whose leading edge sits 584.5 mm behind the wing leading edge; the CG sits 37.5 mm behind the wing leading edge.">
+   <svg viewBox="0 0 1240 1060" role="img" aria-label="Top view of WhaleShark from the CAD: straight wing of 1191 mm span, central pod with pusher prop, two booms 300 mm apart carrying an inverted V-tail whose leading edge sits 584.5 mm behind the wing leading edge; the first-flight CG sits 46 mm behind the wing leading edge.">
     <defs>
      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9" fill="none" stroke="#b39d74" stroke-width="1.6"/></marker>
     </defs>
@@ -127,7 +127,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
      <rect x="462" y="959.5" width="316" height="45" fill="rgba(179,157,116,.28)"/>
      <line x1="620" y1="884.5" x2="620" y2="1004.5" opacity=".6"/>
     </g>
-    <g transform="translate(620 337.5)"><circle r="11" fill="#ece9e1"/><path d="M0 -11 A11 11 0 0 1 11 0 L0 0 Z M0 11 A11 11 0 0 1 -11 0 L0 0 Z" fill="var(--red)"/></g>
+    <g transform="translate(620 346)"><circle r="11" fill="#ece9e1"/><path d="M0 -11 A11 11 0 0 1 11 0 L0 0 Z M0 11 A11 11 0 0 1 -11 0 L0 0 Z" fill="var(--red)"/></g>
     <g stroke="#b39d74" stroke-width="1.2" fill="none">
      <line x1="25" y1="270" x2="545" y2="270" marker-start="url(#ar)"/><line x1="695" y1="270" x2="1215" y2="270" marker-end="url(#ar)"/>
      <line x1="25" y1="258" x2="25" y2="296"/><line x1="1215" y1="258" x2="1215" y2="296"/>
@@ -138,7 +138,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
     <text class="d" x="90" y="261">1191 mm span</text>
     <text class="d" x="1218" y="640" text-anchor="end">578 mm</text><text class="d" x="1218" y="660" text-anchor="end">tail arm</text>
     <text class="d" x="620" y="1032" text-anchor="middle">booms 300 mm apart</text>
-    <text x="640" y="332">CG, 37.5 mm aft of LE</text>
+    <text x="646" y="340">CG, 46 mm aft of LE</text>
     <text x="230" y="475" text-anchor="middle">aileron</text><text x="1010" y="475" text-anchor="middle">aileron</text>
     <text x="40" y="368">10 mm carbon spar</text>
     <text x="745" y="545">9-inch prop clears the booms by 36 mm</text>
@@ -256,18 +256,18 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
   <div class="two">
    <figure>
-    <svg class="fsvg" viewBox="0 0 760 200" role="img" aria-label="Side view of the balance: CG at 25 percent of chord, with the first-flight range just ahead of it and the 578 mm tail arm to the tail's quarter chord">
+    <svg class="fsvg" viewBox="0 0 760 200" role="img" aria-label="Side view of the balance: first-flight CG band 42 to 50 mm behind the wing leading edge, and the 578 mm tail arm from wing quarter chord to tail quarter chord">
      <rect x="30" y="70" width="150" height="16" fill="var(--sea2)"/>
      <rect x="614.5" y="72" width="120" height="12" fill="none" stroke="currentColor" stroke-width="1.2"/>
      <line x1="30" y1="78" x2="740" y2="78" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 5" opacity=".6"/>
-     <rect x="60" y="56" width="5" height="44" fill="var(--red)" opacity=".25"/>
-     <line x1="67.5" y1="46" x2="67.5" y2="110" stroke="var(--red)" stroke-width="2"/>
+     <rect x="72" y="56" width="8" height="44" fill="var(--red)" opacity=".25"/>
+     <line x1="76" y1="46" x2="76" y2="110" stroke="var(--red)" stroke-width="2"/>
      <line x1="67.5" y1="140" x2="644.5" y2="140" stroke="currentColor" stroke-width="1.2"/>
      <line x1="67.5" y1="132" x2="67.5" y2="148" stroke="currentColor"/><line x1="644.5" y1="132" x2="644.5" y2="148" stroke="currentColor"/>
-     <text x="72" y="40">CG target, 37.5 mm aft of LE</text>
+     <text x="80" y="40">CG for first flights, 46 mm aft of LE</text>
      <text x="30" y="128">wing, 150 mm</text><text x="614.5" y="64">tail, 120 mm</text>
      <text x="356" y="165" text-anchor="middle">578 mm, wing ¼ chord to tail ¼ chord</text>
-     <text x="30" y="192">First flights: 30–35 mm aft of LE, the shaded band. Never aft of 37.5 mm.</text>
+     <text x="30" y="192">First flights: 42–50 mm aft of LE, the shaded band. Never aft of 58 mm.</text>
     </svg>
     <figcaption>Drawn to scale. The shaded band is where to balance for the first flights; slightly nose-heavy is the forgiving side.</figcaption>
    </figure>
@@ -283,7 +283,7 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
       <tr><td>V-tail angle above horizontal</td><td class="r">29°</td><td class="r">36.5°</td></tr>
      </tbody>
     </table></div>
-    <p>The airplane as built has a longer wing and a much longer tail arm than the analysed one. Both tail volumes went up, which adds pitch and yaw stability and moves the neutral point aft, but it also puts more weight far behind the CG. Rerun XFLR5 on the built geometry before moving the CG aft of 25%.</p>
+    <p>The airplane as built has a longer wing and a much longer tail arm than the analysed one. Both tail volumes went up, which moves the neutral point aft but also puts more weight far behind the CG. A vortex-lattice estimate of the built geometry, corrected for the pod and a less than ideal tail, puts the neutral point 65 to 73 mm behind the leading edge (44 to 49% of chord). That is a desk estimate, not a flight result; the assumptions are in DESIGN.md.</p>
    </div>
   </div>
  </div>
@@ -479,10 +479,10 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 
 <section class="band" id="balance">
  <div class="wrap">
-  <h2>Balance at 30 to 35 mm behind the wing leading edge for the first flights</h2>
+  <h2>Balance at 42 to 50 mm behind the wing leading edge for the first flights</h2>
   <div class="two">
    <div class="txt">
-    <p>The design CG is 37.5 mm behind the leading edge, 25% of the chord. Start slightly ahead of it. Balance fully assembled, battery in, prop on, on your fingertips under the wing: it should hang level or a little nose-down.</p>
+    <p>Aim for 46 mm behind the leading edge, about 31% of the chord. That leaves at least 10% static margin even with the pessimistic neutral point. 30 mm is the forward limit and 58 mm the aft limit; stay inside the band until the airplane has flown. Balance fully assembled, battery in, prop on, on your fingertips under the wing: it should hang level or a little nose-down.</p>
     <p>The first prototype, printed in plain PLA, balanced near 75% of chord. If yours is tail-heavy, fix it in this order:</p>
     <ol class="steps">
      <li><b>LW-PLA at the back.</b><span>Reprint the tail and outer wing sections in LW-PLA.</span></li>
@@ -492,18 +492,18 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
     </ol>
    </div>
    <figure>
-    <svg class="fsvg" viewBox="0 0 760 200" role="img" aria-label="Side view of the balance: CG at 25 percent of chord, with the first-flight range just ahead of it and the 578 mm tail arm to the tail's quarter chord">
+    <svg class="fsvg" viewBox="0 0 760 200" role="img" aria-label="Side view of the balance: first-flight CG band 42 to 50 mm behind the wing leading edge, and the 578 mm tail arm from wing quarter chord to tail quarter chord">
      <rect x="30" y="70" width="150" height="16" fill="var(--sea2)"/>
      <rect x="614.5" y="72" width="120" height="12" fill="none" stroke="currentColor" stroke-width="1.2"/>
      <line x1="30" y1="78" x2="740" y2="78" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 5" opacity=".6"/>
-     <rect x="60" y="56" width="5" height="44" fill="var(--red)" opacity=".25"/>
-     <line x1="67.5" y1="46" x2="67.5" y2="110" stroke="var(--red)" stroke-width="2"/>
+     <rect x="72" y="56" width="8" height="44" fill="var(--red)" opacity=".25"/>
+     <line x1="76" y1="46" x2="76" y2="110" stroke="var(--red)" stroke-width="2"/>
      <line x1="67.5" y1="140" x2="644.5" y2="140" stroke="currentColor" stroke-width="1.2"/>
      <line x1="67.5" y1="132" x2="67.5" y2="148" stroke="currentColor"/><line x1="644.5" y1="132" x2="644.5" y2="148" stroke="currentColor"/>
-     <text x="72" y="40">CG target, 37.5 mm aft of LE</text>
+     <text x="80" y="40">CG for first flights, 46 mm aft of LE</text>
      <text x="30" y="128">wing, 150 mm</text><text x="614.5" y="64">tail, 120 mm</text>
      <text x="356" y="165" text-anchor="middle">578 mm, wing ¼ chord to tail ¼ chord</text>
-     <text x="30" y="192">Shaded: first-flight band, 30–35 mm aft of LE</text>
+     <text x="30" y="192">Shaded: first-flight band, 42–50 mm aft of LE</text>
     </svg>
     <figcaption>Drawn to scale. Slightly nose-heavy flies; tail-heavy usually doesn't.</figcaption>
    </figure>
@@ -570,8 +570,8 @@ footer .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
  <div class="wrap">
   <h2>Balance is the one thing standing between this airframe and a first flight</h2>
   <div class="issues">
-   <div class="iss"><span class="tag">Blocking</span><div><b>Tail-heavy balance.</b> A hand balance with the battery forward put the CG near 75% of chord against a 25% target, with parts in standard PLA. The plan: reprint in LW-PLA, move the electronics into the nose, and use the extra nose room or a heavier pack. Ballast only for the last few millimetres.</div></div>
-   <div class="iss"><span class="tag">Before flight</span><div><b>Neutral point rerun.</b> The XFLR5 model used a 1050 mm span and a 400 mm tail arm; the airplane as built has 1191 mm and 578 mm, with the tail at 36.5° instead of 29°. Rerun the plane analysis on the built geometry.</div></div>
+   <div class="iss"><span class="tag">Blocking</span><div><b>Tail-heavy balance.</b> A hand balance with the battery forward put the CG near 75% of chord, behind the neutral point, against a first-flight band of 28 to 33%, with parts in standard PLA. The plan: reprint in LW-PLA, move the electronics into the nose, and use the extra nose room or a heavier pack. Ballast only for the last few millimetres.</div></div>
+   <div class="iss"><span class="tag">After first flight</span><div><b>Confirm the neutral point.</b> The built geometry has a vortex-lattice estimate of 65 to 73 mm behind the leading edge, not a full XFLR5 rerun. Confirm it with dive tests before moving the CG aft of 50 mm.</div></div>
    <div class="iss"><span class="tag">Accepted</span><div><b>Prop clearance on belly landings.</b> The upward tail keeps itself out of the grass, but the pusher prop sits close to the ground. Landings are motor-off, spare props are cheap, and a folding prop is the upgrade.</div></div>
   </div>
  </div>
@@ -588,7 +588,7 @@ footer .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 const bom=[["Motor","2814 1400KV outrunner",1,18,115],["ESC","Hobbywing Skywalker 50A V2",1,30,38],["Propeller","APC 9x6EP pusher",3,4,18],["Battery","Zeee 4S 2200 mAh 50C, XT60",1,25,250],["Battery lead","XT60 female pigtail, 14 AWG",1,5,8],["Flight controller","Matek F405-WING-V2",1,42,25],["Receiver","Matek ELRS-R24-D",1,20,2],["GPS + compass","Matek M10Q-5883",1,25,12],["Servos","MG90S metal gear",4,4,13.6],["Carbon tube","10 mm OD × 8 mm ID × 1000 mm",2,10,60],["Filament","LW-PLA, 1 kg",1,35,null],["Filament","PETG, 1 kg",1,22,null],["Horns and pushrods","Kit with 1.2 mm Z-rods",1,10,10],["Servo extensions","500 mm JR",4,1.5,6],["Screws","M2 and M3 assortment",1,8,10],["Epoxy","5-min and 30-min",1,10,15],["Wire, heat shrink","22–26 AWG silicone",1,10,10],["Air unit","DJI O4",1,null,null],["Radio","Any ELRS transmitter",1,null,null]];
 const tb=document.querySelector('#bom tbody');let t=0;
 tb.innerHTML=bom.map(([p,w,q,c,g])=>{if(c)t+=q*c;return `<tr><td>${p}</td><td>${w}</td><td class="num">${q}</td><td class="num">${c==null?'own':'$'+c}</td><td class="num">${g==null?'':(g*(p==='Propeller'?1:q)).toFixed(0)+' g'}</td></tr>`}).join('')+`<tr class="tot"><td>Total</td><td>before video and radio</td><td></td><td class="num">$${Math.round(t)}</td><td></td></tr>`;
-const items=["CG 30 to 35 mm behind the wing leading edge","Every surface moves the right way in Manual and Angle mode","Throws about 10 mm each way at the trailing edge to start","Prop is the EP pusher, spins the right way, nut tight","Failsafe tested with the prop removed","GPS fix and home set before arming","Range check passed","Battery charged to 16.8 V","No flex or twist when you gently twist the tail","Airspace checked, Remote ID on where required"];
+const items=["CG 42 to 50 mm behind the wing leading edge","Every surface moves the right way in Manual and Angle mode","Throws about 10 mm each way at the trailing edge to start","Prop is the EP pusher, spins the right way, nut tight","Failsafe tested with the prop removed","GPS fix and home set before arming","Range check passed","Battery charged to 16.8 V","No flex or twist when you gently twist the tail","Airspace checked, Remote ID on where required"];
 const K='ws-preflight';let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const pl=document.getElementById('pl'),pc=document.getElementById('pc');
 pl.innerHTML=items.map((x,i)=>`<label><input type="checkbox" id="pf${i}" ${st[i]?'checked':''}><span>${x}</span></label>`).join('');

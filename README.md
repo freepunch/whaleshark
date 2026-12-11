@@ -13,7 +13,7 @@ An open-source, 3D-printed twin-boom pusher FPV airplane. 1191 mm span, E395 win
 | Airfoil | E395 wing, NACA 0012 tail |
 | Tail | Inverted V, 36.5 degrees, 578 mm tail arm |
 | Target weight | 1.2 kg |
-| CG | 37.5 mm behind wing leading edge (25% chord) |
+| CG | 42 to 50 mm behind wing leading edge for first flights (28 to 33% chord) |
 | Power | 2814 1400KV, APC 9x6EP, 4S 2200 mAh |
 | Flight controller | Matek F405-WING-V2, INAV 9.1 |
 | Estimated flight time | 10 to 12 minutes, mixed flying (not yet measured) |
@@ -29,6 +29,7 @@ An open-source, 3D-printed twin-boom pusher FPV airplane. 1191 mm span, E395 win
 | `cad/` | Fusion 360 source files |
 | `airfoils/` | E395 and NACA 0012 coordinates, Selig format, for XFLR5 or CAD |
 | `scripts/fusion/` | Fusion 360 scripts that generate the wing and tail sections |
+| `scripts/stability/` | Neutral point estimate for the built geometry (Python, numpy) |
 | `inav/` | INAV configuration |
 | `site/` | The project website, one self-contained HTML page |
 
