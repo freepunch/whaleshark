@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhaleShark Flight Log</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b0c0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: entry form, then the log table with export, then a blank printable sheet. Entries stay in this browser (localStorage). */
+:root{
+  --bg:#f1efea; --panel:#faf9f6; --fg:#121412; --muted:#585b54; --rule:#cdc9be; --box:#e7e4dc; --boxline:#8b877c; --warn-bg:#ece3d0; --warn-fg:#4d3b1a; --accent:#7d6a47;
+  --board:#2f6b4a; --pad:#c9a24a; --solder:#a8b0ba; --wire:#c8322b; --wire2:#2266c4;
+  --good:#2f8f4e; --bad:#c8322b; 
+  
+  --font-body:Archivo,"Helvetica Neue",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media all{:root,:root[data-theme="light"]{
+  --bg:#0c0d0c; --panel:#141614; --fg:#ece9e1; --muted:#9a9c94; --rule:#2a2d29; --box:#1b1d1b; --boxline:#5b5d57; --warn-bg:#262117; --warn-fg:#e2cc9f; --accent:#b39d74;
+  --board:#3f8a60; --pad:#d9b55e; --solder:#c3cad3; --wire:#ef6a5f; --wire2:#5d9bf0;
+  --good:#5cc27c; --bad:#ef6a5f; 
+   color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d0c; --panel:#141614; --fg:#ece9e1; --muted:#9a9c94; --rule:#2a2d29; --box:#1b1d1b; --boxline:#5b5d57; --warn-bg:#262117; --warn-fg:#e2cc9f; --accent:#b39d74;
+  --board:#3f8a60; --pad:#d9b55e; --solder:#c3cad3; --wire:#ef6a5f; --wire2:#5d9bf0;
+  --good:#5cc27c; --bad:#ef6a5f; 
+   color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:28px}
+header{display:grid;gap:6px}
+h1{font-size:1.75rem;font-weight:600;margin:0;text-wrap:balance}
+h2{font-size:1.2rem;font-weight:600;margin:0 0 10px;text-wrap:balance}
+h3{font-size:1rem;font-weight:600;margin:0;text-wrap:balance}
+p{margin:0}
+.sub{color:var(--muted);max-width:70ch}
+.mono{font-family:var(--font-mono);font-size:.9em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.cols > *{min-width:0}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:0;padding:16px;display:grid;gap:10px;align-content:start}
+ul.plain{margin:0;padding-left:1.1em;display:grid;gap:5px}
+.tablewrap{overflow-x:auto;border:1px solid var(--rule);border-radius:0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:0}
+td{font-variant-numeric:tabular-nums}
+.warn{background:var(--warn-bg);color:var(--warn-fg);border-radius:0;padding:12px 14px;display:grid;gap:6px}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{background:var(--panel);border:1px solid var(--rule);border-radius:0;padding:16px;display:grid;grid-template-columns:44px 1fr;gap:4px 14px}
+.step > .n{grid-row:span 3;width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:600;font-family:var(--font-mono)}
+.step > div{min-width:0;display:grid;gap:8px}
+.why{color:var(--muted);font-size:.9rem}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:4px;width:16px;height:16px;flex:none;accent-color:var(--accent)}
+.check input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.joints{background:var(--panel);border:1px solid var(--rule);border-radius:0;overflow-x:auto}
+.joints svg{display:block;min-width:720px;width:100%;height:auto}
+svg text{fill:var(--fg);font-family:var(--font-body)}
+svg .muted{fill:var(--muted)}
+.progress{font-family:var(--font-mono);font-size:.85rem;color:var(--muted)}
+.foot{color:var(--muted);font-size:.85rem}
+.foot a{color:var(--accent)}
+@media (max-width:480px){.step{grid-template-columns:1fr}.step > .n{grid-row:auto}}
+</style>
+<style>
+body{margin:0}
+*,*::before,*::after{box-sizing:border-box}
+.wrap>*{min-width:0}
+.brand{display:block!important;background:#0b0c0b;color:#ece9e1;background-image:linear-gradient(rgba(236,233,225,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(236,233,225,.045) 1px,transparent 1px);background-size:48px 48px}
+.brand .in{max-width:1100px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.brand a{color:#ece9e1;text-decoration:none}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:125%;letter-spacing:.04em;font-size:14px}
+.mark svg{width:28px;height:28px}
+.links{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.links a{color:#c9c5ba;padding:6px 0}
+.links a[aria-current]{color:#b39d74}
+.links a:hover,.links a:focus-visible{color:#ece9e1;text-decoration:underline;text-underline-offset:4px}
+h1{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:800!important;font-size:clamp(30px,4.4vw,46px)!important;letter-spacing:-.02em;line-height:1.05}
+h2,h3{font-stretch:108%;font-weight:700!important}
+th{text-transform:none!important;letter-spacing:0!important;font-size:.8rem!important}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+form.entry{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 16px}
+form.entry label{display:grid;gap:4px;font-size:.85rem;color:var(--muted)}
+form.entry .wide{grid-column:1/-1}
+input,select,textarea{font:inherit;font-size:.95rem;color:var(--fg);background:var(--bg);border:1px solid var(--boxline);border-radius:0;padding:7px 9px;width:100%}
+textarea{min-height:64px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;grid-column:1/-1}
+button{font:inherit;font-weight:600;font-size:.9rem;padding:8px 16px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+td.notes{min-width:220px;white-space:pre-wrap}
+#rows td:nth-child(2){white-space:nowrap}
+td button{padding:2px 8px;font-size:.8rem}
+.empty{color:var(--muted);padding:14px}
+.stats{display:flex;gap:8px 28px;flex-wrap:wrap;font-family:var(--font-mono);font-size:.85rem;color:var(--muted)}
+.sheet{display:none}
+@media print{
+  .brand,.noprint{display:none!important}
+  :root{--bg:#fff;--panel:#fff;--fg:#000;--muted:#333;--rule:#999;color-scheme:light}
+  body{font-size:11px}
+  .sheet{display:block}
+  .sheet table{min-width:0}
+  .sheet td{height:30px}
+  table{min-width:0}
+}
+</style>
+</head>
+<body>
+<header class="brand"><div class="in"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z" fill="none" stroke="#ece9e1" stroke-width="1.6"/><path d="M9 22 Q16 15 24 17 L31 13 L29 19 Q32 21 33 23 Q26 26 20 25 Q14 27 9 22 Z" fill="#b39d74"/></svg>WHALESHARK</a><nav class="links" aria-label="Pages"><a href="index.html">Build guide</a><a href="wiring.html">Wiring</a><a href="soldering.html">Soldering</a><a href="flightlog.html" aria-current="page">Flight log</a><a href="airaware.html">AirAware</a></nav></div></header>
+<div class="wrap">
+<header>
+  <h1>WhaleShark Flight Log</h1>
+  <p class="sub">Record every flight: all-up weight, CG, flight time and what you changed in tuning since the last one. The target all-up weight is 1.2 kg; the measured numbers here are what the build guide still lacks. Entries are saved in this browser only, so export a CSV after each session.</p>
+  <p class="stats" id="stats"></p>
+</header>
+
+<section class="panel noprint" aria-labelledby="add-h">
+  <h2 id="add-h">Add a flight</h2>
+  <form class="entry" id="entry">
+    <label>Date<input type="date" name="date" required></label>
+    <label>Site<input type="text" name="site" placeholder="Field name"></label>
+    <label>All-up weight (g)<input type="number" name="auw" min="0" step="1" inputmode="numeric"></label>
+    <label>CG from LE (mm)<input type="number" name="cg" step="0.5" inputmode="decimal"></label>
+    <label>Battery<input type="text" name="batt" placeholder="e.g. 4S 2200 LiPo"></label>
+    <label>Flight time (mm:ss)<input type="text" name="time" pattern="[0-9]{1,3}:[0-5][0-9]" placeholder="12:30"></label>
+    <label>Capacity used (mAh)<input type="number" name="mah" min="0" step="1" inputmode="numeric"></label>
+    <label>Wind<input type="text" name="wind" placeholder="e.g. 10 km/h SW"></label>
+    <label>Result<select name="result"><option>Normal</option><option>Hand-launch retry</option><option>Forced landing</option><option>Crash</option><option>Maiden</option></select></label>
+    <label class="wide">Tuning changes (throws, PIDs, trims, INAV settings)<textarea name="tuning" placeholder="e.g. roll P 20 to 24, elevator expo 30%, autotrim run"></textarea></label>
+    <label class="wide">Notes (handling, video, damage)<textarea name="notes"></textarea></label>
+    <div class="btns"><button type="submit">Save flight</button><button type="reset" class="ghost">Clear form</button></div>
+  </form>
+</section>
+
+<section aria-labelledby="log-h">
+  <h2 id="log-h">Flights</h2>
+  <div class="btns noprint" style="margin-bottom:12px"><button type="button" class="ghost" id="csv">Export CSV</button><button type="button" class="ghost" id="print">Print log and blank sheet</button></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>#</th><th>Date</th><th>Site</th><th>AUW g</th><th>CG mm</th><th>Battery</th><th>Time</th><th>mAh</th><th>Wind</th><th>Result</th><th>Tuning changes</th><th>Notes</th><th class="noprint"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</section>
+
+<section class="sheet" aria-hidden="true">
+  <h2>Field sheet</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Date</th><th>AUW g</th><th>CG mm</th><th>Battery</th><th>Time</th><th>mAh</th><th>Wind</th><th>Tuning changes / notes</th></tr></thead>
+    <tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+  </table></div>
+</section>
+
+<p class="foot">Weigh the plane ready to fly, battery and camera fitted. Measure CG the same way as the <a href="index.html#balance">balance step</a> so entries are comparable. After a tuning session, save <span class="mono">diff all</span> from the INAV CLI into the repo's inav folder.</p>
+</div>
+<script>
+(function(){
+  var KEY='whaleshark-flightlog-v1';
+  var FIELDS=['date','site','auw','cg','batt','time','mah','wind','result','tuning','notes'];
+  var log=[];
+  try{log=JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){log=[];}
+  var form=document.getElementById('entry'), rows=document.getElementById('rows'), stats=document.getElementById('stats');
+  form.date.valueAsDate=new Date();
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(log));}catch(e){}}
+  function secs(t){var m=/^(\d+):(\d\d)$/.exec(t||'');return m?(+m[1])*60+(+m[2]):0;}
+  function fmt(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return (h?h+'h ':'')+m+'m '+(r<10?'0':'')+r+'s';}
+  function cell(tr,v,cls){var td=document.createElement('td');td.textContent=v||'';if(cls)td.className=cls;tr.appendChild(td);}
+  function render(){
+    rows.textContent='';
+    if(!log.length){var tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=13;td.className='empty';td.textContent='No flights logged yet.';tr.appendChild(td);rows.appendChild(tr);}
+    log.forEach(function(f,i){
+      var tr=document.createElement('tr');
+      cell(tr,String(i+1));
+      FIELDS.forEach(function(k){cell(tr,f[k],(k==='tuning'||k==='notes')?'notes':'');});
+      var td=document.createElement('td');td.className='noprint';
+      var b=document.createElement('button');b.type='button';b.className='ghost';b.textContent='Delete';
+      b.setAttribute('aria-label','Delete flight '+(i+1));
+      b.addEventListener('click',function(){if(confirm('Delete flight '+(i+1)+'?')){log.splice(i,1);save();render();}});
+      td.appendChild(b);tr.appendChild(td);rows.appendChild(tr);
+    });
+    var total=log.reduce(function(a,f){return a+secs(f.time);},0);
+    var w=log.filter(function(f){return f.auw;}).map(function(f){return +f.auw;});
+    stats.textContent=log.length+' flights · '+fmt(total)+' total'+(w.length?' · last AUW '+w[w.length-1]+' g':'');
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var f={};FIELDS.forEach(function(k){f[k]=(form[k].value||'').trim();});
+    log.push(f);log.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});
+    save();render();
+    var d=form.date.value;form.reset();form.date.value=d;
+  });
+  document.getElementById('csv').addEventListener('click',function(){
+    function q(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+    var csv=[FIELDS.join(',')].concat(log.map(function(f){return FIELDS.map(function(k){return q(f[k]);}).join(',');})).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+    a.download='whaleshark-flightlog.csv';document.body.appendChild(a);a.click();a.remove();
+  });
+  document.getElementById('print').addEventListener('click',function(){window.print();});
+  render();
+})();
+</script>
+</body>
+</html>
