@@ -22,7 +22,7 @@ This is the full build, from printing to first flight. Every length is in millim
 | Motor mount | PETG | 4 | 25% or more | Flat |
 | Boom and tail fittings | PETG | 4 | 40% | Flat, as modelled |
 
-- Calibrate LW-PLA flow on a test cube first. It foams to about half density; print slowly (25 to 40 mm/s) at the temperature its maker gives.
+- Check which kind of LW-PLA you have. Active-foaming brands (colorFabb, Bambu PLA Aero) foam in the nozzle and need high temperature and low flow, set by test cubes. Pre-foamed brands (Inland) print like ordinary PLA at normal flow and about 210 °C. Ready-made Bambu Studio presets for Inland LW-PLA are in `print/bambu/`.
 - The wire channels inside the wings have peaked roofs so they print without support. Do not add supports inside them.
 - Print one hinge test piece before the full wing set and adjust the clearance to your printer.
 - Weigh every part as it comes off the printer and log it. The tail parts matter most: each gram at the tail needs about 2.5 grams of extra nose weight to balance.
