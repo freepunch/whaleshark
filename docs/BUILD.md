@@ -18,13 +18,13 @@ This is the full build, from printing to first flight. Every length is in millim
 | Wing sections (8, four per side) | LW-PLA | 2 perimeters | 0 to 5% gyroid | Standing on the root face |
 | Ailerons (2) | LW-PLA | 2 | 0 to 5% | Standing on the root end |
 | V-tail panels and ruddervators | LW-PLA | 2 | 0 to 5% | Standing on the root end |
-| Pod and hatches | PETG | 3 | 8 to 12% gyroid | Upright |
-| Motor mount | PETG | 4 | 25% or more | Flat |
-| Boom and tail fittings | PETG | 4 | 40% | Flat, as modelled |
+| Pod shells and hatches | PETG | 3 | 8 to 12% gyroid | Upright |
+| Pod rear shell (carries the motor) | PETG | 4 | 25% or more | Upright |
 
 - Check which kind of LW-PLA you have. Active-foaming brands (colorFabb, Bambu PLA Aero) foam in the nozzle and need high temperature and low flow, set by test cubes. Pre-foamed brands (Inland) print like ordinary PLA at normal flow and about 210 °C. Ready-made Bambu Studio presets for Inland LW-PLA are in `print/bambu/`.
 - The wire channels inside the wings have peaked roofs so they print without support. Do not add supports inside them.
 - Print one hinge test piece before the full wing set and adjust the clearance to your printer.
+- There is no separate motor mount or boom fitting to print. The motor bolts to the rear face of `pod2_Rear` (four holes on a 31 mm square, 44 mm diagonal, around a 20 mm centre bore). The boom sockets are built into the wing and tail: a 10 mm socket lug at the trailing edge of each `Wing*_Base` section (112.5 to 150 mm behind the LE), and a 28 mm deep 10 mm socket in the root of each `tail2_*Main` panel. The sockets are modelled at exactly 10.0 mm, so test-fit a boom and ream lightly if it is too tight.
 - Weigh every part as it comes off the printer and log it. The tail parts matter most: each gram at the tail needs about 2.5 grams of extra nose weight to balance.
 
 ## 2. Wing
@@ -39,8 +39,8 @@ This is the full build, from printing to first flight. Every length is in millim
 ## 3. Booms and tail
 
 1. Cut the second carbon tube into two 500 mm booms.
-2. Fix the booms at 150 mm either side of centre (300 mm apart), starting 112.5 mm behind the wing leading edge. Epoxy after checking both are parallel and level, viewed from the front and from above.
-3. Fit the tail fittings to the boom ends. The V-tail is inverted: the panels rise 36.5 degrees above horizontal from the boom ends and meet at an apex 111 mm above the booms. Pointing the tail up keeps it out of the ground on landing.
+2. Push each boom into the socket lug at the trailing edge of the wing base section. The sockets put the booms 150 mm either side of centre (300 mm apart), starting 112.5 mm behind the wing leading edge. Epoxy after checking both are parallel and level, viewed from the front and from above.
+3. Slide the tail panels onto the boom ends; each main panel has a 28 mm deep socket in its root. The V-tail is inverted: the panels rise 36.5 degrees above horizontal from the boom ends and meet at an apex 111 mm above the booms. Pointing the tail up keeps it out of the ground on landing.
 4. Install a servo in each tail panel root, fit the ruddervators (40 mm chord, hinge 80 mm back from the panel LE) and connect the pushrods.
 5. Run the ruddervator leads (with 500 mm extensions) forward along the booms and into the wing through the tail-lead channel branch.
 

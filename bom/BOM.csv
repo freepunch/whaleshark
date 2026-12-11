@@ -12,7 +12,7 @@ Video,Air unit,DJI O4 (Flywoo O4 Wide set),1,0,0,Price and weight vary by kit. P
 Radio,Transmitter,RadioMaster Boxer ELRS 2.4 GHz,1,140,0,Any ELRS radio works
 Structure,Carbon tube,10 mm OD x 8 mm ID x 1000 mm,2,10,60,One tube is the wing spar. The other is cut into two 500 mm booms
 Structure,Filament,LW-PLA 1 kg,1,35,0,Wing and tail sections. Plain PLA works but makes the airplane tail-heavy
-Structure,Filament,PETG 1 kg,1,22,0,Pod and motor mount
+Structure,Filament,PETG 1 kg,1,22,0,Pod (the motor mounts to the rear shell)
 Hardware,Control horns and pushrods,Horn + clevis kit with 1.2 mm Z-rods,1,10,10,Four surfaces plus spares
 Hardware,Servo extensions,500 mm JR/Futaba,4,1.5,6,Ruddervator leads run from the tail through the wing channels
 Hardware,Screws,M2 and M3 assortment,1,8,10,M3 for motor mount; M2 self-tappers for servos
