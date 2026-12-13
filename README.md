@@ -30,7 +30,7 @@ An open-source, 3D-printed twin-boom pusher FPV airplane. 1191 mm span, E395 win
 | `airfoils/` | E395 and NACA 0012 coordinates, Selig format, for XFLR5 or CAD |
 | `scripts/fusion/` | Fusion 360 scripts that generate the wing and tail sections |
 | `inav/` | INAV configuration |
-| `site/` | The project website, one self-contained HTML page |
+| `site/` | The project website: build guide, wiring, soldering, flight log and AirAware pages |
 
 ## License
 
@@ -42,4 +42,6 @@ Fly under the rules where you live. In the US that means FAA Part 107 or the rec
 
 ## Project site
 
-The documentation site is one self-contained page, `site/index.html`. Open it in any browser; it needs no build step.
+Published at https://freepunch.github.io/whaleshark/ by the workflow in `.github/workflows/pages.yml` whenever `site/` changes on `main`. The pages are plain HTML with no build step, so you can also open `site/index.html` directly in a browser.
+
+The flight log page (`site/flightlog.html`) keeps entries in your browser only. Export a CSV after each session if you want to keep or share them.
