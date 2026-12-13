@@ -42,6 +42,6 @@ Fly under the rules where you live. In the US that means FAA Part 107 or the rec
 
 ## Project site
 
-Published at https://freepunch.github.io/whaleshark/ by the workflow in `.github/workflows/pages.yml` whenever `site/` changes on `main`. The pages are plain HTML with no build step, so you can also open `site/index.html` directly in a browser.
+Live at https://whalesharkuav.com, deployed on Vercel from `site/` on `main`. The pages are plain HTML with no build step, so you can also open `site/index.html` directly in a browser.
 
 The flight log page (`site/flightlog.html`) keeps entries in your browser only. Export a CSV after each session if you want to keep or share them.
