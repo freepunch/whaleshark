@@ -77,8 +77,10 @@ body{margin:0}
 .brand a{color:#ece9e1;text-decoration:none}
 .mark{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:125%;letter-spacing:.04em;font-size:14px}
 .mark svg{width:28px;height:28px}
-.links{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;font-weight:600}
-.links a{color:#c9c5ba;padding:6px 0}
+.links{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0;font-size:14px;font-weight:600}
+.links::-webkit-scrollbar{display:none}
+.links a{color:#c9c5ba;padding:6px 0;white-space:nowrap;flex:none}
+@media(max-width:420px){.links{gap:6px 12px;font-size:13px}}
 .links a[aria-current]{color:#b39d74}
 .links a:hover,.links a:focus-visible{color:#ece9e1;text-decoration:underline;text-underline-offset:4px}
 h1{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:800!important;font-size:clamp(30px,4.4vw,46px)!important;letter-spacing:-.02em;line-height:1.05}
