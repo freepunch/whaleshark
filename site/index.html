@@ -153,9 +153,10 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 </header>
 
 <style>
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-.nav .in{max-width:1240px;margin:0 auto;display:flex;gap:6px 22px;flex-wrap:wrap;padding:12px max(5vw,16px);font-weight:600;font-size:15px}
-.nav a{text-decoration:none;color:var(--mut);padding:4px 0}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-inline:max(5vw,16px)}
+.nav .in{max-width:1240px;margin:0 auto;display:flex;gap:6px clamp(14px,1.4vw,22px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:12px 0;font-weight:600;font-size:15px}
+.nav .in::-webkit-scrollbar{display:none}
+.nav a{text-decoration:none;color:var(--mut);padding:4px 0;white-space:nowrap;flex:none}
 .nav a:hover,.nav a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.nav{position:static}}
 </style>
