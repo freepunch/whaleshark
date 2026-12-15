@@ -24,6 +24,7 @@ An open-source, 3D-printed twin-boom pusher FPV airplane. 1191 mm span, E395 win
 |---|---|
 | `docs/BUILD.md` | The full build guide: printing, assembly, wiring, INAV, balance, first flight |
 | `docs/DESIGN.md` | How the airplane was sized and why |
+| `docs/RESONANCE.md` | Vibration and resonance estimates, risks, and the tap test and throttle sweep to run before flying |
 | `bom/BOM.csv` | Parts list with specific parts, quantities and approximate prices |
 | `stl/` | Printable parts |
 | `cad/` | Fusion 360 source files |

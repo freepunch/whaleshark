@@ -117,6 +117,9 @@ The first prototype measured near 75% of chord in plain PLA, so this is not opti
 - [ ] All surfaces move the right way in Manual and in Angle mode
 - [ ] Throws: roughly 10 mm up and down on ailerons and ruddervators, measured at the trailing edge, to start
 - [ ] Prop is the EP pusher, spins the right way, nut tight
+- [ ] Prop balanced on a balancer; motor bell spins without wobble
+- [ ] No free play at any control surface when wiggled at the trailing edge
+- [ ] Throttle sweep with the airplane strapped down: no buzz, blur or gyro spike at any steady throttle (see [RESONANCE.md](RESONANCE.md))
 - [ ] Failsafe tested with props off
 - [ ] GPS has a fix and home is set before arming
 - [ ] Range check passed
