@@ -24,6 +24,9 @@ An open-source, 3D-printed twin-boom pusher FPV airplane. 1191 mm span, E395 win
 |---|---|
 | `docs/BUILD.md` | The full build guide: printing, assembly, wiring, INAV, balance, first flight |
 | `docs/DESIGN.md` | How the airplane was sized and why |
+| `docs/RESONANCE.md` | Vibration and resonance estimates, risks, and the tap test and throttle sweep to run before flying |
+| `docs/TEST_STAND.md` | Bench hold-down for prop-on ground tests: printed saddles, wood frame, build steps, safety, test procedures |
+| `stand/` | Source scripts for the test stand saddle and drawings |
 | `bom/BOM.csv` | Parts list with specific parts, quantities and approximate prices |
 | `stl/` | Printable parts |
 | `cad/` | Fusion 360 source files |
@@ -31,7 +34,7 @@ An open-source, 3D-printed twin-boom pusher FPV airplane. 1191 mm span, E395 win
 | `scripts/fusion/` | Fusion 360 scripts that generate the wing and tail sections |
 | `scripts/stability/` | Neutral point estimate for the built geometry (Python, numpy) |
 | `inav/` | INAV configuration |
-| `site/` | The project website, one self-contained HTML page |
+| `site/` | The project website: build guide, wiring, soldering, flight log and AirAware pages |
 
 ## License
 
@@ -43,4 +46,6 @@ Fly under the rules where you live. In the US that means FAA Part 107 or the rec
 
 ## Project site
 
-The documentation site is one self-contained page, `site/index.html`. Open it in any browser; it needs no build step.
+Live at https://whalesharkuav.com, deployed on Vercel from `site/` on `main`. The pages are plain HTML with no build step, so you can also open `site/index.html` directly in a browser.
+
+The flight log page (`site/flightlog.html`) keeps entries in your browser only. Export a CSV after each session if you want to keep or share them.

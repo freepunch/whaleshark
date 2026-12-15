@@ -6,7 +6,7 @@
     "filament_settings_id": [
         "Inland LW-PLA prefoamed - WhaleShark"
     ],
-    "version": "2.0.0.0",
+    "version": "2.9.0.89",
     "filament_vendor": [
         "Inland"
     ],
@@ -60,5 +60,9 @@
     ],
     "filament_retraction_length": [
         "0.8"
-    ]
+    ],
+    "compatible_printers": [],
+    "compatible_printers_condition": "",
+    "compatible_prints": [],
+    "compatible_prints_condition": ""
 }
