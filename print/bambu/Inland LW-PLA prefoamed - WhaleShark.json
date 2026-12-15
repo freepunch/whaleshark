@@ -50,10 +50,10 @@
         "40"
     ],
     "fan_max_speed": [
-        "80"
+        "100"
     ],
     "overhang_fan_speed": [
-        "80"
+        "100"
     ],
     "additional_cooling_fan_speed": [
         "0"
@@ -64,5 +64,20 @@
     "compatible_printers": [],
     "compatible_printers_condition": "",
     "compatible_prints": [],
-    "compatible_prints_condition": ""
+    "compatible_prints_condition": "",
+    "overhang_fan_threshold": [
+        "10%"
+    ],
+    "slow_down_layer_time": [
+        "8"
+    ],
+    "slow_down_min_speed": [
+        "10"
+    ],
+    "filament_z_hop": [
+        "0.4"
+    ],
+    "filament_z_hop_types": [
+        "Slope Lift"
+    ]
 }
