@@ -18,7 +18,8 @@ This is the full build, from printing to first flight. Every length is in millim
 | Wing sections (8, four per side) | LW-PLA | 2 perimeters | 0 to 5% gyroid | Standing on the root face |
 | Ailerons (2) | LW-PLA | 2 | 0 to 5% | Standing on the root end |
 | V-tail panels and ruddervators | LW-PLA | 2 | 0 to 5% | Standing on the root end |
-| Pod shells and hatches | PETG | 3 | 8 to 12% gyroid | Upright |
+| Pod shells | PETG | 3 | 8 to 12% gyroid | Upright |
+| Pod hatches (front bay, middle bay with GPS cradle) | LW-PLA or PETG | 2 | 5% gyroid | Outer skin up, resting on the edges (the GPS cradle walls sit flush with them) |
 | Pod rear shell (carries the motor) | PETG | 4 | 25% or more | Upright |
 
 - Check which kind of LW-PLA you have. Active-foaming brands (colorFabb, Bambu PLA Aero) foam in the nozzle and need high temperature and low flow, set by test cubes. Pre-foamed brands (Inland) print like ordinary PLA at normal flow and about 210 °C. Ready-made Bambu Studio presets for Inland LW-PLA are in `print/bambu/`.
