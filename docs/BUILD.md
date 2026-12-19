@@ -68,14 +68,16 @@ The wiring diagram and soldering guide are linked from the project site. The sum
 | Ruddervator servos | S5, S6 | Vx rail (5 V) |
 | ELRS-R24-D | UART2 (CRSF) | 5 V |
 | M10Q-5883 GPS | UART3, compass on I2C | 5 V |
-| DJI O4 | UART1 (MSP DisplayPort) | 9 V pad (jumper set to 9 V) |
+| DJI O4 Air Unit Pro | UART1 (MSP DisplayPort) | 9 V pad (jumper set to 9 V) |
 
 1. Solder the FC in this order: ESC pads, battery pads, receiver, GPS, O4. Clean flux and inspect each joint before the next.
 2. Smoke-stop the first power-up: use a smoke stopper or a fused lead, no props, nothing else plugged in.
 3. Mount the FC on soft standoffs as far forward as the pod allows.
-4. Mount the GPS on top of the pod, arrow forward, at least 10 cm from the ESC and battery leads.
-5. Mount the motor on the PETG motor mount with M3 screws. Check the screws do not touch the windings.
-6. The servos run on the Vx regulator, which needs battery power. They will not move on USB alone.
+4. Mount the GPS on the flat pad on top of the front hatch (about 140 mm behind the O4), arrow forward, with foam tape. Keep it at least 10 cm from the ESC and battery leads.
+5. O4 antennas: drop each antenna cable into the slot at the side of the front hatch opening (one each side, beside the O4), so the antennas sit outside without unplugging the fragile U.FL connectors. Close the hatch over the cables.
+6. Receiver antennas: feed them out through the two 3.2 mm holes in the bottom of the middle section, behind the FC tray, so they form a V about 90 degrees apart.
+7. Mount the motor on the PETG motor mount with M3 screws. Check the screws do not touch the windings.
+8. The servos run on the Vx regulator, which needs battery power. They will not move on USB alone.
 
 ## 5. INAV setup
 

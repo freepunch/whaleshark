@@ -93,7 +93,7 @@ a{color:var(--accent)}
 <div class="wrap">
 <header>
   <h1>WhaleShark Wiring</h1>
-  <p class="sub">Part of the <a href="index.html">WhaleShark build guide</a>. Matek F405-WING-V2 on INAV, 4S LiPo, Skywalker 50A ESC, 2814 pusher motor, ELRS receiver, M10Q GPS, DJI O4 air unit, four MG90S servos (two ailerons, two inverted-V ruddervators). Every connection also carries a ground wire, which the drawing leaves out.</p>
+  <p class="sub">Part of the <a href="index.html">WhaleShark build guide</a>. Matek F405-WING-V2 on INAV, 4S LiPo, Skywalker 50A ESC, 2814 pusher motor, ELRS receiver, M10Q GPS, DJI O4 Air Unit Pro, four MG90S servos (two ailerons, two inverted-V ruddervators). Every connection also carries a ground wire, which the drawing leaves out.</p>
 </header>
 
 <div class="sheet" role="img" aria-label="Wiring schematic: battery feeds the flight controller, which powers and connects the ESC, receiver, GPS, video unit and four servos.">
@@ -172,7 +172,7 @@ a{color:var(--accent)}
 
   <rect class="box" x="210" y="30" width="180" height="95" rx="5"/>
   <text x="224" y="55" font-size="14" font-weight="600">DJI O4 air unit</text>
-  <text x="224" y="75" font-size="12">Flywoo O4 Wide set</text>
+  <text x="224" y="75" font-size="12">DJI O4 Air Unit Pro</text>
   <text x="224" y="93" font-size="11" class="t-muted">input 3.7–13.2 V</text>
   <text x="224" y="110" font-size="11" class="t-muted">never on raw 4S</text>
 
@@ -215,7 +215,7 @@ a{color:var(--accent)}
 
 <div class="warn">
   <p><strong>Two things that can damage parts</strong></p>
-  <p>The O4 accepts 3.7 to 13.2 V. A full 4S pack is 16.8 V, so power it only from the 9 V pad, never from the battery pads.</p>
+  <p>The O4 accepts O4 Air Unit Pro: 7.4 to 26.4 V, so the 9 V pad suits it. Power it from the 9 V pad so it stays on a regulated supply.</p>
   <p>Pull the red center wire out of the ESC's signal plug and tape it back. The servo rail is already powered by the board's Vx regulator, and two regulators on one rail fight each other.</p>
   <p><strong>Also:</strong> from the factory only S1 to S4 get servo power. The ruddervators on S5 and S6 stay dead until you bridge the small Vx2 pad to the Vx pad with a drop of solder. Check with the meter: about 5 V between the middle and ground pins of S5 and S6, battery plugged in.</p>
 </div>
