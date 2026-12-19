@@ -39,12 +39,14 @@ Pre-foamed LW-PLA came out about a third lighter than plain PLA, not the half th
 
 ## 2. Wing
 
-1. Cut the spar from 10 x 8 mm carbon tube to 1120 mm. It runs through the holes in both pod side walls and ends in the wing tips: the bore runs 523 mm into each wing from its root face, and the root faces sit 40.9 mm either side of the centreline, so the longest spar that fits is about 1127 mm. Scuff the ends and the middle 300 mm with 220 grit.
-2. Slide the right-wing sections onto the spar in order: Base, Middle 1, Middle 2, Tip. Repeat for the left.
-3. Dry-fit everything before any glue. Check the sections sit flush with no twist; sight down the trailing edge.
-4. Epoxy only at the root and tip sections. The middle sections may float on the spar so a damaged section can be replaced.
-5. Install the aileron servos in their pockets with the output arm aft. Run each lead through the wing channel to the root.
-6. Fit the ailerons (two printed pieces each, spanning Middle 1 and Middle 2, 237 to 544 mm from the centreline) and check they move freely through full travel without binding.
+1. Cut the spar from 10 x 8 mm carbon tube to 1120 mm. It runs through the holes in both pod side walls and ends in the wing tips: the bore runs 523 mm into each wing from its root face, and the root faces sit 40.9 mm either side of the centreline, so the longest spar that fits is about 1127 mm. The spar is never glued; it slides out for storage, and the tips trap it in flight.
+2. The wing comes apart at the Base / Middle 1 joint for storage and transport. Each Base stays on the pod (it carries a boom); Middle 1, Middle 2 and the Tip form a removable outer panel that plugs into the Base with the 15 mm airfoil-shaped tongue on Middle 1 (the tongue also stops the panel rotating on the spar).
+3. Dry-fit everything on the spar before any glue. Check the sections sit flush with no twist; sight down the trailing edge.
+4. Glue each outer panel together (Tip to Middle 2 to Middle 1) with CA on the joint faces, on the spar for alignment but with no glue on the spar or in the spar bore. Slide it off once the CA has set.
+5. Bond each Base to the pod side wall with epoxy, again with no glue on the spar.
+6. Install the aileron servos in their pockets with the output arm aft. Run each lead through the wing channel to the root of Middle 1 and fit a servo plug there, so the lead unplugs from its extension in the Base when the panel comes off.
+7. For flight, slide the outer panels onto the spar, push them fully into the Bases, plug in the aileron leads and run a strip of strong tape (strapping tape or Kapton) across the joint on the top and bottom surfaces. Check the panels cannot slide out before every flight.
+8. Fit the ailerons (two printed pieces each, spanning Middle 1 and Middle 2, 237 to 544 mm from the centreline) and check they move freely through full travel without binding.
 
 ## 3. Booms and tail
 
