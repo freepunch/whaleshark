@@ -34,6 +34,7 @@ Measured on a kitchen scale as each part comes off the printer. Printed on a Bam
 | Part | Material | Weight | Same part in plain PLA | Saving |
 |---|---|---|---|---|
 | WingL_Tip | Inland LW-PLA (pre-foamed) | 21 g | 31 g | 10 g, 32% |
+| Outer wing panel, each (Middle 1 + Middle 2 + Tip) | Inland LW-PLA (pre-foamed) | 176 g | not printed | |
 
 Pre-foamed LW-PLA came out about a third lighter than plain PLA, not the half the label suggests. Expect a similar ratio on the other LW-PLA parts.
 
