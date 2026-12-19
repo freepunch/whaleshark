@@ -39,7 +39,7 @@ Pre-foamed LW-PLA came out about a third lighter than plain PLA, not the half th
 
 ## 2. Wing
 
-1. Use one 1000 mm carbon tube as the spar. Check its length against your printed sections before cutting, then scuff the ends and the middle 300 mm with 220 grit.
+1. Cut the spar from 10 x 8 mm carbon tube to 1120 mm. It runs through the holes in both pod side walls and ends in the wing tips: the bore runs 523 mm into each wing from its root face, and the root faces sit 40.9 mm either side of the centreline, so the longest spar that fits is about 1127 mm. Scuff the ends and the middle 300 mm with 220 grit.
 2. Slide the right-wing sections onto the spar in order: Base, Middle 1, Middle 2, Tip. Repeat for the left.
 3. Dry-fit everything before any glue. Check the sections sit flush with no twist; sight down the trailing edge.
 4. Epoxy only at the root and tip sections. The middle sections may float on the spar so a damaged section can be replaced.
@@ -48,7 +48,7 @@ Pre-foamed LW-PLA came out about a third lighter than plain PLA, not the half th
 
 ## 3. Booms and tail
 
-1. Cut the second carbon tube into two 500 mm booms.
+1. Cut two 558 mm booms from 10 x 8 mm carbon tube (the strengthened nacelles take 95 mm of each boom).
 2. Push each boom into the socket lug at the trailing edge of the wing base section. The sockets put the booms 150 mm either side of centre (300 mm apart), starting 112.5 mm behind the wing leading edge. Epoxy after checking both are parallel and level, viewed from the front and from above.
 3. Slide the tail panels onto the boom ends; each main panel has a 28 mm deep socket in its root. The V-tail is inverted: the panels rise 36.5 degrees above horizontal from the boom ends and meet at an apex 111 mm above the booms. Pointing the tail up keeps it out of the ground on landing.
 4. Install a servo in each tail panel root, fit the ruddervators (40 mm chord, hinge 80 mm back from the panel LE) and connect the pushrods.
