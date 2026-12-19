@@ -73,7 +73,7 @@ The wiring diagram and soldering guide are linked from the project site. The sum
 1. Solder the FC in this order: ESC pads, battery pads, receiver, GPS, O4. Clean flux and inspect each joint before the next.
 2. Smoke-stop the first power-up: use a smoke stopper or a fused lead, no props, nothing else plugged in.
 3. Mount the FC on soft standoffs as far forward as the pod allows.
-4. Mount the GPS on the flat pad on top of the front hatch (about 140 mm behind the O4), arrow forward, with foam tape. Keep it at least 10 cm from the ESC and battery leads.
+4. Mount the GPS on the raised deck at the front of the middle section, between the two hatches (about 170 mm behind the O4), arrow forward. Feed its cable down through the hole under the deck. Stick it down with a square of 3M VHB or thick double-sided foam tape, then run a 10 mm hook-and-loop strap or a zip tie through the two slots in the deck and over the GPS. Keep it at least 10 cm from the ESC and battery leads.
 5. O4 antennas: drop each antenna cable into the slot at the side of the front hatch opening (one each side, beside the O4), so the antennas sit outside without unplugging the fragile U.FL connectors. Close the hatch over the cables.
 6. Receiver antennas: feed them out through the two 3.2 mm holes in the bottom of the middle section, behind the FC tray, so they form a V about 90 degrees apart.
 7. Mount the motor on the PETG motor mount with M3 screws. Check the screws do not touch the windings.
