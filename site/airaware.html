@@ -116,10 +116,15 @@ ol.steps li::marker{font-weight:700;color:var(--accent)}
 .two>*{min-width:0}
 code{font-family:var(--font-mono);font-size:.9em;overflow-wrap:anywhere}
 pre{background:var(--box);border:1px solid var(--rule);padding:12px 14px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;margin:0}
+.lockup{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+.lockup .badge{width:72px;height:72px;flex:none}
+.lockup .word{height:26px;width:auto}
+@media(max-width:420px){.lockup .badge{width:56px;height:56px}.lockup .word{height:20px}}
 .repo{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:#ece9e1;color:#0b0c0b!important;font-weight:600;text-decoration:none}
 </style>
 <div class="wrap aa">
 <header>
+  <div class="lockup"><img class="badge" src="img/airaware-badge.svg" alt="" width="72" height="72"><img class="word" src="img/airaware-wordmark.svg" alt="AirAware" width="138" height="26"></div>
   <h1>AirAware ground station</h1>
   <p class="lead">An ADS-B receiver in a hard case that sits beside you at the field while WhaleShark flies. It listens for manned aircraft on 1090 MHz, draws them on a radar scope centred on your position, and sounds an alarm when one comes inside a set radius and altitude of your operating area.</p>
   <p class="sub">Software, hardware notes and antenna plans live in their own repository, <a href="https://github.com/freepunch/adsb-scope">freepunch/adsb-scope</a>. This page is the WhaleShark-side summary: what to build, how to set it up at the field, and how to use it while flying.</p>
