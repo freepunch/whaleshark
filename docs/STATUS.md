@@ -2,7 +2,7 @@
 
 Snapshot of the first airframe. The live day-to-day tracker is the Notion finish plan; update this file when something significant changes.
 
-**As of 2026-12-19.** Goal: maiden flight before Christmas. Window now Dec 23 (Dec 22 tests), Dec 24 buffer.
+**As of 2026-12-20.** Maiden moved off the rain days. Window A: Sat Dec 26, only if every pre-maiden check passes. Window B: early January (about Jan 2 to 15), picking the calmest day. Dec 23 and 24 (forecast heavy rain) are build and test days.
 
 ## Done
 
@@ -10,20 +10,25 @@ Snapshot of the first airframe. The live day-to-day tracker is the Notion finish
 - Radio bound (binding phrase), switches mapped (CH5 arm, CH6 three-position: ANGLE / default / MANUAL), INAV V-tail mixer loaded.
 - Printed: both wing tips, both Middle 2, both Middle 1, WingL_Base, pod (first version). Outer panels weigh 176 g each.
 - S3 servo output fixed (Dec 19). Spar (1120 mm) and booms (558 mm) cut and scuffed.
-- Carbon tubes, props (4x APC 9x6EP) and balancer ordered/received as noted in Notion.
+- Carbon tubes, props (4x APC 9x6EP) and balancer received. One prop balanced; 6 mm adapter ring reamed to fit the shaft.
+- Bungee launch designed and simulated (hook pad STL in `stl/launch/`, sim in `scripts/launch/`). Not for the maiden.
 
 ## In progress / next
 
 - WingR_Base reprint (Dec 19), then tail mains, tail tops, then pod2 Front and MiddleBay door reprints.
 - Wing assembly: CA outer panels, epoxy Bases to the pod, booms into nacelles, cross bolts.
-- Arming from the radio, failsafe test, `diff all` saved to `inav/`.
+- INAV bench: arm from the radio, disable the compass, NAV LAUNCH for the hand launch (idle throttle 1000, short motor delay, climb 10 to 12 degrees), ELRS failsafe to no pulses, `diff all` saved to `inav/`.
+- Glue the S4 to S5 servo power jumper and header after a wiggle test under power.
+- FAA registration, and a Remote ID broadcast module or a FRIA field for the maiden.
 - Measure the GPS module (footprint and height) before printing the MiddleBay door; measure receiver antenna length before drilling or printing the Middle side holes.
 - Save pod2, WingL and WingR in Fusion; export `.f3d` sources to `cad/`.
 
 ## Open issues
 
 - **Weight.** Likely 1.35 to 1.5 kg all-up against a 1.2 kg target (estimate: outer panels measured, the rest typical). Weigh the pod, one Base and the tail. The static thrust test sets the real limit: thrust / 0.7.
-- **Compass near the motor.** If it misbehaves with the motor running, disable it in INAV.
+- **Compass near the motor.** Disable it in INAV for the maiden; fixed-wing navigation runs on GPS course.
+- **Hand launch margin.** Stall about 39 km/h at 1.45 kg. In the launch simulation an 8 m/s throw reaches the ground and a 10 m/s throw flies. Use NAV LAUNCH and the strongest thrower.
+- **Remote ID.** Over 250 g: registration plus a broadcast module or a FRIA field. No module in the BOM yet.
 
 ## Tests before the maiden
 
