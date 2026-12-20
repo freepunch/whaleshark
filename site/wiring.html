@@ -156,7 +156,7 @@ a{color:var(--accent)}
   <text x="530" y="318" text-anchor="middle" font-size="11" class="t-mono">5 V · 2 A  → RX, GPS</text>
   <text x="530" y="336" text-anchor="middle" font-size="11" class="t-mono">9 V · 2 A  → O4</text>
   <text x="530" y="354" text-anchor="middle" font-size="11" class="t-mono">Vx 5 V · 5 A → S1–S9*</text>
-  <text x="530" y="372" text-anchor="middle" font-size="10" class="t-muted">*S5–S9 need the Vx2 bridge</text>
+  <text x="530" y="372" text-anchor="middle" font-size="10" class="t-muted">*S5–S9 need the Vx2 bridge or a jumper</text>
   <text x="530" y="390" text-anchor="middle" font-size="11" class="t-muted">Current sensor on board,</text>
   <text x="530" y="405" text-anchor="middle" font-size="11" class="t-muted">INAV scale 150</text>
 
@@ -173,7 +173,7 @@ a{color:var(--accent)}
   <rect class="box" x="210" y="30" width="180" height="95" rx="5"/>
   <text x="224" y="55" font-size="14" font-weight="600">DJI O4 air unit</text>
   <text x="224" y="75" font-size="12">DJI O4 Air Unit Pro</text>
-  <text x="224" y="93" font-size="11" class="t-muted">input 3.7–13.2 V</text>
+  <text x="224" y="93" font-size="11" class="t-muted">input 7.4–26.4 V</text>
   <text x="224" y="110" font-size="11" class="t-muted">never on raw 4S</text>
 
   <rect class="box" x="440" y="30" width="180" height="95" rx="5"/>
@@ -215,9 +215,9 @@ a{color:var(--accent)}
 
 <div class="warn">
   <p><strong>Two things that can damage parts</strong></p>
-  <p>The O4 accepts O4 Air Unit Pro: 7.4 to 26.4 V, so the 9 V pad suits it. Power it from the 9 V pad so it stays on a regulated supply.</p>
+  <p>The O4 Air Unit Pro accepts 7.4 to 26.4 V, so the 9 V pad suits it. Power it from the 9 V pad so it stays on a regulated supply. The standard O4 Air Unit is limited to 13.2 V and must never see battery voltage.</p>
   <p>Pull the red center wire out of the ESC's signal plug and tape it back. The servo rail is already powered by the board's Vx regulator, and two regulators on one rail fight each other.</p>
-  <p><strong>Also:</strong> from the factory only S1 to S4 get servo power. The ruddervators on S5 and S6 stay dead until you bridge the small Vx2 pad to the Vx pad with a drop of solder. Check with the meter: about 5 V between the middle and ground pins of S5 and S6, battery plugged in.</p>
+  <p><strong>Also:</strong> from the factory only S1 to S4 get servo power. The ruddervators on S5 and S6 stay dead until you bridge the small Vx2 pad to the Vx pad with a drop of solder. This build uses a jumper wire from S4's Vx pin to S5's Vx pin instead, which does the same job. Check with the meter: about 5 V between the middle and ground pins of S5 and S6, battery plugged in.</p>
 </div>
 
 <section>
@@ -288,7 +288,9 @@ a{color:var(--accent)}
   <ul class="plain">
     <li>Battery, ESC, flight controller and receiver go forward in the pod. The tail sits 578 mm behind the CG, so every gram up front helps the balance.</li>
     <li>Extend the three motor wires back to the motor. Keep the battery-to-ESC leads short.</li>
-    <li>GPS on top of the pod, at least 10 cm from the ESC and battery leads.</li>
+    <li>GPS flush in the middle bay door, at the rear, right above the back of the FC. Leave enough cable slack to lift the door off. It sits about 100 mm from the motor; if the compass misbehaves with the motor running, disable it in INAV.</li>
+    <li>O4 antennas: lay each cable into the channel from the front hatch into the nose stub and zip-tie it there, without unplugging the U.FL connectors.</li>
+    <li>Receiver antennas out through the holes in the pod sides under the wing, swept back 30°.</li>
     <li>Aileron leads run in each wing's spanwise channel to the root, then into the pod.</li>
     <li>Ruddervator leads run along the underside of each boom (tape every 50 mm), into the wing's tail-lead channel, then along the spanwise channel to the root.</li>
     <li>Label each servo plug with its pad (S3 to S6) before closing the pod.</li>
