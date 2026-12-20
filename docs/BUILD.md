@@ -6,7 +6,7 @@ This is the full build, from printing to first flight. Every length is in millim
 
 ## 0. What you need
 
-- Parts: [`bom/BOM.csv`](../bom/BOM.csv). Roughly $335 for the airframe and electronics, plus video and a radio if you don't own them.
+- Parts: [`bom/BOM.csv`](../bom/BOM.csv). Roughly $390 for the airframe and electronics, plus video and a radio if you don't own them.
 - Printer: any bed of at least 220 x 220 mm that can print LW-PLA and PETG.
 - Tools: soldering iron (temperature controlled, 350 to 400 C), hex drivers, hobby knife, 220 and 400 grit sandpaper, a hacksaw or rotary tool with a cut-off wheel for carbon, a dust mask for cutting carbon.
 - Software: INAV Configurator 9.1.x, ExpressLRS Configurator, DJI Assistant or the goggles for O4 setup.
