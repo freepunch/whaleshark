@@ -2,6 +2,11 @@
 
 A dated log of changes to the design and build plan and the reason for each. Newest first. Commit messages say what changed; this file says why.
 
+## 2026-12-20
+
+- **First-flight CG confirmed at 42 to 50 mm behind the LE.** The owner confirmed the repo figure from the neutral point analysis over the older 37.5 mm (30 to 35 mm for first flights) in the Notion plan.
+- **Spar tube from McMaster-Carr.** A 1000 mm tube cannot make the 1120 mm spar; the BOM now lists a separate tube of at least 1.2 m.
+
 ## 2026-12-19
 
 - **Tail-lead wire channel in the Bases redesigned (v2).** The printed Bases came out with the channel full of slicer supports: its far end (the top when printed standing on the root face) was flat, and its floor sat 2.4 mm below the spanwise channel with a 2 mm overlap at the junction. v2 adds a 45 degree gable roof (support area in the channel down from about 290 mm2 to about 3 mm2), extends the channel inboard to x = 57 so its floor runs under the whole spanwise channel, and chamfers the step from the spanwise channel's top down to the tail-lead channel at 45 degrees. Both Bases need reprinting. The repo STLs for the Bases were also the original Dec 5 files until now; they are replaced with v2.
