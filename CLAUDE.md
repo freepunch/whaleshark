@@ -43,6 +43,8 @@ Read this first. It holds the rules, numbers and workflows that are not obvious 
 
 ## Wing
 
+- Wire channels in each Base: spanwise channel x 57..72, y 5.9..10.9 the full Base span; tail-lead channel (v2, Dec 19) x 57..152, y 3.5..8.5, |z| 102..117 with a 45 degree gable roof to |z| 119.5 so it prints without supports, plus a 45 degree chamfer at the junction. Exits at the trailing edge under the boom. Never give an internal channel a flat roof facing away from the root face: the Bases print standing on the root face.
+
 - Outer panels (Middle 1 + Middle 2 + Tip, CA'd together) are removable for transport and plug into the Base with the 15 mm airfoil tongue on Middle 1. Bases are epoxied to the pod and carry the booms. The spar slides out and is never glued; the tips trap it in flight. Tape across the joint for flight. Aileron leads unplug at the Middle 1 root.
 - The owner wants a one-piece spar. Do not propose splitting it again.
 
