@@ -52,7 +52,7 @@ Assumptions, all marked in the script:
 ## Tail
 - Inverted V, NACA 0012, 120 mm chord, flat panel length 187 mm. Panels rise 36.5 degrees from the boom ends to an apex 111 mm above the booms, pointing up so the tail clears the ground on belly landings.
 - Ruddervators 167 x 40 mm, hinge 80 mm behind the panel LE.
-- Booms are 10 mm carbon, 500 mm, 150 mm either side of centre, from 112.5 to 612.5 mm behind the wing leading edge. The tail leading edge sits 584.5 mm behind the wing leading edge. A 9-inch prop clears the booms by about 36 mm; a 10-inch prop by about 23 mm.
+- Booms are 10 mm carbon, 558 mm, 150 mm either side of centre, ending 612.5 mm behind the wing leading edge. The front 95 mm of each sits in a nacelle on the wing Base, epoxied and cross-bolted with two M3 bolts. The tail leading edge sits 584.5 mm behind the wing leading edge. A 9-inch prop clears the booms by about 36 mm; a 10-inch prop by about 23 mm.
 
 ## Propulsion
 - 2814 1400KV with APC 9x6EP: brisk.

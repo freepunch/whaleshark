@@ -233,7 +233,7 @@ a{color:var(--accent)}
         <ul class="check">
           <li><label><input type="checkbox" id="s1a"><span>Pins straight and fully seated, board flat on the bench</span></label></li>
           <li><label><input type="checkbox" id="s1b"><span>Every pin has a small cone of solder on the bottom, no bridges between neighbours</span></label></li>
-          <li><label><input type="checkbox" id="s1c"><span>Vx2 pad bridged to the Vx pad with one small drop of solder, so S5 to S9 get servo power (S1 to S4 have it already)</span></label></li>
+          <li><label><input type="checkbox" id="s1c"><span>Vx2 pad bridged to the Vx pad with one small drop of solder, or a jumper from S4's Vx pin to S5's Vx pin, so S5 to S9 get servo power (S1 to S4 have it already)</span></label></li>
         </ul>
       </div>
     </article>
@@ -282,10 +282,10 @@ a{color:var(--accent)}
       <div>
         <h3>GPS (UART3, 5 V and I2C)</h3>
         <p>Use the six-wire cable that came with the GPS: cut off the small plug at the far end and solder the bare ends. Its colours are Matek's, not your scheme. Red (5V) to a 5V pad, black (G) to ground. Slate blue-grey (GPS TX) to RX3, yellow (GPS RX) to TX3. Green (CL) to CL2 and light grey (DA) to DA2: the compass has to be on the I2C2 pads, because I2C1 serves the onboard barometer.</p>
-        <p class="why">Make these wires long enough to put the GPS on top of the pod, at least 10 cm from the ESC and battery leads. Magnetic noise from high-current wires throws the compass off.</p>
+        <p class="why">Make these wires long enough to reach the GPS in the middle bay door, with slack to lift the door off, and keep them away from the ESC and battery leads. Magnetic noise from high-current wires throws the compass off.</p>
         <ul class="check">
           <li><label><input type="checkbox" id="s5a"><span>Slate (GPS TX) → RX3, yellow (GPS RX) → TX3, red on 5V, black on G</span></label></li>
-          <li><label><input type="checkbox" id="s5b"><span>Green (CL) → CL2, light grey (DA) → DA2, wires long enough to reach the top of the pod</span></label></li>
+          <li><label><input type="checkbox" id="s5b"><span>Green (CL) → CL2, light grey (DA) → DA2, wires long enough to reach the middle bay door</span></label></li>
         </ul>
       </div>
     </article>
@@ -295,7 +295,7 @@ a{color:var(--accent)}
       <div>
         <h3>DJI O4 (UART1 and 9 V)</h3>
         <p>The O4's cable has power, ground and two data wires (its remaining wires are for DJI's own controller, which you're not using). Red goes to the 9 V pad and black to ground. Data crosses: yellow (O4 TX) to RX1, white (O4 RX) to TX1. If you use the O4's own cable instead of your wire, match by pin function, since DJI's colours differ. Leave the 12 V jumper pad unbridged so that pad stays at 9 V.</p>
-        <p class="why">This is the joint that can kill the most expensive part on the plane. The O4 is rated 3.7 to 13.2 V, and the battery pads carry up to 16.8 V. Do not plug the O4 in until step 8 has confirmed 9 V on that pad.</p>
+        <p class="why">This is the joint that can kill the most expensive part on the plane. The O4 Air Unit Pro is rated 7.4 to 26.4 V, but the standard O4 Air Unit only to 13.2 V, and the battery pads carry up to 16.8 V. Do not plug the O4 in until step 8 has confirmed 9 V on that pad.</p>
         <ul class="check">
           <li><label><input type="checkbox" id="s6a"><span>O4 power wire on the 9 V pad, 12 V jumper open</span></label></li>
           <li><label><input type="checkbox" id="s6b"><span>Yellow (O4 TX) → RX1, white (O4 RX) → TX1</span></label></li>

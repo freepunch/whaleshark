@@ -22,7 +22,6 @@ Snapshot of the first airframe. The live day-to-day tracker is the Notion finish
 
 ## Open issues
 
-- **CG target disagreement.** `README.md`, `docs/BUILD.md` and `docs/DESIGN.md` say 42 to 50 mm behind the LE for first flights; the Notion plan says 37.5 mm with 30 to 35 mm for first flights. Resolve from `docs/DESIGN.md` (the neutral point analysis) before the balance check.
 - **Weight.** Likely 1.35 to 1.5 kg all-up against a 1.2 kg target (estimate: outer panels measured, the rest typical). Weigh the pod, one Base and the tail. The static thrust test sets the real limit: thrust / 0.7.
 - **Compass near the motor.** If it misbehaves with the motor running, disable it in INAV.
 
