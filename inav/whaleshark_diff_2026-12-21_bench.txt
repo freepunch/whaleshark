@@ -62,7 +62,7 @@ serial 30 0 115200 115200 0 115200
 # Modes [aux]
 aux 0 0 0 950 1050
 aux 1 1 2 1300 1700
-aux 2 12 1 950 1050
+aux 2 12 2 1950 2050
 aux 3 36 2 1300 1700
 
 # Adjustments [adjrange]
@@ -75,16 +75,20 @@ aux 3 36 2 1300 1700
 #wp 0 invalid
 
 # OSD [osd_layout]
+osd_layout 0 0 1 1 V
+osd_layout 0 1 1 0 V
 osd_layout 0 2 0 0 V
 osd_layout 0 3 8 6 V
 osd_layout 0 7 13 13 V
-osd_layout 0 13 23 1 V
-osd_layout 0 15 23 6 V
+osd_layout 0 9 0 2 V
+osd_layout 0 11 1 3 V
+osd_layout 0 13 48 3 V
+osd_layout 0 15 46 1 V
 osd_layout 0 22 1 14 V
-osd_layout 0 26 24 7 V
-osd_layout 0 27 22 2 V
+osd_layout 0 26 48 2 V
+osd_layout 0 27 47 4 V
 osd_layout 0 30 2 14 V
-osd_layout 0 34 10 1 V
+osd_layout 0 34 22 0 V
 
 # Programming: logic
 
@@ -102,7 +106,7 @@ set dynamic_gyro_notch_min_hz = 30
 set gyro_zero_x = -1
 set gyro_zero_y = -3
 set gyro_zero_z = 1
-set ins_gravity_cmss =  979.496
+set ins_gravity_cmss =  980.215
 set gyro_adaptive_filter_min_hz = 20
 set acc_hardware = ICM42605
 set acczero_x = 16
@@ -132,7 +136,7 @@ set nav_fw_control_smoothness = 2
 set nav_fw_launch_motor_delay = 250
 set nav_fw_launch_max_altitude = 5000
 set nav_fw_launch_climb_angle = 12
-set osd_video_system = HDZERO
+set osd_video_system = BFHDCOMPAT
 set osd_units = IMPERIAL
 set name = WHALESHARK
 set pilot_name = NOAH
@@ -231,7 +235,6 @@ set yaw_rate = 3
 # mixer_profile
 mixer_profile 1
 
-set has_flaps = ON
 set model_preview_type = 28
 
 # Mixer: motor mixer
@@ -261,6 +264,9 @@ mixer_profile 2
 # battery_profile
 battery_profile 1
 
+set battery_capacity = 2200
+set battery_capacity_warning = 660
+set battery_capacity_critical = 440
 set throttle_idle =  5.000
 
 # battery_profile
