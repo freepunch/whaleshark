@@ -56,7 +56,7 @@ All positions are measured along the rails from their back ends.
 
 1. **Crossbars.** Lay both 240 mm crossbars on the bench, open side down, under where the rail ends will go.
 2. **Rails.** Lay the 384 mm rails on the crossbars, open side up, 168 mm apart centre to centre (seven holes on the 24 mm grid), flush with the crossbar ends. Bolt each crossing base to base with two screws. Check the frame is square: the diagonals should match.
-3. **Uprights.** Bolt two 120 mm uprights to the outside wall of each rail, standing vertically with their bottoms flush with the rail bottom: one with its rear face flush with the rail's back end region at 30 to 78 mm from the back, one at 150 to 198 mm from the back. Two screws through the rail wall each.
+3. **Uprights.** Bolt two 120 mm uprights to the outside wall of each rail, standing vertically with their bottoms flush with the rail bottom. The rear upright spans 30 to 78 mm from the back of the rail, the front one 150 to 198 mm. Two screws through the rail wall each.
 4. **Wing supports.** Bolt a 168 mm channel, open side down, along the top of each pair of uprights, with its rear end 30 mm from the rail's back end and its top 168 mm above the bench. Two screws into each upright. Check both supports are the same height and level across the frame.
 5. **Leading-edge stops.** Screw two M4 standoffs upright into the top of each support, in the holes 6 to 12 mm from its front end, about 16 mm apart. Wrap them in heat-shrink or foam tape.
 6. **Foam.** Stick 10 mm foam along the top of each support behind the stops. Add a strip about 85 mm long on the rear half.
