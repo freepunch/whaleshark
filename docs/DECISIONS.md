@@ -2,6 +2,11 @@
 
 A dated log of changes to the design and build plan and the reason for each. Newest first. Commit messages say what changed; this file says why.
 
+## 2026-12-22
+
+- **Test stand rebuilt in goBILDA channel.** goBILDA parts are easier to get for the owner than lumber. Same layout as the 2x4 version (wing roots only, leading-edge stop, prop overhanging the back), raised so the chord line is 180 mm up and the prop tip clears the bench by about 62 mm. Drawings regenerate from `stand/gobilda_stand_views.py`.
+- **Pod printed in PLA, motor mount (Rear) in PETG.** The owner chose PLA for the shells because the geometry is stiff; the PETG Rear keeps motor heat away from PLA. Bases bonded with CA plus epoxy fillets; the Rear is epoxied because CA bonds poorly to PETG.
+
 ## 2026-12-20
 
 - **Maiden moved off Dec 22/23.** Dec 23 and 24 are forecast heavy rain with gusts above 20 mph, and the Bases and tail still had to print. Window A is Sat Dec 26 only if every check passes; otherwise early January before the owner leaves for Pittsburgh. The rain days become build and test days, so the tests are not squeezed.
