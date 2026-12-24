@@ -8,14 +8,14 @@ Snapshot of the first airframe. The live day-to-day tracker is the Notion finish
 
 - Electronics wired: FC, receiver, GPS, O4 Air Unit Pro (linked to Goggles 3, activated), ESC on S1 (calibrated, motor spins the correct pusher direction).
 - Radio bound (binding phrase), switches mapped (CH5 arm, CH6 three-position: ANGLE / default / MANUAL), INAV V-tail mixer loaded.
-- Printed: both wing tips, both Middle 2, both Middle 1, WingL_Base, pod (first version). Outer panels weigh 176 g each.
+- Printed (all flight parts, as of Dec 24): wing tips, Middle 1 and 2, both Bases, both ailerons, pod2 (PLA shells, PETG Rear motor mount), tail mains, tops and both ruddervators. Outer panels weigh 176 g each.
 - S3 servo output fixed (Dec 19). Spar (1120 mm) and booms (558 mm) cut and scuffed.
 - Carbon tubes, props (4x APC 9x6EP) and balancer received. One prop balanced; 6 mm adapter ring reamed to fit the shaft.
 - Bungee launch designed and simulated (hook pad STL in `stl/launch/`, sim in `scripts/launch/`). Not for the maiden.
 
 ## In progress / next
 
-- WingR_Base reprint (Dec 19), then tail mains, tail tops, then pod2 Front and MiddleBay door reprints.
+- Optional: spare aileron and ruddervator before the maiden.
 - Wing assembly: CA outer panels, epoxy Bases to the pod, booms into nacelles, cross bolts.
 - INAV bench: arm from the radio, disable the compass, NAV LAUNCH for the hand launch (idle throttle 1000, short motor delay, climb 10 to 12 degrees), ELRS failsafe to no pulses, `diff all` saved to `inav/`.
 - Glue the S4 to S5 servo power jumper and header after a wiggle test under power.
