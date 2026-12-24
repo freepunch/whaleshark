@@ -83,7 +83,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
  <div class="wrap">
   <div class="bar">
    <div class="mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z" fill="none" stroke="#ece9e1" stroke-width="1.6"/><path d="M9 22 Q16 15 24 17 L31 13 L29 19 Q32 21 33 23 Q26 26 20 25 Q14 27 9 22 Z" fill="#b39d74"/></svg>WHALESHARK</div>
-   <div class="status"><i></i>First airframe in final assembly, maiden flight planned before Christmas</div>
+   <div class="status"><i></i>First airframe in final assembly, maiden on the first calm day after Christmas</div>
   </div>
   <div class="name">
    <span class="desig">WS-1 open-source FPV airframe</span>
@@ -160,7 +160,7 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 .nav a:hover,.nav a:focus-visible{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:900px){.nav{position:static}}
 </style>
-<nav class="nav" aria-label="Sections"><div class="in"><a href="#ga">Aircraft</a><a href="#aero">Design</a><a href="#structure">Structure</a><a href="#parts">Parts</a><a href="#print">Print</a><a href="#assemble">Assemble</a><a href="#avionics">Electronics</a><a href="#inav">INAV</a><a href="#balance">Balance</a><a href="#preflight">Preflight</a><a href="#files">Files</a><a href="wiring.html">Wiring</a><a href="soldering.html">Soldering</a><a href="flightlog.html">Flight log</a><a href="airaware.html">AirAware</a></div></nav>
+<nav class="nav" aria-label="Sections"><div class="in"><a href="#ga">Aircraft</a><a href="#aero">Design</a><a href="#structure">Structure</a><a href="#parts">Parts</a><a href="#print">Print</a><a href="#assemble">Assemble</a><a href="#avionics">Electronics</a><a href="#inav">INAV</a><a href="#balance">Balance</a><a href="#teststand">Test stand</a><a href="#preflight">Preflight</a><a href="#bungee">Bungee</a><a href="#files">Files</a><a href="wiring.html">Wiring</a><a href="soldering.html">Soldering</a><a href="flightlog.html">Flight log</a><a href="airaware.html">AirAware</a></div></nav>
 
 <style>
 .ga .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px}
@@ -195,12 +195,12 @@ html{scroll-behavior:smooth;scroll-padding-top:64px}
 </style>
 <section class="band" id="status">
  <div class="wrap">
-  <h2>The electronics work end to end; the airframe is in final assembly ahead of a maiden flight before Christmas</h2>
+  <h2>The electronics are set up and bench-tested; the airframe is in final assembly, with the maiden moved past the Christmas rain</h2>
   <div class="phases">
    <div class="ph"><h3>1 · Design <small>complete</small></h3><ul><li>Sizing for 1.2 kg at 25 m/s</li><li>Airfoil trade, AG35 vs E395</li><li>XFLR5 plane model: stable in pitch</li><li>Neutral point estimate for the built geometry</li></ul></div>
-   <div class="ph"><h3>2 · Avionics <small>nearly done</small></h3><ul><li class="done">INAV 9.1.1 flashed and calibrated</li><li class="done">Receiver bound, arm and mode switches mapped</li><li class="done">V-tail mixer loaded, all four servos holding</li><li class="done">O4 Air Unit Pro linked to the goggles</li><li class="done">ESC calibrated, motor spins the right way</li><li>Arming from the radio, failsafe test, <code>diff all</code></li></ul></div>
-   <div class="ph now"><h3>3 · Build <small>in progress</small></h3><ul><li class="done">Outer wing panels printed and glued, 176 g each</li><li class="done">Ailerons, hinges, servos and linkages fitted</li><li class="done">Spar and booms cut</li><li>Booms into the nacelles, cross bolts</li><li>Second wing Base reprint, tail panels</li><li>Pod, electronics and wiring installed</li></ul></div>
-   <div class="ph"><h3>4 · Flight test <small>next</small></h3><ul><li>Tap test and throttle sweep on the test stand</li><li>Static thrust, weigh and balance</li><li>Throws, range check, failsafe</li><li>Hand launch, trim and tune</li></ul></div>
+   <div class="ph"><h3>2 · Avionics <small>complete</small></h3><ul><li class="done">INAV 9.1.1 flashed and calibrated</li><li class="done">Receiver bound, arm and mode switches mapped</li><li class="done">O4 Air Unit Pro linked to the goggles</li><li class="done">ESC calibrated, motor spins the right way</li><li class="done">Board alignment fixed: the FC sits turned around in the pod</li><li class="done">All surfaces checked in Manual and Angle; mixer signs corrected</li><li class="done">Launch mode and failsafe tested on the bench, <code>diff all</code> saved</li></ul></div>
+   <div class="ph now"><h3>3 · Build <small>in progress</small></h3><ul><li class="done">Outer wing panels printed and glued, 176 g each</li><li class="done">Ailerons, hinges, servos and linkages fitted</li><li class="done">Spar and booms cut</li><li class="done">Both wing Bases reprinted with the support-free tail channel</li><li class="done">Pod assembled, Bases bonded on; tail printed</li><li>Booms into the nacelles, cross bolts, tail on</li><li>Electronics and wiring installed</li></ul></div>
+   <div class="ph"><h3>4 · Flight test <small>next</small></h3><ul><li>Tap test, throttle sweep and static thrust on the test stand</li><li>Weigh and balance</li><li>Registration and Remote ID</li><li>Maiden: Dec 26 if every check passes, otherwise early January</li><li>Hand launch in launch mode, trim and tune</li></ul></div>
   </div>
   <div class="wlog">
    <h3>Weight log</h3>
@@ -374,9 +374,9 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
      <tr><td>Wing sections, 8</td><td>LW-PLA</td><td>2</td><td class="nw">0–5% gyroid</td></tr>
      <tr><td>Ailerons, 2</td><td>LW-PLA</td><td>2</td><td class="nw">0–5%</td></tr>
      <tr><td>V-tail panels, ruddervators</td><td>LW-PLA</td><td>2</td><td class="nw">0–5%</td></tr>
-     <tr><td>Pod shells</td><td>PETG</td><td>3</td><td class="nw">8–12% gyroid</td></tr>
+     <tr><td>Pod shells</td><td>PETG, or PLA (the first airframe uses PLA)</td><td>3</td><td class="nw">8–12% gyroid</td></tr>
      <tr><td>Hatches, GPS door</td><td>LW-PLA or PETG</td><td>2</td><td class="nw">5% gyroid</td></tr>
-     <tr><td>Rear shell, carries the motor</td><td>PETG</td><td>4</td><td class="nw">25%+</td></tr>
+     <tr><td>Rear shell, carries the motor</td><td>PETG, even with a PLA pod (motor heat softens PLA)</td><td>4</td><td class="nw">25%+</td></tr>
     </tbody>
    </table></div>
    <div class="txt">
@@ -459,12 +459,14 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
    <ol class="steps">
     <li><b>Flash.</b><span>INAV 9.1.x, target MATEKF405SE, full chip erase.</span></li>
     <li><b>Ports.</b><span>UART1 MSP DisplayPort, UART2 Serial RX, UART3 GPS.</span></li>
-    <li><b>Configuration.</b><span>Receiver Serial, CRSF. GPS UBLOX with Galileo. Compass on. Current scale 150.</span></li>
-    <li><b>Mixer.</b><span>Airplane V-tail preset; outputs as in the table above. Because the tail is inverted, expect to flip both yaw weights to +50.</span></li>
+    <li><b>Configuration.</b><span>Receiver Serial, CRSF. GPS UBLOX with Galileo. Compass off: it sits about 100 mm from the motor, and fixed-wing navigation runs on GPS course. Current scale 150. For the DJI O4, OSD video system BFHDCOMPAT.</span></li>
+    <li><b>Board alignment.</b><span>Tilt the airplane and watch the Setup tab: the 3D model must follow nose down, right wing down and yaw right. If roll and pitch are backwards but yaw is right, the FC is turned around: set board yaw to 180. Then calibrate the accelerometer.</span></li>
+    <li><b>Mixer.</b><span>Airplane V-tail preset; outputs as in the table above. Check each axis with the stick in Manual and by hand in Angle (nose up by hand: both ruddervator trailing edges go down). If an axis is backwards in both, flip the sign of that input on both of its servos. Do not use servo reverse on the V-tail: it flips pitch and yaw together.</span></li>
     <li><b>Calibrate.</b><span>Accelerometer on a level bench, compass outdoors away from metal.</span></li>
     <li><b>Bind.</b><span>Same binding phrase in radio and receiver through ExpressLRS Configurator. A receiver flashed with a phrase ignores button binding.</span></li>
-    <li><b>Failsafe and modes.</b><span>RTH on failsafe; test it by switching the radio off with the prop removed. Arm on its own switch (CH5 here) and Angle / default / Manual on a three-position switch (CH6); add RTH on a switch.</span></li>
-    <li><b>Save.</b><span>Run <code>diff all</code> in the CLI and keep the output.</span></li>
+    <li><b>Failsafe and modes.</b><span>Land on failsafe for the first flights (a slow motor-off spiral that needs no navigation), guard time 1 s; switch to RTH once GPS and navigation have flown. Test it by switching the radio off with the prop removed. Arm on its own switch (CH5), Angle with Nav Launch and Manual on one three-position switch.</span></li>
+    <li><b>Launch mode.</b><span><code>nav_fw_launch_idle_thr = 1000</code> keeps the motor stopped in the thrower's hand, <code>nav_fw_launch_motor_delay = 250</code> lets the pusher prop clear the hand, <code>nav_fw_launch_climb_angle = 12</code>. Bench test with the prop off: throttle up, the motor stays stopped until a firm push.</span></li>
+    <li><b>Save.</b><span>Run <code>diff all</code> in the CLI and keep the output. The first airframe's is in <a href="https://github.com/freepunch/whaleshark/tree/main/inav">inav/</a> as a reference, not to paste blind.</span></li>
    </ol>
    <figure>
     <svg class="fsvg" viewBox="0 0 520 300" role="img" aria-label="Inverted V-tail seen from behind, panels rising from the booms to an apex above. Pitch up: both ruddervator trailing edges move up and outward. Right yaw: right ruddervator trailing edge goes up, left goes down, so both move to the right.">
@@ -534,12 +536,30 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 18px;border-radius:0;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
 .btn:focus-visible{outline:2px solid var(--sea2);outline-offset:2px}
 </style>
+<style>.wide{display:grid;gap:14px}.wide img{display:block;width:100%;height:auto;border:1px solid var(--rule)}</style>
+<section class="band" id="teststand">
+ <div class="wrap">
+  <h2>Ground tests on a goBILDA stand: thrust, vibration and failsafe before the first throw</h2>
+  <div class="two">
+   <div class="txt">
+    <p>The stand holds the airplane by its wing roots only, on two foam-topped channels between the pod and the booms. WhaleShark is a pusher, so the motor pushes the leading edge into two padded standoffs instead of out of the stand, and the prop hangs off the back with nothing under it. The chord line sits 180 mm up, which leaves about 62 mm between the prop tip and the bench.</p>
+    <p>It is built from goBILDA U-channel most FTC teams already have: two 384 mm rails on two 240 mm crossbars, four 120 mm uprights and two 168 mm wing supports. The same frame runs the throttle sweep and tap test clamped down, and the static thrust test rolling on two dowels against a luggage scale.</p>
+    <p><a href="https://github.com/freepunch/whaleshark/blob/main/docs/TEST_STAND.md">Parts, build steps and the three test procedures</a></p>
+   </div>
+   <div class="wide">
+    <figure><img src="img/test_stand_gobilda_side.png" alt="Side view of the goBILDA test stand with the wing root on a foam-topped support, the leading edge against a padded stop, and the prop disc hanging behind the frame 62 mm above the bench" width="1690" height="676" loading="lazy"><figcaption>Side view, drawn against the real wing and pod from the STLs.</figcaption></figure>
+    <figure><img src="img/test_stand_gobilda_top.png" alt="Top view of the stand: two rails, two crossbars, wing supports either side of the pod, straps at the spar line and the prop disc behind the frame" width="1690" height="832" loading="lazy"><figcaption>Top view: supports between the pod and the booms, straps at the spar line.</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band alt" id="preflight">
  <div class="wrap">
   <h2>Before the first flight, every box ticked</h2>
   <div class="prebar"><span id="pc" class="note">0 of 14 done</span><button class="btn" id="pr" type="button">Clear checklist</button></div>
   <div class="pre" id="pl"></div>
-  <p class="lead">Launch by hand, wings level, about 60 to 70% throttle, nose a few degrees up. Climb straight out, trim, then turn. Cut the motor before touching down to save the prop.</p>
+  <p class="lead">Launch by hand in Angle with Nav Launch on, so the motor stays stopped until the airplane leaves the hand: with a pusher, a spinning prop sits right behind the thrower. Throw hard and level from under the pod, hands ahead of the wing, into the wind; the stall is about 39 km/h, and in simulation an 8 m/s throw sinks into the ground while 10 m/s flies away. Climb straight out, trim, then turn. Cut the motor before touching down to save the prop.</p>
  </div>
 </section>
 
@@ -552,6 +572,23 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lic{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;border-top:1px solid var(--rule);padding-top:18px}
 .ccb{font:700 15px Archivo,sans-serif;font-stretch:112%;border:1px solid currentColor;border-radius:0;padding:6px 10px;white-space:nowrap}
 </style>
+<section class="band alt" id="bungee">
+ <div class="wrap">
+  <h2>Next: a short bungee launch, so nobody has to throw a 1.4 kg pusher</h2>
+  <div class="two">
+   <div class="txt">
+    <p>Designed and simulated, not built or flown. Two 4 m legs of 3/16 in latex tubing on a 15 m line, stretched until a luggage scale reads 70 N, pull the airplane to about 20 m/s in 0.57 s; the ring drops off the hook when the tubing goes slack about 8 m out, and launch mode starts the motor half a second after release. In a pitch-plane simulation the CG never drops below 1.6 m at the design point, across 1.35 to 1.55 kg, the full CG range and stiffer or softer tubing, as long as the pull is measured.</p>
+    <p>The hook is an M4 set screw raked 45 degrees aft in a 9.6 g PETG pad bonded and bolted under the pod nose, 125 mm ahead of the wing leading edge. Its top face comes from the pod's own STL, so it fits without a reprint, and the screw comes out for normal flights. It gets fitted after the maiden.</p>
+    <p><a href="https://github.com/freepunch/whaleshark/blob/main/docs/BUNGEE.md">Sizing, hook design, INAV settings, simulation and procedure</a></p>
+   </div>
+   <div class="wide">
+    <figure><img src="img/bungee_launch_side_view.png" alt="Simulated launch side view: the bungee launch with a gentle push stays above 1.6 m and climbs away; a no-push release dips to 0.63 m; a 10 m/s hand throw flies; an 8 m/s hand throw reaches the ground 12.5 m out" width="1430" height="598" loading="lazy"><figcaption>Simulated first 4 s, 1.45 kg, still air. Estimates, not flight data.</figcaption></figure>
+    <figure><img src="img/TowHookPad.png" alt="Tow hook pad: centreline section through the pod skin showing the M4 set screw raked aft, the nut channel and the M3 bolt holes, and a plan view from below" width="1820" height="732" loading="lazy"><figcaption>The tow hook pad, section and view from below.</figcaption></figure>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="band" id="files">
  <div class="wrap">
   <h2>Everything needed to build one is in the repository</h2>
@@ -565,7 +602,9 @@ td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
    <a href="flightlog.html"><b>Flight log</b><span>Weight, CG, flight time and tuning notes per flight</span></a>
    <a href="airaware.html"><b>AirAware ground station</b><span>ADS-B traffic alarm for the flying field</span></a>
    <a href="https://github.com/freepunch/whaleshark/tree/main/airfoils"><b>Airfoils</b><span>E395 and NACA 0012, Selig format</span></a>
-   <a href="https://github.com/freepunch/whaleshark/blob/main/docs/TEST_STAND.md"><b>Test stand</b><span>A 2x4 frame for prop-on ground tests, with printed saddles or foam blocks</span></a>
+   <a href="https://github.com/freepunch/whaleshark/blob/main/docs/TEST_STAND.md"><b>Test stand</b><span>A goBILDA frame for prop-on ground tests</span></a>
+   <a href="https://github.com/freepunch/whaleshark/blob/main/docs/BUNGEE.md"><b>Bungee launch</b><span>Tubing sizing, tow hook pad and launch simulation</span></a>
+   <a href="https://github.com/freepunch/whaleshark/tree/main/inav"><b>INAV configuration</b><span>The first airframe's bench <code>diff all</code>, as a reference</span></a>
    <a href="https://github.com/freepunch/whaleshark/tree/main/print/bambu"><b>Print presets</b><span>Bambu Studio profiles for Inland LW-PLA</span></a>
    <a href="https://github.com/freepunch/whaleshark/blob/main/docs/STATUS.md"><b>Build status</b><span>Where the first airframe stands and what is next</span></a>
    <a href="https://github.com/freepunch/whaleshark/blob/main/docs/DECISIONS.md"><b>Decision log</b><span>Every design change, dated, with the reason</span></a>
@@ -587,11 +626,13 @@ footer .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 </style>
 <section class="band" id="issues">
  <div class="wrap">
-  <h2>Weight and balance are the open questions before the first flight</h2>
+  <h2>Weight, balance and the launch are the open questions before the first flight</h2>
   <div class="issues">
    <div class="iss"><span class="tag">Before maiden</span><div><b>Balance.</b> Prototype 1, in plain PLA, balanced near 75% of chord, behind the neutral point. The current airframe has LW-PLA wings, the electronics forward and a longer nose, but plain PLA control surfaces, and has not been balanced yet. Ballast only for the last few millimetres.</div></div>
    <div class="iss"><span class="tag">Before maiden</span><div><b>Weight.</b> The estimate is 1.35 to 1.5 kg all-up against the 1.2 kg target: the outer panels are measured, the rest is typical. The pod, Bases and tail get weighed during assembly, and the static thrust test sets the real ceiling for a hand launch.</div></div>
-   <div class="iss"><span class="tag">Watch</span><div><b>Compass near the motor.</b> The GPS sits about 100 mm from the motor. If the compass misbehaves with the motor running, it gets disabled; fixed-wing navigation works on GPS course alone.</div></div>
+   <div class="iss"><span class="tag">Before maiden</span><div><b>Hand launch margin.</b> The stall is about 39 km/h at 1.45 kg. In the launch simulation a 10 m/s throw flies away and an 8 m/s throw reaches the ground 12.5 m out. Launch mode keeps the motor stopped in the hand; the thrust test decides whether the weight is launchable at all.</div></div>
+   <div class="iss"><span class="tag">Resolved</span><div><b>Compass near the motor.</b> The GPS sits about 100 mm from the motor, so the compass is off; fixed-wing navigation works on GPS course alone.</div></div>
+   <div class="iss"><span class="tag">Resolved</span><div><b>Remote ID.</b> Over 250 g in the US needs registration and Remote ID or a FRIA field. A Ruko R111S broadcast module with its own GPS rides in the nose bay.</div></div>
    <div class="iss"><span class="tag">After first flight</span><div><b>Confirm the neutral point.</b> The built geometry has a vortex-lattice estimate of 65 to 73 mm behind the leading edge, not a full XFLR5 rerun. Confirm it with dive tests before moving the CG aft of 50 mm.</div></div>
    <div class="iss"><span class="tag">Accepted</span><div><b>Prop clearance on belly landings.</b> The upward tail keeps itself out of the grass, but the pusher prop sits close to the ground. Landings are motor-off, spare props are cheap, and a folding prop is the upgrade.</div></div>
   </div>
@@ -606,10 +647,10 @@ footer .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 </footer>
 <script>
 {
-const bom=[["Motor","2814 1400KV outrunner",1,18,115],["ESC","Hobbywing Skywalker 50A V2",1,30,38],["Propeller","APC 9x6EP pusher",3,4,18],["Battery","Zeee 4S 2200 mAh 50C, XT60",1,25,250],["Battery lead","XT60 female pigtail, 14 AWG",1,5,8],["Flight controller","Matek F405-WING-V2",1,42,25],["Receiver","Matek ELRS-R24-D",1,20,2],["GPS + compass","Matek M10Q-5883",1,25,12],["Servos","MG90S metal gear",4,4,13.6],["Carbon tube, spar","10 × 8 mm, at least 1.2 m (McMaster-Carr), cut to 1120 mm",1,75,67],["Carbon tube, booms","10 × 8 mm × 1000 mm, one per 558 mm boom",2,10,60],["Filament","LW-PLA, 1 kg",1,35,null],["Filament","PETG, 1 kg",1,22,null],["Horns and pushrods","Kit with 1.2 mm Z-rods",1,10,10],["Servo extensions","500 mm JR",4,1.5,6],["Screws","M2 and M3 assortment",1,8,10],["Epoxy","5-min and 30-min",1,10,15],["Wire, heat shrink","22–26 AWG silicone",1,10,10],["Air unit","DJI O4 Air Unit Pro",1,null,null],["Radio","Any ELRS transmitter",1,null,null]];
+const bom=[["Motor","2814 1400KV outrunner",1,18,115],["ESC","Hobbywing Skywalker 50A V2",1,30,38],["Propeller","APC 9x6EP pusher",3,4,18],["Battery","Zeee 4S 2200 mAh 50C, XT60",1,25,250],["Battery lead","XT60 female pigtail, 14 AWG",1,5,8],["Flight controller","Matek F405-WING-V2",1,42,25],["Receiver","Matek ELRS-R24-D",1,20,2],["GPS + compass","Matek M10Q-5883",1,25,12],["Servos","MG90S metal gear",4,4,13.6],["Carbon tube, spar","10 × 8 mm, at least 1.2 m (McMaster-Carr), cut to 1120 mm",1,75,67],["Carbon tube, booms","10 × 8 mm × 1000 mm, one per 558 mm boom",2,10,60],["Filament","LW-PLA, 1 kg",1,35,null],["Filament","PETG, 1 kg",1,22,null],["Horns and pushrods","Kit with 1.2 mm Z-rods",1,10,10],["Servo extensions","500 mm JR",4,1.5,6],["Screws","M2 and M3 assortment",1,8,10],["Epoxy","5-min and 30-min",1,10,15],["Wire, heat shrink","22–26 AWG silicone",1,10,10],["Remote ID module","Ruko R111S, own GPS and battery (US, over 250 g)",1,null,13.5],["Air unit","DJI O4 Air Unit Pro",1,null,null],["Radio","Any ELRS transmitter",1,null,null]];
 const tb=document.querySelector('#bom tbody');let t=0;
 tb.innerHTML=bom.map(([p,w,q,c,g])=>{if(c)t+=q*c;return `<tr><td>${p}</td><td>${w}</td><td class="num">${q}</td><td class="num">${c==null?'own':'$'+c}</td><td class="num">${g==null?'':(g*(p==='Propeller'?1:q)).toFixed(0)+' g'}</td></tr>`}).join('')+`<tr class="tot"><td>Total</td><td>before video and radio</td><td></td><td class="num">$${Math.round(t)}</td><td></td></tr>`;
-const items=["CG 42 to 50 mm behind the wing leading edge","Every surface moves the right way in Manual and Angle mode","Throws about 10 mm each way at the trailing edge to start","Prop is the EP pusher, spins the right way, nut tight","Prop balanced on a balancer, motor bell spins without wobble","No free play at any control surface when wiggled at the trailing edge","Throttle sweep on the test stand: no buzz, blur or gyro spike at any steady throttle","Failsafe tested with the prop removed","GPS fix and home set before arming","Range check passed","Battery charged to 16.8 V","No flex or twist when you gently twist the tail","Airspace checked, Remote ID on where required","Outer wing panels pushed fully home, aileron leads plugged in, joints taped top and bottom"];
+const items=["CG 42 to 50 mm behind the wing leading edge","Every surface moves the right way in Manual and Angle mode","Throws about 10 mm each way at the trailing edge to start","Prop is the EP pusher, spins the right way, nut tight","Prop balanced on a balancer, motor bell spins without wobble","No free play at any control surface when wiggled at the trailing edge","Throttle sweep on the test stand: no buzz, blur or gyro spike at any steady throttle","Failsafe tested with the prop removed","GPS fix and home set before arming","Battery strapped so it cannot slide aft","Range check passed","Battery charged to 16.8 V","No flex or twist when you gently twist the tail","Airspace checked; aircraft registered, number on the pod, Remote ID module charged and on","Outer wing panels pushed fully home, aileron leads plugged in, joints taped top and bottom"];
 const K='ws-preflight-v3';let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const pl=document.getElementById('pl'),pc=document.getElementById('pc');
 pl.innerHTML=items.map((x,i)=>`<label><input type="checkbox" id="pf${i}" ${st[i]?'checked':''}><span>${x}</span></label>`).join('');
