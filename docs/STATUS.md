@@ -2,7 +2,7 @@
 
 Snapshot of the first airframe. The live day-to-day tracker is the Notion finish plan; update this file when something significant changes.
 
-**As of 2026-12-20.** Maiden moved off the rain days. Window A: Sat Dec 26, only if every pre-maiden check passes. Window B: early January (about Jan 2 to 15), picking the calmest day. Dec 23 and 24 (forecast heavy rain) are build and test days.
+**As of 2026-12-25.** Window A (Dec 26) skipped: airframe not finished and away Dec 26 to Jan 1. Work restarts Jan 2; maiden window Jan 9 to 15, calmest day, before leaving for Pittsburgh on Jan 16. Day-by-day plan in the Notion finish plan.
 
 ## Done
 
