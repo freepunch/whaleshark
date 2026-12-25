@@ -20,7 +20,7 @@ Snapshot of the first airframe. The live day-to-day tracker is the Notion finish
 - Wing assembly: CA outer panels, epoxy Bases to the pod, booms into nacelles, cross bolts.
 - INAV bench: arm from the radio, disable the compass, NAV LAUNCH for the hand launch (idle throttle 1000, short motor delay, climb 10 to 12 degrees), ELRS failsafe to no pulses, `diff all` saved to `inav/`.
 - Glue the S4 to S5 servo power jumper and header after a wiggle test under power.
-- Remote ID: load the registration number into the Ruko R111S (Ruko Scanner app), mark the number on the airframe, mount the module on top of the pod.
+- Remote ID: R111S broadcast verified Dec 24 (the Ruko app would not accept the FAA number as the operator number; not needed for US broadcast). Mark the registration number on the airframe, mount the module on top of the pod.
 - Measure the GPS module (footprint and height) before printing the MiddleBay door; measure receiver antenna length before drilling or printing the Middle side holes.
 - Save pod2, WingL and WingR in Fusion; export `.f3d` sources to `cad/`.
 
