@@ -11,6 +11,7 @@ Snapshot of the first airframe. The live day-to-day tracker is the Notion finish
 - Printed (all flight parts, as of Dec 24): wing tips, Middle 1 and 2, both Bases, both ailerons, pod2 (PLA shells, PETG Rear motor mount), tail mains, tops and both ruddervators. Outer panels weigh 176 g each.
 - S3 servo output fixed (Dec 19). Spar (1120 mm) and booms (558 mm) cut and scuffed.
 - Carbon tubes, props (4x APC 9x6EP) and balancer received. One prop balanced; 6 mm adapter ring reamed to fit the shaft.
+- FAA registration done Dec 24 (Part 107, broadcast module Ruko R111S), valid to Dec 2029.
 - Bungee launch designed and simulated (hook pad STL in `stl/launch/`, sim in `scripts/launch/`). Not for the maiden.
 
 ## In progress / next
@@ -19,7 +20,7 @@ Snapshot of the first airframe. The live day-to-day tracker is the Notion finish
 - Wing assembly: CA outer panels, epoxy Bases to the pod, booms into nacelles, cross bolts.
 - INAV bench: arm from the radio, disable the compass, NAV LAUNCH for the hand launch (idle throttle 1000, short motor delay, climb 10 to 12 degrees), ELRS failsafe to no pulses, `diff all` saved to `inav/`.
 - Glue the S4 to S5 servo power jumper and header after a wiggle test under power.
-- FAA registration, and a Remote ID broadcast module or a FRIA field for the maiden.
+- Remote ID: load the registration number into the Ruko R111S (Ruko Scanner app), mark the number on the airframe, mount the module on top of the pod.
 - Measure the GPS module (footprint and height) before printing the MiddleBay door; measure receiver antenna length before drilling or printing the Middle side holes.
 - Save pod2, WingL and WingR in Fusion; export `.f3d` sources to `cad/`.
 
@@ -28,7 +29,6 @@ Snapshot of the first airframe. The live day-to-day tracker is the Notion finish
 - **Weight.** Likely 1.35 to 1.5 kg all-up against a 1.2 kg target (estimate: outer panels measured, the rest typical). Weigh the pod, one Base and the tail. The static thrust test sets the real limit: thrust / 0.7.
 - **Compass near the motor.** Disable it in INAV for the maiden; fixed-wing navigation runs on GPS course.
 - **Hand launch margin.** Stall about 39 km/h at 1.45 kg. In the launch simulation an 8 m/s throw reaches the ground and a 10 m/s throw flies. Use NAV LAUNCH and the strongest thrower.
-- **Remote ID.** Over 250 g: registration plus a broadcast module or a FRIA field. No module in the BOM yet.
 
 ## Tests before the maiden
 
