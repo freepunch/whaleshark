@@ -47,15 +47,19 @@ All goBILDA U-channel is 48 x 48 mm with holes on the 24 mm and 8 mm patterns. L
 | Printed saddles (`TestStand_Saddle_goBILDA.stl`) | 2 | Optional, replace the standoffs and thick foam. PLA or PETG, 4 walls, 25% infill, print standing on the side face (the airfoil profile flat on the plate), no supports |
 | 2 mm craft foam or foam tape | | Liner on the saddle top and lip face |
 | M4 standoffs, 24 to 30 mm | 4 | Leading-edge stops, two per support (foam-only version) |
-| M4 x 8 mm socket head screws and M4 nylock nuts | about 30 | All channel joints, two screws per overlap; plus the standoffs |
+| M4 x 12 mm socket head screws and M4 nylock nuts | 24 each | All channel joints, two screws per overlap. No washers: two channel walls are 5 mm and the nut is 5 mm, so an M4 x 8 never reaches the nut's nylon ring. With washers, go up to M4 x 14 or 16 |
+| M4 x 8 mm socket head screws | 4 | The standoffs only (foam-only version) |
 | 10 mm foam (or three layers of 3 mm craft foam) | 1 sheet | On top of each support, plus a rear-half strip |
 | Heat-shrink, foam tape or tubing | | Pads the standoffs |
 | 25 mm hook-and-loop or cam strap, 600 mm | 2 | One per support |
 | Bar clamps or C-clamps | 2 | Clamp the crossbars to the bench for tests 1 and 2 |
-| 12 mm wooden dowels (or round pencils), 260 mm | 2 | Rollers under the crossbars for test 3 |
+| 1/2 in plywood, flat, 384 x 240 mm | 1 | Rolling board under both crossbars for test 3. It must not stick out behind the frame |
+| M4 x 70 mm flat-head screws and M4 nylock nuts | 4 | Hold the board to the crossbars |
+| 12 mm wooden dowels, straight, 260 mm | 2 | Rollers under the board for test 3 |
+| Straight wood, 2x4 offcut, 240 mm | 1 | Front stop for test 3, clamped to the bench |
 | Luggage scale (digital, 0.01 kg) | 1 | Thrust reading |
-| Strong cord, 1 m | 1 | Tether from the front crossbar to the scale |
-| Clamp or bench vise as an anchor | 1 | Holds the scale's far end |
+| Strong cord, 3 m | 1 | From both wing supports to the scale |
+| Clamp or bench vise as an anchor | 1 | Holds the scale's far end, about 170 mm above the bench |
 
 ## Build
 
@@ -64,7 +68,7 @@ All positions are measured along the rails from their back ends.
 1. **Crossbars.** Lay both 240 mm crossbars on the bench, open side down, under where the rail ends will go.
 2. **Rails.** Lay the 384 mm rails on the crossbars, open side up, 168 mm apart centre to centre (seven holes on the 24 mm grid), flush with the crossbar ends. Bolt each crossing base to base with two screws. Check the frame is square: the diagonals should match.
 3. **Uprights.** Bolt two 120 mm uprights to the outside wall of each rail, standing vertically with their bottoms flush with the rail bottom. The rear upright spans 30 to 78 mm from the back of the rail, the front one 150 to 198 mm. Two screws through the rail wall each.
-4. **Wing supports.** Bolt a 168 mm channel, open side down, along the top of each pair of uprights, with its rear end 30 mm from the rail's back end and its top 168 mm above the bench. Two screws into each upright. Check both supports are the same height and level across the frame.
+4. **Wing supports.** Bolt a 168 mm channel, open side down, along the top of each pair of uprights, with its rear end 30 mm from the rail's back end and its top 168 mm above the bench. Two screws into each upright. Check both supports are the same height and level across the frame. **At least two threads must show past every nut.** If they don't, the screw is too short to lock.
 5. **Saddles, if printed.** Line the top and the lip face of each saddle with 2 mm foam, then press it onto its support with the tab over the front end of the channel and the skirts over both sides. Skip steps 5a and 6.
 
    5a. **Leading-edge stops (foam-only version).** Screw two M4 standoffs upright into the top of each support, in the holes 6 to 12 mm from its front end, about 16 mm apart. Wrap them in heat-shrink or foam tape.
@@ -78,7 +82,8 @@ All positions are measured along the rails from their back ends.
 The prop on a 4S 2814 at full throttle can cut deep. These rules apply to every test with the prop on.
 
 - Nobody in the prop plane or behind it. Stand in front of the wing or to the side, ahead of the leading edge.
-- Clamp the frame to the bench (tests 1 and 2) or tether it to an anchor (test 3) before arming.
+- Clamp the frame to the bench (tests 1 and 2) or set up the cord, the scale and the clamped front stop (test 3) before arming.
+- Before every run, check that two threads show past every nut on the frame and that no screw turns by hand. The motor shakes this frame.
 - Arm from the transmitter only after you are standing clear. Have the arm switch under your thumb the whole time.
 - Eye protection on.
 - Keep loose items, cables, sleeves and the strap tails away from the back of the frame.
@@ -102,11 +107,16 @@ From the resonance study, the most likely buzz zones are 2,250 to 10,200 rpm (wi
 
 ## Test 3: static thrust
 
-1. Unclamp the frame. Lay the two dowels across the bench, one under each crossbar, so the frame rolls freely forward and back.
-2. Tie the cord around the front crossbar and lead it straight forward, level with the bench, to the luggage scale. Hook the scale's other end to the anchor. The cord should be taut with the throttle at zero.
-3. Zero the scale (or read the resting value and subtract it).
-4. Arm. Raise the throttle to 25%, 50%, 75% and full, holding each for 3 to 5 s, and read the scale and the INAV current and voltage at each step. Disarm between steps if anything moves.
-5. Write the readings down:
+![Thrust test setup](img/test_stand_thrust.png)
+
+1. Unclamp the frame. Set the plywood under both crossbars, flush with the front and back of the frame. Hold it on with four M4 x 70 flat-head screws, two in the middle part of each crossbar: heads sunk flush under the board, nuts on top.
+2. Lay the two dowels across the bench and set the board on them, one below each crossbar. **Don't put the dowels straight under the crossbars.** Those channels face mouth down with a 43 mm gap, so a 12 mm dowel sits inside the gap and never rolls, or the frame drops off it.
+3. Tie the cord to the front end of both wing supports, through a hole in the side of each at 144 mm (halfway up the channel), so a saddle's front tab isn't in the way. Bring the two sides together 800 mm or more ahead, so they pass the pod with about 20 mm to spare on each side, then lead one cord to the luggage scale. Hook the scale's other end to the anchor at the same height, so the cord is level. It should be taut with the throttle at zero. **Don't tie it to the front crossbar:** down there the thrust tries to tip the frame.
+4. Clamp the 2x4 across the bench, 20 mm ahead of the board. It is there to stop the frame if the cord slips. Keep the space behind the frame empty: the prop is there.
+5. Check that it rolls. Prop off: push the frame with a finger, and it should move both ways and keep level. Pull it slowly by the scale and read what it takes to creep. More than about 0.05 kg means something is dragging, so fix that first.
+6. Zero the scale (or read the resting value and subtract it).
+7. Arm. Raise the throttle to 25%, 50%, 75% and full, holding each for 3 to 5 s, and read the scale and the INAV current and voltage at each step. Disarm between steps if anything moves.
+8. Write the readings down:
 
 | Throttle | Thrust (kg) | Current (A) | Voltage (V) |
 |---|---|---|---|
@@ -115,7 +125,7 @@ From the resonance study, the most likely buzz zones are 2,250 to 10,200 rpm (wi
 | 75% | | | |
 | 100% | | | |
 
-The rollers keep friction small, but the reading is still a little low; treat it as a minimum. The thrust line sits about 150 mm above the cord, which tries to tip the frame nose-down. At 16 N of thrust that is about 2.4 N m against roughly 4.5 N m from the weight of the airplane and frame (estimated), so it should stay flat; if the rear lifts, stop and add weight over the rear crossbar.
+The rollers keep friction small, but the reading is still a little low; treat it as a minimum. The prop shaft sits about 30 mm above the cord, so at 16 N of thrust the push to tip nose-down is about 0.5 N m, against roughly 4.5 N m from the weight of the airplane and frame (both estimated). It should stay flat. If the rear lifts, stop and check where the cord is tied.
 
 What the result means: at the 1.2 kg target weight, a static thrust well above 1.2 kg means a comfortable hand launch. If full-throttle thrust is under about 0.8 kg (thrust-to-weight below roughly 0.7), check the prop direction and the motor wiring before flying.
 
