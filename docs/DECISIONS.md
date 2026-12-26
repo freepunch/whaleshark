@@ -9,7 +9,7 @@ A dated log of changes to the design and build plan and the reason for each. New
 
 ## 2026-12-20
 
-- **Maiden moved off Dec 22/23.** Dec 23 and 24 are forecast heavy rain with gusts above 20 mph, and the Bases and tail still had to print. Window A is Sat Dec 26 only if every check passes; otherwise early January before the owner leaves for Pittsburgh. The rain days become build and test days, so the tests are not squeezed.
+- **Maiden moved off Dec 22/23.** Dec 23 and 24 are forecast heavy rain with gusts above 20 mph, and the Bases and tail still had to print. Window A is Sat Dec 26 only if every check passes; otherwise early January. The rain days become build and test days, so the tests are not squeezed.
 - **Bungee launch designed, not adopted for the maiden.** Short bungee (two 4 m legs of 3/16 in latex, 15 m line, 70 N measured pull), M4 set-screw hook in a bonded PETG pad 125 mm ahead of the wing LE. Simulated release about 20 m/s at 0.57 s. Fitted after the maiden.
 
 - **First-flight CG confirmed at 42 to 50 mm behind the LE.** The owner confirmed the repo figure from the neutral point analysis over the older 37.5 mm (30 to 35 mm for first flights) in the Notion plan.
