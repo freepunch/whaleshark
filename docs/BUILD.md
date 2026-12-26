@@ -18,9 +18,9 @@ This is the full build, from printing to first flight. Every length is in millim
 | Wing sections (8, four per side) | LW-PLA | 2 perimeters | 0 to 5% gyroid | Standing on the root face |
 | Ailerons (2) | LW-PLA | 2 | 0 to 5% | Standing on the root end |
 | V-tail panels and ruddervators | LW-PLA | 2 | 0 to 5% | Standing on the root end |
-| Pod shells | PETG | 3 | 8 to 12% gyroid | Upright |
+| Pod shells | PETG, or PLA (the first airframe uses PLA) | 3 | 8 to 12% gyroid | Upright |
 | Pod hatches (front bay, middle bay with GPS cradle) | LW-PLA or PETG | 2 | 5% gyroid | Outer skin up, resting on the edges (the GPS cradle walls sit flush with them) |
-| Pod rear shell (carries the motor) | PETG | 4 | 25% or more | Upright |
+| Pod rear shell (carries the motor) | PETG, even with a PLA pod (motor heat softens PLA) | 4 | 25% or more | Upright |
 
 - Check which kind of LW-PLA you have. Active-foaming brands (colorFabb, Bambu PLA Aero) foam in the nozzle and need high temperature and low flow, set by test cubes. Pre-foamed brands (Inland) print like ordinary PLA at normal flow and about 210 °C. Ready-made Bambu Studio presets for Inland LW-PLA are in `print/bambu/`.
 - The wire channels inside the wings have peaked roofs so they print without support. Do not add supports inside them.
@@ -77,7 +77,7 @@ The wiring diagram and soldering guide are linked from the project site. The sum
 1. Solder the FC in this order: ESC pads, battery pads, receiver, GPS, O4. Clean flux and inspect each joint before the next.
 2. Smoke-stop the first power-up: use a smoke stopper or a fused lead, no props, nothing else plugged in.
 3. Mount the FC on soft standoffs as far forward as the pod allows.
-4. Mount the GPS flush at the rear of the middle bay door, right above the back of the FC tray: with the door off and upside down, drop the module into the cradle on its underside with the ceramic patch facing up into the 15 x 15 mm window. Thread a zip tie in through one side slot, under the module, out through the other slot, around the bottom edge of the cradle wall and back to the head; pull snug. Arrow forward. The cable leaves through the 11 mm notch in the front wall of the cradle and drops straight down to the FC; leave enough slack to lift the door off. The GPS ends up about 270 mm from the O4 and about 100 mm from the motor; if the compass reads badly with the motor running, disable it in INAV (fixed-wing flies fine on GPS course alone).
+4. Mount the GPS flush at the rear of the middle bay door, right above the back of the FC tray: with the door off and upside down, drop the module into the cradle on its underside with the ceramic patch facing up into the 15 x 15 mm window. Thread a zip tie in through one side slot, under the module, out through the other slot, around the bottom edge of the cradle wall and back to the head; pull snug. Arrow forward. The cable leaves through the 11 mm notch in the front wall of the cradle and drops straight down to the FC; leave enough slack to lift the door off. The GPS ends up about 270 mm from the O4 and about 100 mm from the motor; the first airframe leaves the compass off in INAV for that reason (fixed-wing navigation runs on GPS course).
 5. O4 antennas: with the front hatch off, lay each antenna cable into the 2 mm channel that runs from the hatch opening down into the angled stub on that side of the nose, without unplugging the fragile U.FL connectors. Slide the antenna so its stem sits in the stub (4.2 mm bore), then clamp it with a small zip tie in the groove around the stub. Close the hatch.
 6. Receiver antennas: feed one out through each 3.2 mm hole in the sides of the middle section (243 mm behind the nose datum, about 12 mm below the wing's lower surface). The holes sweep the antennas back at 30 degrees to the pod, under the wing. The position assumes antennas about 100 mm long, so the tips stay at least 25 mm ahead of the propeller; with longer antennas move the holes forward 0.87 mm for every extra millimetre. A dab of hot glue at each hole holds the angle.
 7. Mount the motor on the PETG motor mount with M3 screws. Check the screws do not touch the windings.
@@ -88,19 +88,20 @@ The wiring diagram and soldering guide are linked from the project site. The sum
 Flash INAV 9.1.x, target **MATEKF405SE**, with full chip erase. Then:
 
 1. **Ports:** UART1 MSP DisplayPort, UART2 Serial RX, UART3 GPS.
-2. **Configuration:** receiver type Serial, protocol CRSF. GPS on, protocol UBLOX, Galileo on. Magnetometer on (QMC5883 on the M10Q-5883). Battery current scale 150.
-3. **Mixer:** choose the airplane V-tail preset, then match outputs to the table in section 4.
-4. **Calibrate** the accelerometer on a level surface, then the compass outdoors away from metal.
+2. **Configuration:** receiver type Serial, protocol CRSF. GPS on, protocol UBLOX, Galileo on. Compass off: it sits about 100 mm from the motor. For the DJI O4, OSD video system BFHDCOMPAT. Battery current scale 150.
+3. **Board alignment and mixer:** tilt the airplane and check the 3D model in the Setup tab follows. If roll and pitch are backwards but yaw is right, the FC is turned around: set board yaw to 180. Then choose the airplane V-tail preset and match outputs to the table in section 4. If an axis is backwards in both Manual and Angle, flip the sign of that input on both of its servos. Do not use servo reverse on the V-tail: it flips pitch and yaw together.
+4. **Calibrate** the accelerometer on a level surface, after setting the board alignment. If you use the compass, calibrate it outdoors away from metal.
 5. **Bind** the receiver: same binding phrase in the radio and the receiver via ExpressLRS Configurator.
 6. **Surface directions.** Check each one three times. Reversed controls cause more first-flight crashes than any design error.
    - Right roll stick: right aileron up, left aileron down.
    - Pull back on pitch: both ruddervators trailing edges up.
    - Right yaw: viewed from behind, both ruddervator trailing edges move to the right. On this inverted V (apex up) the right panel goes up and the left goes down, the opposite of a normal V-tail. Confirm by looking, not by reasoning.
    - In Angle mode, roll the airplane right by hand: the right aileron should go down to correct it.
-7. **Failsafe:** set RTH, check it by switching the radio off with props removed.
-8. **Modes:** Angle for the first flights, plus Manual and RTH on switches. Arm on a switch.
+7. **Failsafe:** Land for the first flights (a slow motor-off spiral that needs no navigation), guard time 1 s. Switch to RTH once GPS and navigation have flown. Check it by switching the radio off with the prop removed.
+8. **Modes:** arm on its own switch; Angle with Nav Launch, and Manual, on one three-position switch.
+9. **Launch mode:** `nav_fw_launch_idle_thr` 1000 keeps the motor stopped in the hand, `nav_fw_launch_motor_delay` 250 lets the prop clear the hand, `nav_fw_launch_climb_angle` 12. Bench test with the prop off: throttle up, and the motor stays stopped until a firm push.
 
-Save a `diff all` from the CLI into `inav/` when your setup is working.
+Save a `diff all` from the CLI into `inav/` when your setup is working. The first airframe's bench diff is there as a reference, not to paste blind.
 
 ## 6. Balance
 
@@ -129,12 +130,15 @@ The first prototype measured near 75% of chord (about 112 mm) in plain PLA. That
 - [ ] No free play at any control surface when wiggled at the trailing edge
 - [ ] Throttle sweep with the airplane strapped down: no buzz, blur or gyro spike at any steady throttle on the [test stand](TEST_STAND.md) (see [RESONANCE.md](RESONANCE.md))
 - [ ] Failsafe tested with props off
+- [ ] Battery strapped so it cannot slide aft
+- [ ] Airspace checked; aircraft registered, number on the outside, Remote ID module charged and on
+- [ ] Outer wing panels pushed fully home, aileron leads plugged in, joints taped top and bottom
 - [ ] GPS has a fix and home is set before arming
 - [ ] Range check passed
 - [ ] Battery fully charged, 16.8 V
 - [ ] Wing and booms do not flex or twist when you twist the airplane gently by the tail
 
-Launch: hand launch, wings level, about 60 to 70% throttle, nose a few degrees up. Climb straight ahead, trim, then turn. Land motor-off to protect the prop.
+Launch: hand launch in Angle with Nav Launch on, so the motor stays stopped until the airplane leaves the hand. Throw hard and level into the wind, hands ahead of the wing. In simulation an 8 m/s throw sinks into the ground and a 10 m/s throw flies away. Climb straight ahead, trim, then turn. Land motor-off to protect the prop.
 
 ## Open items
 

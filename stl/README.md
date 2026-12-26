@@ -2,7 +2,7 @@
 
 Exported from Fusion 360 at high mesh refinement, in millimetres. Print settings are in `docs/BUILD.md`, section 1.
 
-## pod/ (PETG)
+## pod/ (PETG, or PLA shells with a PETG Rear, as on the first airframe)
 | File | Part |
 |---|---|
 | pod2_Front.stl | Nose shell with camera opening and cooling slots |

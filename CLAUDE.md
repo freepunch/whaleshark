@@ -21,12 +21,12 @@ Read this first. It holds the rules, numbers and workflows that are not obvious 
 | Tail | Inverted V at 36.5°, tail LE 584.5 mm behind wing LE, tail arm 578 mm |
 | Target AUW | 1.2 kg; practical ceiling 1.4 to 1.5 kg (hand launch and thrust, see STATUS) |
 | Power | 2814 1400KV, APC 9x6EP pusher, 4S 2200. APC limit for thin electric props is about 16,700 rpm at 9 in |
-| FC | Matek F405-WING-V2, INAV 9.1.1, target MATEKF405SE |
+| FC | Matek F405-WING-V2, INAV 9.1.0 (from the Dec 21 `diff all`), target MATEKF405SE |
 | Video | DJI O4 Air Unit Pro (not the standard O4), on the FC 9 V pad, UART1 MSP DisplayPort |
 | Radio | RadioMaster Boxer, internal ELRS 3.3.1 ISM2G4; receiver Matek R24-D ELRS 3.3.2 on UART2. Bound by binding phrase (button bind does not work on this receiver). The phrase is kept in the private Notion Electronics page, never in this public repo: anyone with it could bind a transmitter to the airplane |
 | ESC | Hobbywing Skywalker 50A V2 on S1, red BEC wire removed; yellow programming lead unused; throttle range calibrated |
 | Servos | S3 left aileron, S4 right aileron, S5 left ruddervator, S6 right ruddervator. S5-S9 are powered through a jumper from S4's Vx pin to S5's Vx pin (the Vx2 pad bridge) |
-| Mixer | INAV "Airplane V-tail" preset as loaded. Expect to flip both yaw weights to +50 because the tail is inverted |
+| Mixer | INAV "Airplane V-tail" preset with the pitch, roll and yaw signs all flipped. All directions checked in MANUAL and ANGLE on Dec 21; the weights are in the `inav/` diff |
 
 ## Coordinates
 

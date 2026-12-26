@@ -175,13 +175,13 @@ pre{background:var(--box);border:1px solid var(--rule);padding:12px 14px;overflo
       </g>
       <path d="M180 141 L183 149 L196 151 L183 153 L182 158 L186 160 L174 160 L178 158 L177 153 L164 151 L177 149 Z" fill="currentColor" style="color:var(--fg)"/>
       <g font-size="13" fill="currentColor" style="color:var(--fg)">
-        <text x="330" y="70" font-weight="700" fill="#b39d74">Advisory</text><text x="330" y="88" class="t-muted">3 nm, under 2000 ft AGL</text>
-        <text x="330" y="138" font-weight="700" fill="#e8a33a">Warning</text><text x="330" y="156" class="t-muted">1.5 nm, under 1000 ft</text><text x="330" y="172" class="t-muted">or a predicted pass</text><text x="330" y="188" class="t-muted">within 0.5 nm in 90 s</text>
-        <text x="330" y="228" font-weight="700" fill="#e5604f">Alert</text><text x="330" y="246" class="t-muted">0.5 nm, under 700 ft</text><text x="330" y="262" class="t-muted">repeating tone</text>
+        <text x="330" y="70" font-weight="700" fill="#b39d74">Advisory</text><text x="330" y="88" class="t-muted">inside 3 nm</text>
+        <text x="330" y="138" font-weight="700" fill="#e8a33a">Warning</text><text x="330" y="156" class="t-muted">inside 1.5 nm,</text><text x="330" y="172" class="t-muted">or a predicted pass</text><text x="330" y="188" class="t-muted">within 0.5 nm in 90 s</text>
+        <text x="330" y="228" font-weight="700" fill="#e5604f">Alert</text><text x="330" y="246" class="t-muted">inside 0.5 nm,</text><text x="330" y="262" class="t-muted">repeating tone</text>
       </g>
       <g stroke="var(--boxline)" stroke-width="1" stroke-dasharray="3 4"><line x1="312" y1="76" x2="292" y2="96"/><line x1="312" y1="150" x2="248" y2="150"/><line x1="312" y1="236" x2="198" y2="164"/></g>
     </svg>
-    <figcaption>Default rings, centred on your GPS position. Radius and ceiling for each level are adjustable from the SETUP page on the touchscreen. A fourth state, LOST, flags an aircraft that was inside the advisory ring and stopped reporting.</figcaption>
+    <figcaption>Default rings, centred on your GPS position. One ceiling, 2,000 ft above the ground, covers all three: traffic above it is ignored, and below it distance alone sets the level. The ceiling and ring sizes are adjustable on the SETUP page. Switching to per-ring ceilings (2,000, 1,000 and 700 ft) gives fewer alarms and less warning. A fourth state, LOST, flags an aircraft that was inside the advisory ring and stopped reporting.</figcaption>
   </figure>
 </section>
 

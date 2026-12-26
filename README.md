@@ -2,7 +2,7 @@
 
 An open-source, 3D-printed twin-boom pusher FPV airplane. 1191 mm span, E395 wing, inverted V-tail, 4S power, INAV on a Matek F405-WING-V2. Named for being big and fairly slow.
 
-**Status: not yet flown.** The design is complete and the first airframe is being built. Expect changes after the first flights.
+**Status: not yet flown.** The design is complete and the first airframe is in final assembly, with the maiden planned for January 9 to 15, 2027. Expect changes after the first flights.
 
 ## Specs
 

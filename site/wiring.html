@@ -186,7 +186,7 @@ a{color:var(--accent)}
   <rect class="box" x="660" y="30" width="180" height="95" rx="5"/>
   <text x="674" y="55" font-size="14" font-weight="600">GPS + compass</text>
   <text x="674" y="75" font-size="12">Matek M10Q-5883</text>
-  <text x="674" y="93" font-size="11" class="t-muted">top of pod, sky view</text>
+  <text x="674" y="93" font-size="11" class="t-muted">middle bay door, sky view</text>
   <text x="674" y="110" font-size="11" class="t-muted">10 cm+ from ESC/power</text>
 
   <rect class="box" x="820" y="215" width="190" height="50" rx="5"/>
@@ -289,7 +289,7 @@ a{color:var(--accent)}
   <ul class="plain">
     <li>Battery, ESC, flight controller and receiver go forward in the pod. The tail sits 578 mm behind the CG, so every gram up front helps the balance.</li>
     <li>Extend the three motor wires back to the motor. Keep the battery-to-ESC leads short.</li>
-    <li>GPS flush in the middle bay door, at the rear, right above the back of the FC. Leave enough cable slack to lift the door off. It sits about 100 mm from the motor; if the compass misbehaves with the motor running, disable it in INAV.</li>
+    <li>GPS flush in the middle bay door, at the rear, right above the back of the FC. Leave enough cable slack to lift the door off. It sits about 100 mm from the motor; so this build leaves the compass off in INAV and navigates on GPS course.</li>
     <li>O4 antennas: lay each cable into the channel from the front hatch into the nose stub and zip-tie it there, without unplugging the U.FL connectors.</li>
     <li>Receiver antennas out through the holes in the pod sides under the wing, swept back 30°.</li>
     <li>Aileron leads run in each wing's spanwise channel to the root, then into the pod.</li>
@@ -305,10 +305,10 @@ a{color:var(--accent)}
     <li><label><input type="checkbox" id="c3"><span>O4 on the 9 V pad, 12 V jumper open. Measured 9 V with a meter first.</span></label></li>
     <li><label><input type="checkbox" id="c4"><span>No short between BAT+ and BAT− (meter, continuity mode).</span></label></li>
     <li><label><input type="checkbox" id="c5"><span>INAV Ports tab: UART1 MSP DisplayPort, UART2 Serial RX, UART3 GPS.</span></label></li>
-    <li><label><input type="checkbox" id="c6"><span>Mixer tab: V-tail airplane preset. Check which output it gives each surface and move plugs to match.</span></label></li>
+    <li><label><input type="checkbox" id="c6"><span>Mixer tab: V-tail airplane preset. Check which output it gives each surface and move plugs to match. If an axis moves backwards in both Manual and Angle, flip its sign on both servos; this build needed that for pitch, roll and yaw.</span></label></li>
     <li><label><input type="checkbox" id="c7"><span>Pull back: both ruddervator trailing edges go up. Right yaw: right ruddervator up, left down (the reverse of a normal V-tail, because the tail apex points up). Right roll: right aileron up.</span></label></li>
     <li><label><input type="checkbox" id="c8"><span>Motor spins the pusher prop so it blows air backward.</span></label></li>
-    <li><label><input type="checkbox" id="c9"><span>Failsafe set to RTH and tested with the radio off.</span></label></li>
+    <li><label><input type="checkbox" id="c9"><span>Failsafe set to Land for the first flights and tested with the radio off. Switch to RTH once GPS and navigation have flown.</span></label></li>
   </ul>
 </section>
 </div>
