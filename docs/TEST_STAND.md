@@ -25,9 +25,14 @@ Each support sits on two uprights bolted to the outside of a rail. The rails sit
 | Support inner edge to pod side | about 19 mm (room for the strap) |
 | Prop behind the back of the frame | about 55 to 70 mm |
 
-The E395 lower surface is not flat: from the chord line it drops about 4 mm near the leading edge and rises about 2 mm at 120 mm. A flat support with 10 mm of foam touches at the front, so add a second foam strip on the rear half of each support until the wing sits evenly.
+The E395 lower surface is not flat: from the chord line it drops about 4 mm near the leading edge and rises about 2 mm at 120 mm. Two ways to carry it:
 
-The earlier 2x4 frame with printed saddles is retired; this version keeps the same layout (wing roots only, leading-edge stop, prop overhanging the back) with parts most FTC teams already have.
+- **Printed saddles (recommended if a printer is free).** `stl/stand/TestStand_Saddle_goBILDA.stl`, print two. Each sits on top of a wing support, follows the lower surface under a 2 mm foam liner, and has a lip ahead of the leading edge that takes the thrust, so the standoffs and the thick foam are not needed. A tab over the support's front end passes the thrust into the channel, and short skirts down both sides stop it sliding sideways. Notches in the skirts at 30 to 60 mm let the strap lie flat at the spar line.
+- **Foam only.** 10 mm foam on each support with a second strip on the rear half until the wing sits evenly, and the padded standoffs as the stop.
+
+![Saddle on its support](img/test_stand_saddle_gobilda.png)
+
+The earlier 2x4 frame and its tall saddles are retired; this version keeps the same layout (wing roots only, leading-edge stop, prop overhanging the back) with parts most FTC teams already have.
 
 ## Parts
 
@@ -39,7 +44,9 @@ All goBILDA U-channel is 48 x 48 mm with holes on the 24 mm and 8 mm patterns. L
 | U-channel, 240 mm (216 mm minimum) | 2 | Crossbars, under the rail ends |
 | U-channel, 120 mm | 4 | Uprights, two per side |
 | U-channel, 168 mm | 2 | Wing supports, along the chord |
-| M4 standoffs, 24 to 30 mm | 4 | Leading-edge stops, two per support |
+| Printed saddles (`TestStand_Saddle_goBILDA.stl`) | 2 | Optional, replace the standoffs and thick foam. PLA or PETG, 4 walls, 25% infill, print standing on the side face (the airfoil profile flat on the plate), no supports |
+| 2 mm craft foam or foam tape | | Liner on the saddle top and lip face |
+| M4 standoffs, 24 to 30 mm | 4 | Leading-edge stops, two per support (foam-only version) |
 | M4 x 8 mm socket head screws and M4 nylock nuts | about 30 | All channel joints, two screws per overlap; plus the standoffs |
 | 10 mm foam (or three layers of 3 mm craft foam) | 1 sheet | On top of each support, plus a rear-half strip |
 | Heat-shrink, foam tape or tubing | | Pads the standoffs |
@@ -58,9 +65,11 @@ All positions are measured along the rails from their back ends.
 2. **Rails.** Lay the 384 mm rails on the crossbars, open side up, 168 mm apart centre to centre (seven holes on the 24 mm grid), flush with the crossbar ends. Bolt each crossing base to base with two screws. Check the frame is square: the diagonals should match.
 3. **Uprights.** Bolt two 120 mm uprights to the outside wall of each rail, standing vertically with their bottoms flush with the rail bottom. The rear upright spans 30 to 78 mm from the back of the rail, the front one 150 to 198 mm. Two screws through the rail wall each.
 4. **Wing supports.** Bolt a 168 mm channel, open side down, along the top of each pair of uprights, with its rear end 30 mm from the rail's back end and its top 168 mm above the bench. Two screws into each upright. Check both supports are the same height and level across the frame.
-5. **Leading-edge stops.** Screw two M4 standoffs upright into the top of each support, in the holes 6 to 12 mm from its front end, about 16 mm apart. Wrap them in heat-shrink or foam tape.
-6. **Foam.** Stick 10 mm foam along the top of each support behind the stops. Add a strip about 85 mm long on the rear half.
-7. **Dry fit the airplane, prop off.** Lower the wing onto both supports and slide it forward until the leading edge touches all four standoffs. The pod should hang between the supports without touching them, and the motor shaft should be behind the back of the frame. The wing should sit level on the foam; add or trim the rear strip until it does.
+5. **Saddles, if printed.** Line the top and the lip face of each saddle with 2 mm foam, then press it onto its support with the tab over the front end of the channel and the skirts over both sides. Skip steps 5a and 6.
+
+   5a. **Leading-edge stops (foam-only version).** Screw two M4 standoffs upright into the top of each support, in the holes 6 to 12 mm from its front end, about 16 mm apart. Wrap them in heat-shrink or foam tape.
+6. **Foam (foam-only version).** Stick 10 mm foam along the top of each support behind the stops. Add a strip about 85 mm long on the rear half.
+7. **Dry fit the airplane, prop off.** Lower the wing onto both supports and slide it forward until the leading edge touches the stops (saddle lips or standoffs). The pod should hang between the supports without touching them, and the motor shaft should be behind the back of the frame. The wing should sit level on the foam; add or trim the rear strip until it does.
 8. **Strap it.** Loop each strap around the support at the spar line (about 45 mm behind the leading edge), between the two uprights: up the inboard side between the support and the pod, over the top of the wing, down the outboard side. Snug, not tight; keep it off the aileron and its servo wire.
 9. **Check clearances with the prop on, by hand.** Fit the prop, turn it slowly through a full turn and confirm at least 30 mm to the frame, the bench and the straps everywhere. Also check the ruddervator wires where they leave the trailing edge under each boom: the rear uprights sit just below there, so route the wires clear. Remove the prop until the test.
 

@@ -4,6 +4,7 @@ A dated log of changes to the design and build plan and the reason for each. New
 
 ## 2026-12-22
 
+- **Low saddles for the goBILDA stand (Dec 26).** The printer is free again, so the saddles are back, redesigned to sit on the 168 mm goBILDA supports (5.9 to 12.2 mm thick above the channel instead of 81 mm tall on a 2x4). They follow the E395 lower surface under 2 mm foam and carry the thrust on a lip with a tab over the channel end, replacing the standoffs. The old 2x4 saddle STL is removed; `stand/make_saddle.py` stays for reference. Foam only remains a valid fallback.
 - **Test stand rebuilt in goBILDA channel.** goBILDA parts are easier to get for the owner than lumber. Same layout as the 2x4 version (wing roots only, leading-edge stop, prop overhanging the back), raised so the chord line is 180 mm up and the prop tip clears the bench by about 62 mm. Drawings regenerate from `stand/gobilda_stand_views.py`.
 - **Pod printed in PLA, motor mount (Rear) in PETG.** The owner chose PLA for the shells because the geometry is stiff; the PETG Rear keeps motor heat away from PLA. Bases bonded with CA plus epoxy fillets; the Rear is epoxied because CA bonds poorly to PETG.
 

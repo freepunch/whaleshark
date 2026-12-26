@@ -26,4 +26,9 @@ Exported from Fusion 360 at high mesh refinement, in millimetres. Print settings
 | tail2_LeftRuddevator, tail2_RightRuddevator | Ruddervators |
 | tail2_LeftTop, tail2_RightTop | Apex joiners |
 
+## stand/ (PLA or PETG)
+| File | Part |
+|---|---|
+| TestStand_Saddle_goBILDA.stl | Wing saddle for the goBILDA test stand, print two. Optional; see `docs/TEST_STAND.md` |
+
 Carbon tubes (spar and booms) are bought, not printed. The boom sockets are part of the wing base sections and tail main panels, so there are no separate boom fittings. See `bom/BOM.csv`.

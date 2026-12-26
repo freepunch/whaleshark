@@ -30,7 +30,7 @@ An open-source, 3D-printed twin-boom pusher FPV airplane. 1191 mm span, E395 win
 | `docs/RESONANCE.md` | Vibration and resonance estimates, risks, and the tap test and throttle sweep to run before flying |
 | `docs/TEST_STAND.md` | Bench hold-down for prop-on ground tests: goBILDA U-channel frame, build steps, safety, test procedures |
 | `docs/BUNGEE.md` | Bungee launch (designed and simulated, not flown): tubing sizing, tow hook pad, INAV launch settings, simulation results |
-| `stand/` | Source scripts for the test stand saddle and drawings |
+| `stand/` | Source scripts for the goBILDA test stand saddle and drawings |
 | `bom/BOM.csv` | Parts list with specific parts, quantities and approximate prices |
 | `stl/` | Printable parts |
 | `cad/` | Fusion 360 source files |
