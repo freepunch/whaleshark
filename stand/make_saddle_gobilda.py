@@ -6,8 +6,9 @@ Frame: x along the airplane, 0 = wing LE, + aft; z = height above the bench; y =
 - Top surface follows the E395 lower surface, FOAM below it, so the chord line ends up at H with a foam liner.
 - A lip ahead of the leading edge takes the thrust (replaces the M4 standoffs).
 - A tab over the channel's front end passes that thrust into the channel.
-- Short skirts on both sides of the channel stop it sliding sideways.
-- Notches in the skirts under the spar line let the strap lie flat around the channel."""
+- Short skirts on both sides of the channel stop it sliding sideways. They run only from SKIRT[0] to SKIRT[1],
+  the gap between the two uprights, which bolt to the outside of the support at -18..30 and 102..150,
+  so they clear the uprights and the strap at the spar line (about 45 mm)."""
 import numpy as np, trimesh
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
@@ -30,7 +31,7 @@ LIP_FACE = -1.0 - FOAM         # lip face, leaving room for the foam
 LIP_T = 8.0
 LIP_TOP = H + 7.0
 TAB = 3.0                      # tab thickness ahead of the channel end
-STRAP = (30.0, 60.0)           # strap notch, x range (spar line about 45 mm)
+SKIRT = (62.0, 98.0)           # skirts only here, between the uprights
 
 xs = np.linspace(0, 140, 141)
 top = [(x, H + yl(x) - FOAM) for x in xs]
@@ -49,10 +50,10 @@ cut = []
 cav = trimesh.creation.box(extents=[X1 - X0 + 20, CH + 2 * CLR, 40])
 cav.apply_translation([(X0 + X1 + 20) / 2, 0, TOP - 20])
 cut.append(cav)
-# strap notches through the skirts
-for s in (-1, 1):
-    b = trimesh.creation.box(extents=[STRAP[1] - STRAP[0], 3.2, SK + 0.2])
-    b.apply_translation([(STRAP[0] + STRAP[1]) / 2, s * (CH / 2 + CLR + 1.5), TOP - SK / 2])
+# skirts only between the uprights: cut them away ahead of SKIRT[0] and behind SKIRT[1]
+for xa, xb in ((X0 - 1, SKIRT[0]), (SKIRT[1], X1 + 1)):
+    b = trimesh.creation.box(extents=[xb - xa, Wt + 2, SK + 0.2])
+    b.apply_translation([(xa + xb) / 2, 0, TOP - SK / 2])
     cut.append(b)
 for c in cut:
     m = m.difference(c, engine='manifold')

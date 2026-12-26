@@ -27,7 +27,7 @@ Each support sits on two uprights bolted to the outside of a rail. The rails sit
 
 The E395 lower surface is not flat: from the chord line it drops about 4 mm near the leading edge and rises about 2 mm at 120 mm. Two ways to carry it:
 
-- **Printed saddles (recommended if a printer is free).** `stl/stand/TestStand_Saddle_goBILDA.stl`, print two. Each sits on top of a wing support, follows the lower surface under a 2 mm foam liner, and has a lip ahead of the leading edge that takes the thrust, so the standoffs and the thick foam are not needed. A tab over the support's front end passes the thrust into the channel, and short skirts down both sides stop it sliding sideways. Notches in the skirts at 30 to 60 mm let the strap lie flat at the spar line.
+- **Printed saddles (recommended if a printer is free).** `stl/stand/TestStand_Saddle_goBILDA.stl`, print two. Each sits on top of a wing support, follows the lower surface under a 2 mm foam liner, and has a lip ahead of the leading edge that takes the thrust, so the standoffs and the thick foam are not needed. A tab over the support's front end passes the thrust into the channel, and short skirts down both sides stop it sliding sideways. The skirts run only from 62 to 98 mm behind the leading edge, the gap between the two uprights, so they clear the uprights bolted to the outside of the support and leave the strap at the spar line free.
 - **Foam only.** 10 mm foam on each support with a second strip on the rear half until the wing sits evenly, and the padded standoffs as the stop.
 
 ![Saddle on its support](img/test_stand_saddle_gobilda.png)
