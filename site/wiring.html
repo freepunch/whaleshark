@@ -75,6 +75,7 @@ body{margin:0}
 .brand a{color:#ece9e1;text-decoration:none}
 .mark{display:flex;align-items:center;gap:10px;font-weight:700;font-stretch:125%;letter-spacing:.04em;font-size:14px}
 .mark svg{width:28px;height:28px}
+.fleet{display:flex;align-items:center;gap:16px}.brand .fleet .sib{display:flex;align-items:center;min-height:44px;padding-left:16px;border-left:1px solid rgba(236,233,225,.22);color:#9a9c94;font-weight:700;font-stretch:125%;font-size:15px;letter-spacing:.04em;text-decoration:none}.brand .fleet .sib:hover,.brand .fleet .sib:focus-visible{color:#ece9e1;text-decoration:underline;text-underline-offset:4px}
 .links{display:flex;gap:6px 18px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;min-width:0;font-size:14px;font-weight:600}
 .links::-webkit-scrollbar{display:none}
 .links a{color:#c9c5ba;padding:6px 0;white-space:nowrap;flex:none}
@@ -89,7 +90,7 @@ a{color:var(--accent)}
 </style>
 </head>
 <body>
-<header class="brand"><div class="in"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z" fill="none" stroke="#ece9e1" stroke-width="1.6"/><path d="M9 22 Q16 15 24 17 L31 13 L29 19 Q32 21 33 23 Q26 26 20 25 Q14 27 9 22 Z" fill="#b39d74"/></svg>WHALESHARK</a><nav class="links" aria-label="Pages"><a href="index.html">Build guide</a><a href="wiring.html" aria-current="page">Wiring</a><a href="soldering.html">Soldering</a><a href="flightlog.html">Flight log</a><a href="airaware.html">AirAware</a></nav></div></header>
+<header class="brand"><div class="in"><div class="fleet" role="navigation" aria-label="Aircraft"><a class="mark" href="index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L36 11 L36 29 L20 38 L4 29 L4 11 Z" fill="none" stroke="#ece9e1" stroke-width="1.6"/><path d="M9 22 Q16 15 24 17 L31 13 L29 19 Q32 21 33 23 Q26 26 20 25 Q14 27 9 22 Z" fill="#b39d74"/></svg>WHALESHARK</a><a class="sib" href="https://mako.whalesharkuav.com">MAKO</a></div><nav class="links" aria-label="Pages"><a href="index.html">Build guide</a><a href="wiring.html" aria-current="page">Wiring</a><a href="soldering.html">Soldering</a><a href="flightlog.html">Flight log</a><a href="airaware.html">AirAware</a></nav></div></header>
 <div class="wrap">
 <header>
   <h1>WhaleShark Wiring</h1>
