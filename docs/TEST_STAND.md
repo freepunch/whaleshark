@@ -57,7 +57,7 @@ All goBILDA U-channel is 48 x 48 mm with holes on the 24 mm and 8 mm patterns. L
 | M4 x 70 mm flat-head screws and M4 nylock nuts | 4 | Hold the board to the crossbars |
 | 12 mm wooden dowels, straight, 260 mm | 2 | Rollers under the board for test 3 |
 | Straight wood, 2x4 offcut, 240 mm | 1 | Front stop for test 3, clamped to the bench |
-| Luggage scale (digital, 0.01 kg) | 1 | Thrust reading |
+| Luggage scale (digital, 0.01 kg) | 1 | Thrust reading. A digital kitchen scale on its edge works instead; see Test 3 |
 | Strong cord, 3 m | 1 | From both wing supports to the scale |
 | Clamp or bench vise as an anchor | 1 | Holds the scale's far end, about 170 mm above the bench |
 
@@ -124,6 +124,16 @@ From the resonance study, the most likely buzz zones are 2,250 to 10,200 rpm (wi
 | 50% | | | |
 | 75% | | | |
 | 100% | | | |
+
+### Kitchen scale instead of the luggage scale
+
+A digital kitchen scale standing on its edge works too: the frame pushes into it instead of pulling a cord.
+
+1. **Check the scale reads off vertical.** Weigh something of about 1 kg flat, then prop the scale at 45 degrees and weigh it again: it should read about 0.71 of the flat value. If it does, it will read on its edge.
+2. **Set it up.** Stand the scale on its edge with the platform facing the frame and its back against the clamped 2x4 (step 4), so the 2x4 takes the load. Centre it on the front crossbar, and put a small wood block on the crossbar's middle so the push lands near the middle of the platform. An off-centre push makes the frame yaw.
+3. **Pod clearance.** The pod nose hangs about 17 mm past the front of the frame, 140 mm or more above the board. If the top of the scale is that high, add a spacer of 40 mm or more between the crossbar and the scale, or turn the scale so its short side is up. Keep about 20 mm between the nose and the scale.
+4. **Tipping.** Pushing low, at the crossbar, puts the push about 150 mm under the prop shaft instead of 30 mm: about 2.4 N m nose-down at 16 N of thrust against the estimated 4.5 N m from the weight. It should stay flat, but put 1 to 2 kg (a full water bottle or two) low on the rear crossbar, between the rails and clear of the prop disc, for margin. If the rear dowel unloads, stop.
+5. **Zero and run.** Roll the frame forward until the block just touches the platform, tare the scale in place, then run the same steps as above. Most kitchen scales switch off after a minute or two: wake it before each step and film the display.
 
 The rollers keep friction small, but the reading is still a little low; treat it as a minimum. The prop shaft sits about 30 mm above the cord, so at 16 N of thrust the push to tip nose-down is about 0.5 N m, against roughly 4.5 N m from the weight of the airplane and frame (both estimated). It should stay flat. If the rear lifts, stop and check where the cord is tied.
 
