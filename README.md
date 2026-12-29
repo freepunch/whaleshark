@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/digital/readme-banner.png" alt="WhaleShark logo and wordmark beside a render of the airframe"></p>
+
 # WhaleShark
 
 An open-source, 3D-printed twin-boom pusher FPV airplane. 1191 mm span, E395 wing, inverted V-tail, 4S power, INAV on a Matek F405-WING-V2. Named for being big and fairly slow.
