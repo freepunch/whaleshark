@@ -2,6 +2,10 @@
 
 A dated log of changes to the design and build plan and the reason for each. Newest first. Commit messages say what changed; this file says why.
 
+## 2026-12-29
+
+- **Launch settings corrected after reading the INAV 9.1 source.** The 250 ms motor delay was chosen so the prop would clear the hand, but INAV counts it from the start of the throw. It goes to 500 ms, with `nav_fw_launch_min_time` 500 so a bumped stick can't start the motor early. The arm switch flips to high for armed, which ExpressLRS needs. Not bench tested yet. Details in `INAV_CHECK.md`.
+
 ## 2026-12-22
 
 - **Test stand corrections (Dec 26).** Found while checking whether Mako's motor could share the stand; nothing had been built. Channel screws go from M4 x 8 to M4 x 12, because an 8 mm screw through two 2.5 mm walls stops short of a nylock nut's ring. For the thrust test the dowels now run under a flat board, because a 12 mm dowel sits inside the crossbars' 43 mm open side. The cord moves from the front crossbar up to the wing supports, which cuts the estimated tipping push from about 2.4 to 0.5 N m, and a clamped wood stop is there in case the cord slips. Drawing: `stand/thrust_setup_view.py`.
