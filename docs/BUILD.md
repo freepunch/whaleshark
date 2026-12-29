@@ -97,9 +97,9 @@ Flash INAV 9.1.x, target **MATEKF405SE**, with full chip erase. Then:
    - Pull back on pitch: both ruddervators trailing edges up.
    - Right yaw: viewed from behind, both ruddervator trailing edges move to the right. On this inverted V (apex up) the right panel goes up and the left goes down, the opposite of a normal V-tail. Confirm by looking, not by reasoning.
    - In Angle mode, roll the airplane right by hand: the right aileron should go down to correct it.
-7. **Failsafe:** Land for the first flights (a slow motor-off spiral that needs no navigation), guard time 1 s. Switch to RTH once GPS and navigation have flown. Check it by switching the radio off with the prop removed.
-8. **Modes:** arm on its own switch; Angle with Nav Launch, and Manual, on one three-position switch.
-9. **Launch mode:** `nav_fw_launch_idle_thr` 1000 keeps the motor stopped in the hand, `nav_fw_launch_motor_delay` 250 lets the prop clear the hand, `nav_fw_launch_climb_angle` 12. Bench test with the prop off: throttle up, and the motor stays stopped until a firm push.
+7. **Failsafe:** Land for the first flights, guard time 1 s. With GPS and height working it circles down at about 75 m radius with the motor off. Without them it holds a gentle left spiral. Stay under 60 m, because INAV disarms after 20 seconds. Move the right stick to take over when the signal returns. Switch to RTH once GPS and navigation have flown. Check it by switching the radio off with the prop removed.
+8. **Modes:** arm on its own switch on CH5, low for disarmed and high for armed, which ExpressLRS needs; Angle with Nav Launch, and Manual, on one three-position switch.
+9. **Launch mode:** `nav_fw_launch_idle_thr` 1000 keeps the motor stopped in the hand, `nav_fw_launch_motor_delay` 500 lets the prop clear the hand, `nav_fw_launch_min_time` 500 stops a bumped stick from starting the motor early, `nav_fw_launch_climb_angle` 12. **Not 250 for the delay, as this guide said before December 29:** INAV counts from when it feels the throw, not the release. See [INAV_CHECK.md](INAV_CHECK.md). Bench test with the prop off: throttle up, and the motor stays stopped until a firm push.
 
 Save a `diff all` from the CLI into `inav/` when your setup is working. The first airframe's bench diff is there as a reference, not to paste blind.
 
@@ -138,7 +138,7 @@ The first prototype measured near 75% of chord (about 112 mm) in plain PLA. That
 - [ ] Battery fully charged, 16.8 V
 - [ ] Wing and booms do not flex or twist when you twist the airplane gently by the tail
 
-Launch: hand launch in Angle with Nav Launch on, so the motor stays stopped until the airplane leaves the hand. Throw hard and level into the wind, hands ahead of the wing. In simulation an 8 m/s throw sinks into the ground and a 10 m/s throw flies away. Climb straight ahead, trim, then turn. Land motor-off to protect the prop.
+Launch: hand launch in Angle with Nav Launch on, so the motor stays stopped until the airplane has left the hand. Set that switch before arming, and check the goggles say AUTOLAUNCH before the throttle goes up. Stand still and throw hard and level into a steady wind, hands ahead of the wing. In simulation at 1.45 kg in calm air, 12 of 100 throws at 10 m/s flew away and 94 of 100 at 12 m/s. A 3 m/s headwind takes the 10 m/s throw to about 90. Measure the throw with a dummy of the same weight first. Climb straight ahead, trim, then turn. Land motor-off to protect the prop.
 
 ## Open items
 

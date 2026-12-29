@@ -32,7 +32,8 @@ Snapshot of the first airframe. The live day-to-day tracker is the Notion finish
 ## Open issues
 
 - **Weight.** Likely 1.35 to 1.5 kg all-up against a 1.2 kg target (estimate: outer panels measured, the rest typical). Weigh the pod, one Base and the tail. The static thrust test sets the real limit: thrust / 0.7.
-- **Hand launch margin.** Stall about 39 km/h at 1.45 kg. In the launch simulation an 8 m/s throw reaches the ground and a 10 m/s throw flies. Use NAV LAUNCH and the strongest thrower.
+- **Hand launch margin.** Stall about 39 km/h at 1.45 kg. A 10 m/s throw flew as a single perfect throw. With throw errors, gusts and the motor starting 0.25 s after release, 12 of 100 fly at 10 m/s in calm air, 59 at 11 m/s and 94 at 12 m/s (simulated). A steady 3 m/s headwind takes 10 m/s to about 90. In the same model the bungee at 70 N flies 99 of 100 in calm air, so weigh it against the hand launch once the throw has been measured with a dummy.
+- **INAV settings to change before the maiden.** Motor delay 250 to 500 ms, launch minimum time 500 ms, and the arm switch reversed so CH5 is high when armed. Reasons in [INAV_CHECK.md](INAV_CHECK.md).
 
 ## Tests before the maiden
 

@@ -93,7 +93,7 @@ NAV LAUNCH is built for this: it [detects a thrown or bungee launch by accelerat
 |---|---|---|
 | NAV LAUNCH | On a switch, used with ANGLE | Launch detection plus pitch hold |
 | `nav_fw_launch_idle_thr` | 1000 | Motor stopped while the helper holds the airplane |
-| `nav_fw_launch_motor_delay` | 500 ms for the bungee (the INAV 9.1 default is 100; hand launches use 250) | The prop starts when the airplane is about 6 m past the helper |
+| `nav_fw_launch_motor_delay` | 500 ms, the INAV 9.1 default. Hand launches use the same | The prop starts when the airplane is about 6 m past the helper |
 | `nav_fw_launch_climb_angle` | 10 degrees for the first launches (default 18) | At 18 degrees the airplane spends 0.38 s above stall angle, against 0.23 s at 10 |
 | `nav_fw_launch_thr` | About 1800, then set from the test stand | The simulation assumed 75% of static thrust |
 | `nav_fw_launch_accel` | Default | The bungee gives about 4.7 g at release, well over the threshold |
@@ -116,7 +116,7 @@ In a pitch-plane simulation the design launches cleanly across the weights, CG p
 
 *scripts/launch/histart_sim.py · simulated, not flown · 1.45 kg, CG 45 mm, still air*
 
-The bungee gets the airplane through stall speed in about 0.2 s, so the dip after letting go is small. A hand throw depends entirely on the thrower: 10 m/s works, 8 m/s does not.
+The bungee gets the airplane through stall speed in about 0.2 s, so the dip after letting go is small. A hand throw depends entirely on the thrower: a perfect 10 m/s works, 8 m/s does not. With throw errors and gusts, only about 12 of 100 fly at 10 m/s in calm air, against 99 of 100 for the bungee at 70 N and about half at 55 N (simulated, 1.45 kg).
 
 ### What the model includes
 
